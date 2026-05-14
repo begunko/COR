@@ -1,94 +1,81 @@
-# scenes/consumers.py
-# ==============================================================================
-# WEBSOCKET CONSUMER — реал-тайм совместное редактирование чанка
-#
-# Принцип работы:
-#   1. Клиент подключается к ws://.../ws/chunk/<chunk_id>/
-#   2. Сервер назначает user_id и цвет курсора
-#   3. При создании объекта клиент отправляет временный client_id
-#   4. Сервер создаёт WorldObject с СВОИМ UUID и возвращает mapping
-#   5. Все изменения транслируются всем участникам комнаты
-# ==============================================================================
-
+# cor/consumers.py
 import json
 import uuid
 from channels.generic.websocket import AsyncWebsocketConsumer
 
-# Цвета для курсоров пользователей
 USER_COLORS = [
-    "#ff6600",  # оранжевый
-    "#00cc44",  # зелёный
-    "#3388ff",  # синий
-    "#ff3377",  # розовый
-    "#ffcc00",  # жёлтый
-    "#33cccc",  # бирюзовый
-    "#cc33ff",  # фиолетовый
-    "#ff8833",  # персиковый
+    "#ff6600",
+    "#00cc44",
+    "#3388ff",
+    "#ff3377",
+    "#ffcc00",
+    "#33cccc",
+    "#cc33ff",
+    "#ff8833",
 ]
 
 
-class ChunkConsumer(AsyncWebsocketConsumer):
+class EntityConsumer(AsyncWebsocketConsumer):
     """
-    WebSocket-комната для одного чанка.
-    Все пользователи в комнате видят изменения друг друга в реальном времени.
+    Универсальная WebSocket-комната для любой сущности:
+    - чанк:   ws/chunk/<id>/
+    - ассет:  ws/asset/<id>/
+    - тул:    ws/tool/<id>/
+    - персонаж: ws/character/<id>/
     """
 
-    # Общий словарь комнат (в памяти сервера)
-    # В продакшене нужно заменить на Redis
-    rooms = {}
+    rooms = {}  # Общий словарь комнат
 
     async def connect(self):
-        """Подключение нового пользователя к чанку"""
-        self.chunk_id = self.scope["url_route"]["kwargs"]["chunk_id"]
-        self.room_group_name = f"chunk_{self.chunk_id}"
+        # Определяем тип сущности из URL
+        self.entity_type = self.scope["url_route"]["kwargs"].get("entity_type", "chunk")
+        self.entity_id = self.scope["url_route"]["kwargs"]["entity_id"]
+        self.room_key = f"{self.entity_type}_{self.entity_id}"
+        self.room_group_name = f"entity_{self.room_key}"
 
-        # Инициализируем комнату, если её ещё нет
-        if self.chunk_id not in self.rooms:
-            self.rooms[self.chunk_id] = {
-                "users": {},  # {user_id: {color, position, channel_name}}
-                "objects": {},  # {server_uuid: {object_data}} — кеш объектов комнаты
-                "next_color": 0,  # счётчик для раздачи цветов
-                "next_user_num": 0,  # счётчик для user_id
+        # Инициализируем комнату
+        if self.room_key not in self.rooms:
+            self.rooms[self.room_key] = {
+                "users": {},
+                "objects": {},
+                "next_color": 0,
+                "next_user_num": 0,
             }
 
-        room = self.rooms[self.chunk_id]
-
-        # Назначаем пользователю ID и цвет
+        room = self.rooms[self.room_key]
         room["next_user_num"] += 1
         self.user_id = f"user_{room['next_user_num']}"
         color_index = room["next_color"] % len(USER_COLORS)
         self.user_color = USER_COLORS[color_index]
         room["next_color"] += 1
 
-        # Сохраняем данные пользователя
         room["users"][self.user_id] = {
             "color": self.user_color,
             "position": {"x": 0, "y": 0, "z": 0},
             "channel_name": self.channel_name,
         }
 
-        # Добавляем в группу
         await self.channel_layer.group_add(self.room_group_name, self.channel_name)
         await self.accept()
 
-        # Отправляем приветствие с текущим состоянием комнаты
         await self.send(
             text_data=json.dumps(
                 {
                     "type": "welcome",
                     "user_id": self.user_id,
                     "color": self.user_color,
-                    "objects": room["objects"],  # все объекты в комнате
+                    "entity_type": self.entity_type,
+                    "entity_id": self.entity_id,
+                    "objects": room["objects"],
                     "cursors": {
-                        uid: {"color": data["color"], "position": data["position"]}
-                        for uid, data in room["users"].items()
+                        uid: {"color": d["color"], "position": d["position"]}
+                        for uid, d in room["users"].items()
                         if uid != self.user_id
                     },
                 }
             )
         )
 
-        # Оповещаем остальных о новом пользователе
         await self.channel_layer.group_send(
             self.room_group_name,
             {
@@ -100,12 +87,10 @@ class ChunkConsumer(AsyncWebsocketConsumer):
         )
 
     async def disconnect(self, close_code):
-        """Отключение пользователя"""
-        room = self.rooms.get(self.chunk_id)
+        room = self.rooms.get(self.room_key)
         if room and self.user_id in room["users"]:
             del room["users"][self.user_id]
 
-        # Оповещаем остальных
         await self.channel_layer.group_send(
             self.room_group_name,
             {
@@ -113,28 +98,18 @@ class ChunkConsumer(AsyncWebsocketConsumer):
                 "user_id": self.user_id,
             },
         )
-
-        # Покидаем группу
         await self.channel_layer.group_discard(self.room_group_name, self.channel_name)
 
-    # ==========================================================================
-    # ОБРАБОТКА ВХОДЯЩИХ СООБЩЕНИЙ
-    # ==========================================================================
-
     async def receive(self, text_data):
-        """Обрабатывает сообщения от клиента"""
         data = json.loads(text_data)
-        room = self.rooms.get(self.chunk_id)
+        room = self.rooms.get(self.room_key)
         if not room:
             return
 
         msg_type = data.get("type")
 
-        # ===== СОЗДАНИЕ ОБЪЕКТА =====
         if msg_type == "object_create":
-            client_id = data.get("client_id")  # временный ID от клиента
-
-            # Сервер ВСЕГДА генерирует свой UUID
+            client_id = data.get("client_id")
             server_id = str(uuid.uuid4())
 
             obj_data = {
@@ -149,11 +124,8 @@ class ChunkConsumer(AsyncWebsocketConsumer):
                 "created_by": self.user_id,
             }
 
-            # Сохраняем в кеш комнаты
             room["objects"][server_id] = obj_data
 
-            # Отправляем ВСЕМ (включая создателя) подтверждение
-            # с маппингом client_id -> server_id
             await self.channel_layer.group_send(
                 self.room_group_name,
                 {
@@ -170,10 +142,8 @@ class ChunkConsumer(AsyncWebsocketConsumer):
                 },
             )
 
-        # ===== ОБНОВЛЕНИЕ ОБЪЕКТА =====
         elif msg_type == "object_updated":
             server_id = data.get("server_id") or data.get("object_id")
-
             if not server_id:
                 return
 
@@ -182,7 +152,6 @@ class ChunkConsumer(AsyncWebsocketConsumer):
             scale = data.get("scale")
             params = data.get("params")
 
-            # Обновляем кеш
             if server_id in room["objects"]:
                 obj = room["objects"][server_id]
                 if position:
@@ -194,7 +163,6 @@ class ChunkConsumer(AsyncWebsocketConsumer):
                 if params:
                     obj["params"] = params
 
-            # Транслируем всем КРОМЕ отправителя
             await self.channel_layer.group_send(
                 self.room_group_name,
                 {
@@ -208,10 +176,8 @@ class ChunkConsumer(AsyncWebsocketConsumer):
                 },
             )
 
-        # ===== УДАЛЕНИЕ ОБЪЕКТА =====
         elif msg_type == "object_delete":
             server_id = data.get("server_id") or data.get("object_id")
-
             if server_id and server_id in room["objects"]:
                 del room["objects"][server_id]
 
@@ -224,10 +190,8 @@ class ChunkConsumer(AsyncWebsocketConsumer):
                 },
             )
 
-        # ===== ПЕРЕМЕЩЕНИЕ КУРСОРА =====
         elif msg_type == "cursor_move":
             position = data.get("position", {"x": 0, "y": 0, "z": 0})
-
             if self.user_id in room["users"]:
                 room["users"][self.user_id]["position"] = position
 
@@ -241,12 +205,7 @@ class ChunkConsumer(AsyncWebsocketConsumer):
                 },
             )
 
-    # ==========================================================================
-    # ОТПРАВКА СОБЫТИЙ КЛИЕНТАМ
-    # ==========================================================================
-
     async def object_created(self, event):
-        """Трансляция создания объекта"""
         await self.send(
             text_data=json.dumps(
                 {
@@ -265,7 +224,6 @@ class ChunkConsumer(AsyncWebsocketConsumer):
         )
 
     async def object_updated_broadcast(self, event):
-        """Трансляция обновления объекта (только другим пользователям)"""
         if event["user_id"] != self.user_id:
             await self.send(
                 text_data=json.dumps(
@@ -282,7 +240,6 @@ class ChunkConsumer(AsyncWebsocketConsumer):
             )
 
     async def object_deleted(self, event):
-        """Трансляция удаления объекта"""
         if event["user_id"] != self.user_id:
             await self.send(
                 text_data=json.dumps(
@@ -294,7 +251,6 @@ class ChunkConsumer(AsyncWebsocketConsumer):
             )
 
     async def cursor_moved(self, event):
-        """Трансляция перемещения курсора"""
         if event["user_id"] != self.user_id:
             await self.send(
                 text_data=json.dumps(
@@ -308,7 +264,6 @@ class ChunkConsumer(AsyncWebsocketConsumer):
             )
 
     async def user_joined(self, event):
-        """Оповещение о новом пользователе"""
         await self.send(
             text_data=json.dumps(
                 {
@@ -321,7 +276,6 @@ class ChunkConsumer(AsyncWebsocketConsumer):
         )
 
     async def user_left(self, event):
-        """Оповещение об уходе пользователя"""
         await self.send(
             text_data=json.dumps(
                 {

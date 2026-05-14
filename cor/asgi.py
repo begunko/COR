@@ -1,8 +1,9 @@
+# cor/asgi.py
 import os
 from django.core.asgi import get_asgi_application
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
-from scenes.routing import websocket_urlpatterns
+from cor.routing import websocket_urlpatterns  # ← новый импорт
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
 

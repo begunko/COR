@@ -68,7 +68,7 @@ class WorldAdmin(admin.ModelAdmin):
         ).first()
 
         if center_chunk:
-            url = f"/editor/?world_id={obj.id}&chunk_id={center_chunk.id}"
+            url = f"/editor/chunk/{center_chunk.id}"
             return format_html(
                 '<a href="{}" target="_blank" style="background: #ff6600; color: white; '
                 'padding: 5px 15px; border-radius: 5px; text-decoration: none;">▶ Открыть</a>',
@@ -143,8 +143,7 @@ class ChunkAdmin(admin.ModelAdmin):
 
     def open_in_editor(self, obj):
         """Кнопка для открытия чанка в редакторе"""
-        world_id = obj.world.id if obj.world else ""
-        url = f"/editor/?world_id={world_id}&chunk_id={obj.id}"
+        url = f"/editor/chunk/{obj.id}"
         return format_html(
             '<a href="{}" target="_blank" style="background: #ff6600; color: white; '
             'padding: 3px 12px; border-radius: 5px; text-decoration: none;">▶</a>',

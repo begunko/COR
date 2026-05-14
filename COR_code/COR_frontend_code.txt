@@ -1,8 +1,8 @@
 ================================================================================
 ПРОЕКТ: COR (Frontend)
-Дата создания отчёта: 2026-05-14 16:19:37
+Дата создания отчёта: 2026-05-14 18:21:41
 Режим сбора: frontend
-Исключено файлов: 1
+Исключено файлов: 0
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
@@ -11,17 +11,17 @@
   static\js\admin.js (0.7 KB)
   static\js\core\BabylonBridge.js (1.0 KB)
   static\js\core\BabylonScene.js (6.9 KB)
-  static\js\core\Config.js (1.5 KB)
+  static\js\core\Config.js (2.1 KB)
   static\js\core\NetworkManager.js (2.5 KB)
   static\js\core\ObjectManager.js (10.6 KB)
-  static\js\core\RealtimeSync.js (6.2 KB)
+  static\js\core\RealtimeSync.js (6.1 KB)
   static\js\core\SyncManager.js (4.7 KB)
   static\js\core\WebSocketClient.js (1.2 KB)
   static\js\editor\BabylonToolbar.js (5.9 KB)
   static\js\editor\InspectorPanel.js (2.8 KB)
   static\js\editor\Keyboard.js (1.6 KB)
   static\js\editor\SaveManager.js (4.7 KB)
-  static\js\editor.js (7.4 KB)
+  static\js\editor.js (7.5 KB)
   static\js\monitoring.js (8.2 KB)
   static\js\objects\BabylonMeshFactory.js (7.7 KB)
   static\js\portal.js (1.8 KB)
@@ -37,7 +37,7 @@
   templates\editor\includes\left_panel.html (1.9 KB)
   templates\editor\includes\scripts.html (0.5 KB)
   templates\editor\includes\topbar.html (1.2 KB)
-  templates\editor\includes\viewport.html (1.3 KB)
+  templates\editor\includes\viewport.html (1.2 KB)
   templates\editor\index.html (0.5 KB)
   templates\monitoring\includes\footer.html (0.1 KB)
   templates\monitoring\includes\head.html (0.2 KB)
@@ -2078,45 +2078,65 @@ export class BabylonSceneManager {
 🟢 ============================================================================
 📍 ПУТЬ: static\js\core\Config.js
 📄 ФАЙЛ: Config.js
-📊 РАЗМЕР: 1.5 KB | СТРОК: 36
+📊 РАЗМЕР: 2.1 KB | СТРОК: 56
 ================================================================================
 
 // static/js/core/Config.js
-// ==============================================================================
-// КОНФИГУРАЦИЯ — рабочая схема с двумя портами
-// ==============================================================================
-
 const urlParams = new URLSearchParams(window.location.search);
+const pathParts = window.location.pathname.split('/').filter(Boolean);
 
-const HTTP_PORT = '8001';  // Django runserver (статика + API)
-const WS_PORT = '8000';    // Daphne (WebSocket)
+const HTTP_PORT = '8001';
+const WS_PORT = '8000';
+
+// Определяем сущность из URL: /editor/<тип>/<id>/
+// Примеры:
+//   /editor/chunk/<id>/  → { type: 'chunk', id: '<id>' }
+//   /editor/asset/<id>/  → { type: 'asset', id: '<id>' }
+//   /editor/tool/<id>/   → { type: 'tool', id: '<id>' }
+//   /editor/             → фолбек
+function getEntityFromURL() {
+    // Если URL имеет формат /editor/<что-то>/<что-то>/
+    if (pathParts[0] === 'editor' && pathParts.length >= 3) {
+        return {
+            type: pathParts[1],  // первое после editor — тип сущности
+            id: pathParts[2],    // второе после editor — UUID
+        };
+    }
+    // Фолбек: /editor/ без параметров
+    return {
+        type: 'chunk',
+        id: urlParams.get('chunk_id') || 'demo-chunk',
+    };
+}
+
+const entity = getEntityFromURL();
 
 export const Config = {
-    // Чанк и мир из URL
-    chunkId: urlParams.get('chunk_id') || 'demo-chunk',
-    worldId: urlParams.get('world_id') || null,
+    entityType: entity.type,
+    entityId: entity.id,
 
-    // Порты (те самые, которые работают!)
+    get chunkId() { return this.entityType === 'chunk' ? this.entityId : 'demo-chunk'; },
+    get worldId() { return urlParams.get('world_id') || null; },
+
     httpPort: HTTP_PORT,
     wsPort: WS_PORT,
-
-    // Хост (без порта)
     hostname: window.location.hostname,
 
-    // Полные URL
     get apiBase() { return `http://${this.hostname}:${this.httpPort}`; },
     get wsBase() { return `ws://${this.hostname}:${this.wsPort}`; },
 
-    // API endpoints
+    get wsUrl() {
+        return `${this.wsBase}/ws/${this.entityType}/${this.entityId}/`;
+    },
+
     get chunkLoadUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/load/`; },
     get chunkSaveUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/save/`; },
     get toolbarUrl() { return `${this.apiBase}/api/v1/toolbar/${this.worldId ? `world/${this.worldId}/` : ''}`; },
     get assetsUrl() { return `${this.apiBase}/api/v1/assets/`; },
 };
 
-// Для отладки
-console.log(`🌍 Мир: ${Config.worldId} | 📦 Чанк: ${Config.chunkId}`);
-console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsBase}`);
+console.log(`🎮 Сущность: ${Config.entityType}/${Config.entityId}`);
+console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsUrl}`);
 
 
 🟢 ============================================================================
@@ -2510,7 +2530,7 @@ export class ObjectManager {
 🟢 ============================================================================
 📍 ПУТЬ: static\js\core\RealtimeSync.js
 📄 ФАЙЛ: RealtimeSync.js
-📊 РАЗМЕР: 6.2 KB | СТРОК: 168
+📊 РАЗМЕР: 6.1 KB | СТРОК: 168
 ================================================================================
 
 // static/js/core/RealtimeSync.js
@@ -2543,7 +2563,7 @@ export class RealtimeSync {
     /** Подключиться */
     connect() {
         this.sync = new SyncManager(
-            `${Config.wsBase}/ws/chunk/${Config.chunkId}/`,
+            Config.wsUrl,
             {
                 onWelcome: (data) => this._onWelcome(data),
                 onObjectUpdated: (data) => this._onObjectUpdated(data),
@@ -3287,11 +3307,12 @@ export function createSaveManager({ om, mode, entityId, setStatus, updateChildre
 🟢 ============================================================================
 📍 ПУТЬ: static\js\editor.js
 📄 ФАЙЛ: editor.js
-📊 РАЗМЕР: 7.4 KB | СТРОК: 201
+📊 РАЗМЕР: 7.5 KB | СТРОК: 211
 ================================================================================
 
 // static/js/editor.js — ЕДИНЫЙ РЕДАКТОР ДЛЯ ВСЕХ РЕЖИМОВ
 import * as BABYLON from './core/BabylonBridge.js';
+import { Config } from './core/Config.js';
 import { BabylonSceneManager } from './core/BabylonScene.js';
 import { ObjectManager } from './core/ObjectManager.js';
 import { RealtimeSync } from './core/RealtimeSync.js';
@@ -3301,9 +3322,9 @@ import { createInspectorPanel } from './editor/InspectorPanel.js';
 import { initKeyboard } from './editor/Keyboard.js';
 
 // ========== РЕЖИМ ==========
-const MODE = document.body.dataset.mode || 'world';
-const ENTITY_ID = document.body.dataset.entityId || null;
-console.log(`🎮 COR Editor — режим: ${MODE}${ENTITY_ID ? `, id: ${ENTITY_ID}` : ''}`);
+const MODE = Config.entityType;   // 'chunk' | 'asset' | 'tool' | ...
+const ENTITY_ID = Config.entityId;
+console.log(`🎮 COR Editor — сущность: ${MODE}/${ENTITY_ID}`);
 
 // ========== СЦЕНА ==========
 const sm = new BabylonSceneManager();
@@ -3344,7 +3365,6 @@ const saveMgr = createSaveManager({
 
 // ========== ВЫДЕЛЕНИЕ ==========
 let selected = null;
-
 function getSelected() { return selected; }
 
 scene.onPointerObservable.add((info) => {
@@ -3365,7 +3385,7 @@ function selectMesh(mesh) {
         mesh._savedColor = mesh.material.albedoColor.clone();
         mesh.material.albedoColor = new BABYLON.Color3(1, 0.6, 0);
     }
-    saveMgr.scheduleSave();
+    scheduleSave();
 }
 
 function deselectAll() {
@@ -3385,58 +3405,66 @@ om.createGeometry = function (...args) {
     return mesh;
 };
 
-// ========== СИНХРОНИЗАЦИЯ (только для мира) ==========
-if (MODE === 'world') {
-    const sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
+// ========== СИНХРОНИЗАЦИЯ (ВСЕ РЕЖИМЫ) ==========
+let sync = null;
+if (Config.wsUrl) {
+    sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
     sync.connect();
+}
 
-    const toolbar = new BabylonToolbar(scene, sm, {
-        onToolSelected: (tool) => {
-            const params = tool.default_params || {};
-            const geometry = params.geometry || 'BoxGeometry';
+// ========== ТУЛБАР (ВСЕ РЕЖИМЫ) ==========
+const toolbar = new BabylonToolbar(scene, sm, {
+    onToolSelected: (tool) => {
+        const params = tool.default_params || {};
+        const geometry = params.geometry || 'BoxGeometry';
 
-            if (geometry === 'Group' && params.children) {
-                const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
-                group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
-                group.metadata = { id: `${tool.name}-${Date.now()}`, type: 'group', geometry: 'Group', params };
-                params.children.forEach(childParams => {
-                    const method = `Create${(childParams.geometry || 'BoxGeometry').replace('Geometry', '')}`;
-                    const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
-                    if (childParams.position) child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
-                    child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
-                    child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
-                    child.isPickable = true;
-                    child.setParent(group);
-                });
-                om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
-                sync.sendCreate(group);
-                selectMesh(group);
-            } else {
-                const name = geometry.replace('Geometry', '');
-                const method = `Create${name}`;
-                const mesh = om.createGeometry(name, method, params, null, params.color,
-                    new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4));
-                sync.sendCreate(mesh);
-                selectMesh(mesh);
-            }
-            sync.scheduleSave();
-        },
-        onDelete: () => {
-            if (!selected) return;
-            const id = selected.metadata?.id;
-            sync.sendDelete(id);
-            om.removeObject(id);
-            deselectAll();
-            sync.scheduleSave();
-        },
-        onStatusChange: setStatus,
-    });
+        if (geometry === 'Group' && params.children) {
+            const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
+            group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
+            group.metadata = { id: `${tool.name}-${Date.now()}`, type: 'group', geometry: 'Group', params };
+            params.children.forEach(childParams => {
+                const method = `Create${(childParams.geometry || 'BoxGeometry').replace('Geometry', '')}`;
+                const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
+                if (childParams.position) child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
+                child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
+                child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
+                child.isPickable = true;
+                child.setParent(group);
+            });
+            om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
+            if (sync) sync.sendCreate(group);
+            selectMesh(group);
+        } else {
+            const name = geometry.replace('Geometry', '');
+            const method = `Create${name}`;
+            const mesh = om.createGeometry(name, method, params, null, params.color,
+                new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4));
+            if (sync) sync.sendCreate(mesh);
+            selectMesh(mesh);
+        }
+        scheduleSave();
+    },
+    onDelete: () => {
+        if (!selected) return;
+        const id = selected.metadata?.id;
+        if (sync) sync.sendDelete(id);
+        om.removeObject(id);
+        deselectAll();
+        scheduleSave();
+    },
+    onStatusChange: setStatus,
+});
 
-    toolbar.createWithoutGizmo = function () {
-        this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
-        this._loadFromDatabase();
-    };
-    toolbar.createWithoutGizmo();
+toolbar.createWithoutGizmo = function () {
+    this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
+    this._loadFromDatabase();
+};
+toolbar.createWithoutGizmo();
+
+// ========== АВТОСОХРАНЕНИЕ (единый вызов) ==========
+function scheduleSave() {
+    if (sync) sync.scheduleSave();
+    else saveMgr.scheduleSave();
 }
 
 // ========== КЛАВИШИ ==========
@@ -3445,22 +3473,24 @@ initKeyboard({
     getSelected,
     deselectAll,
     updateChildren: () => inspector.updateChildren(),
-    scheduleSave: () => saveMgr.scheduleSave(),
+    scheduleSave,
     highlightGizmoButton
 });
 
 // ========== ЗАГРУЗКА ПРИ СТАРТЕ ==========
-if (MODE !== 'world') {
+if (MODE !== 'chunk') {
     saveMgr.load();
 }
 
 // ========== УДАЛЕНИЕ (кнопка) ==========
 document.getElementById('delete-insp-btn')?.addEventListener('click', () => {
     if (!selected) return;
-    om.removeObject(selected.metadata?.id);
+    const id = selected.metadata?.id;
+    if (sync) sync.sendDelete(id);
+    om.removeObject(id);
     deselectAll();
     inspector.updateChildren();
-    saveMgr.scheduleSave();
+    scheduleSave();
 });
 
 // ========== UI: Гизмо-кнопки ==========
@@ -4320,7 +4350,7 @@ if (localStorage.getItem('cor_token')) {
         <button class="cor-btn cor-btn--icon active" data-mode="translate" title="Перемещение (W)">↕</button>
         <button class="cor-btn cor-btn--icon" data-mode="rotate" title="Вращение (E)">↻</button>
         <button class="cor-btn cor-btn--icon" data-mode="scale" title="Масштаб (R)">⤢</button>
-        {% if mode == 'world' %}
+        {% if mode == 'chunk' %}
           <button class="cor-btn cor-btn--icon" id="snap-grid-insp-btn" title="Сетка">🧲</button>
           <button class="cor-btn cor-btn--icon" id="snap-surface-insp-btn" title="К земле">⤓</button>
         {% endif %}
@@ -4443,17 +4473,11 @@ if (localStorage.getItem('cor_token')) {
 🟢 ============================================================================
 📍 ПУТЬ: templates\editor\includes\viewport.html
 📄 ФАЙЛ: viewport.html
-📊 РАЗМЕР: 1.3 KB | СТРОК: 37
+📊 РАЗМЕР: 1.2 KB | СТРОК: 31
 ================================================================================
 
 <div id="viewport" class="editor-viewport">
   <div id="viewport-grid"></div>
-  <div id="viewport-hex"
-    style="opacity:{% if mode == 'world' %}
-      0.25
-    {% else %}
-      0.15
-    {% endif %};"></div>
   <div id="info" class="editor-info">🎮 Загрузка...</div>
 
   {% if mode == 'world' %}

@@ -1,6 +1,6 @@
 ================================================================================
 ПРОЕКТ: COR (Весь код: бэкенд + фронтенд)
-Дата создания отчёта: 2026-05-14 16:19:37
+Дата создания отчёта: 2026-05-14 18:21:41
 Режим сбора: all
 Исключено файлов: 13
 ================================================================================
@@ -13,13 +13,15 @@
   assets\tests.py (0.1 KB)
   assets\urls.py (0.3 KB)
   assets\views.py (2.2 KB)
-  cor\asgi.py (0.4 KB)
+  cor\asgi.py (0.5 KB)
+  cor\consumers.py (9.4 KB)
+  cor\routing.py (0.4 KB)
   cor\settings.py (3.0 KB)
   cor\urls.py (0.9 KB)
   cor\wsgi.py (0.2 KB)
   devapp\apps.py (0.2 KB)
   editor\apps.py (0.2 KB)
-  editor\urls.py (0.3 KB)
+  editor\urls.py (0.4 KB)
   editor\views.py (0.6 KB)
   manage.py (0.6 KB)
   monitoring\apps.py (0.2 KB)
@@ -32,33 +34,30 @@
   projects\views.py (0.1 KB)
   requirements.txt (0.4 KB)
   ROADMAP.md (10.6 KB)
-  scenes\admin.py (8.2 KB)
+  scenes\admin.py (8.1 KB)
   scenes\apps.py (0.1 KB)
-  scenes\consumers.py (12.7 KB)
   scenes\models\__init__.py (1.1 KB)
   scenes\models\chunk.py (10.0 KB)
   scenes\models\world.py (4.8 KB)
   scenes\models\world_object.py (5.8 KB)
-  scenes\routing.py (0.2 KB)
   scenes\tests.py (0.1 KB)
   scenes\urls.py (0.3 KB)
   scenes\views.py (6.2 KB)
-  static\css\admin.css (1.1 KB)
   static\css\styles.css (34.1 KB)
   static\js\admin.js (0.7 KB)
   static\js\core\BabylonBridge.js (1.0 KB)
   static\js\core\BabylonScene.js (6.9 KB)
-  static\js\core\Config.js (1.5 KB)
+  static\js\core\Config.js (2.1 KB)
   static\js\core\NetworkManager.js (2.5 KB)
   static\js\core\ObjectManager.js (10.6 KB)
-  static\js\core\RealtimeSync.js (6.2 KB)
+  static\js\core\RealtimeSync.js (6.1 KB)
   static\js\core\SyncManager.js (4.7 KB)
   static\js\core\WebSocketClient.js (1.2 KB)
   static\js\editor\BabylonToolbar.js (5.9 KB)
   static\js\editor\InspectorPanel.js (2.8 KB)
   static\js\editor\Keyboard.js (1.6 KB)
   static\js\editor\SaveManager.js (4.7 KB)
-  static\js\editor.js (7.4 KB)
+  static\js\editor.js (7.5 KB)
   static\js\monitoring.js (8.2 KB)
   static\js\objects\BabylonMeshFactory.js (7.7 KB)
   static\js\portal.js (1.8 KB)
@@ -74,7 +73,7 @@
   templates\editor\includes\left_panel.html (1.9 KB)
   templates\editor\includes\scripts.html (0.5 KB)
   templates\editor\includes\topbar.html (1.2 KB)
-  templates\editor\includes\viewport.html (1.3 KB)
+  templates\editor\includes\viewport.html (1.2 KB)
   templates\editor\index.html (0.5 KB)
   templates\monitoring\includes\footer.html (0.1 KB)
   templates\monitoring\includes\head.html (0.2 KB)
@@ -410,14 +409,15 @@ def asset_detail(request, asset_id):
 🟢 ============================================================================
 📍 ПУТЬ: cor\asgi.py
 📄 ФАЙЛ: asgi.py
-📊 РАЗМЕР: 0.4 KB | СТРОК: 14
+📊 РАЗМЕР: 0.5 KB | СТРОК: 15
 ================================================================================
 
+# cor/asgi.py
 import os
 from django.core.asgi import get_asgi_application
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
-from scenes.routing import websocket_urlpatterns
+from cor.routing import websocket_urlpatterns  # ← новый импорт
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
 
@@ -427,6 +427,318 @@ application = ProtocolTypeRouter(
         "websocket": AuthMiddlewareStack(URLRouter(websocket_urlpatterns)),
     }
 )
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\consumers.py
+📄 ФАЙЛ: consumers.py
+📊 РАЗМЕР: 9.4 KB | СТРОК: 286
+================================================================================
+
+# cor/consumers.py
+import json
+import uuid
+from channels.generic.websocket import AsyncWebsocketConsumer
+
+USER_COLORS = [
+    "#ff6600",
+    "#00cc44",
+    "#3388ff",
+    "#ff3377",
+    "#ffcc00",
+    "#33cccc",
+    "#cc33ff",
+    "#ff8833",
+]
+
+
+class EntityConsumer(AsyncWebsocketConsumer):
+    """
+    Универсальная WebSocket-комната для любой сущности:
+    - чанк:   ws/chunk/<id>/
+    - ассет:  ws/asset/<id>/
+    - тул:    ws/tool/<id>/
+    - персонаж: ws/character/<id>/
+    """
+
+    rooms = {}  # Общий словарь комнат
+
+    async def connect(self):
+        # Определяем тип сущности из URL
+        self.entity_type = self.scope["url_route"]["kwargs"].get("entity_type", "chunk")
+        self.entity_id = self.scope["url_route"]["kwargs"]["entity_id"]
+        self.room_key = f"{self.entity_type}_{self.entity_id}"
+        self.room_group_name = f"entity_{self.room_key}"
+
+        # Инициализируем комнату
+        if self.room_key not in self.rooms:
+            self.rooms[self.room_key] = {
+                "users": {},
+                "objects": {},
+                "next_color": 0,
+                "next_user_num": 0,
+            }
+
+        room = self.rooms[self.room_key]
+        room["next_user_num"] += 1
+        self.user_id = f"user_{room['next_user_num']}"
+        color_index = room["next_color"] % len(USER_COLORS)
+        self.user_color = USER_COLORS[color_index]
+        room["next_color"] += 1
+
+        room["users"][self.user_id] = {
+            "color": self.user_color,
+            "position": {"x": 0, "y": 0, "z": 0},
+            "channel_name": self.channel_name,
+        }
+
+        await self.channel_layer.group_add(self.room_group_name, self.channel_name)
+        await self.accept()
+
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "welcome",
+                    "user_id": self.user_id,
+                    "color": self.user_color,
+                    "entity_type": self.entity_type,
+                    "entity_id": self.entity_id,
+                    "objects": room["objects"],
+                    "cursors": {
+                        uid: {"color": d["color"], "position": d["position"]}
+                        for uid, d in room["users"].items()
+                        if uid != self.user_id
+                    },
+                }
+            )
+        )
+
+        await self.channel_layer.group_send(
+            self.room_group_name,
+            {
+                "type": "user_joined",
+                "user_id": self.user_id,
+                "color": self.user_color,
+                "position": {"x": 0, "y": 0, "z": 0},
+            },
+        )
+
+    async def disconnect(self, close_code):
+        room = self.rooms.get(self.room_key)
+        if room and self.user_id in room["users"]:
+            del room["users"][self.user_id]
+
+        await self.channel_layer.group_send(
+            self.room_group_name,
+            {
+                "type": "user_left",
+                "user_id": self.user_id,
+            },
+        )
+        await self.channel_layer.group_discard(self.room_group_name, self.channel_name)
+
+    async def receive(self, text_data):
+        data = json.loads(text_data)
+        room = self.rooms.get(self.room_key)
+        if not room:
+            return
+
+        msg_type = data.get("type")
+
+        if msg_type == "object_create":
+            client_id = data.get("client_id")
+            server_id = str(uuid.uuid4())
+
+            obj_data = {
+                "client_id": client_id,
+                "server_id": server_id,
+                "object_type": data.get("object_type", "mesh"),
+                "color": data.get("color", "#ff6600"),
+                "position": data.get("position", {"x": 0, "y": 0, "z": 0}),
+                "rotation": data.get("rotation", {"x": 0, "y": 0, "z": 0}),
+                "scale": data.get("scale", {"x": 1, "y": 1, "z": 1}),
+                "params": data.get("params", {}),
+                "created_by": self.user_id,
+            }
+
+            room["objects"][server_id] = obj_data
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "object_created",
+                    "client_id": client_id,
+                    "server_id": server_id,
+                    "object_type": obj_data["object_type"],
+                    "color": obj_data["color"],
+                    "position": obj_data["position"],
+                    "rotation": obj_data["rotation"],
+                    "scale": obj_data["scale"],
+                    "params": obj_data["params"],
+                    "user_id": self.user_id,
+                },
+            )
+
+        elif msg_type == "object_updated":
+            server_id = data.get("server_id") or data.get("object_id")
+            if not server_id:
+                return
+
+            position = data.get("position")
+            rotation = data.get("rotation")
+            scale = data.get("scale")
+            params = data.get("params")
+
+            if server_id in room["objects"]:
+                obj = room["objects"][server_id]
+                if position:
+                    obj["position"] = position
+                if rotation:
+                    obj["rotation"] = rotation
+                if scale:
+                    obj["scale"] = scale
+                if params:
+                    obj["params"] = params
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "object_updated_broadcast",
+                    "server_id": server_id,
+                    "position": position,
+                    "rotation": rotation,
+                    "scale": scale,
+                    "params": params,
+                    "user_id": self.user_id,
+                },
+            )
+
+        elif msg_type == "object_delete":
+            server_id = data.get("server_id") or data.get("object_id")
+            if server_id and server_id in room["objects"]:
+                del room["objects"][server_id]
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "object_deleted",
+                    "server_id": server_id,
+                    "user_id": self.user_id,
+                },
+            )
+
+        elif msg_type == "cursor_move":
+            position = data.get("position", {"x": 0, "y": 0, "z": 0})
+            if self.user_id in room["users"]:
+                room["users"][self.user_id]["position"] = position
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "cursor_moved",
+                    "user_id": self.user_id,
+                    "color": self.user_color,
+                    "position": position,
+                },
+            )
+
+    async def object_created(self, event):
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "object_created",
+                    "client_id": event["client_id"],
+                    "server_id": event["server_id"],
+                    "object_type": event["object_type"],
+                    "color": event["color"],
+                    "position": event["position"],
+                    "rotation": event["rotation"],
+                    "scale": event["scale"],
+                    "params": event["params"],
+                    "user_id": event["user_id"],
+                }
+            )
+        )
+
+    async def object_updated_broadcast(self, event):
+        if event["user_id"] != self.user_id:
+            await self.send(
+                text_data=json.dumps(
+                    {
+                        "type": "object_updated",
+                        "server_id": event["server_id"],
+                        "position": event.get("position"),
+                        "rotation": event.get("rotation"),
+                        "scale": event.get("scale"),
+                        "params": event.get("params"),
+                        "user_id": event["user_id"],
+                    }
+                )
+            )
+
+    async def object_deleted(self, event):
+        if event["user_id"] != self.user_id:
+            await self.send(
+                text_data=json.dumps(
+                    {
+                        "type": "object_deleted",
+                        "server_id": event["server_id"],
+                    }
+                )
+            )
+
+    async def cursor_moved(self, event):
+        if event["user_id"] != self.user_id:
+            await self.send(
+                text_data=json.dumps(
+                    {
+                        "type": "cursor_moved",
+                        "user_id": event["user_id"],
+                        "color": event["color"],
+                        "position": event["position"],
+                    }
+                )
+            )
+
+    async def user_joined(self, event):
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "cursor_moved",
+                    "user_id": event["user_id"],
+                    "color": event["color"],
+                    "position": event["position"],
+                }
+            )
+        )
+
+    async def user_left(self, event):
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "user_left",
+                    "user_id": event["user_id"],
+                }
+            )
+        )
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\routing.py
+📄 ФАЙЛ: routing.py
+📊 РАЗМЕР: 0.4 KB | СТРОК: 10
+================================================================================
+
+# cor/routing.py
+from django.urls import re_path
+from . import consumers
+
+websocket_urlpatterns = [
+    re_path(r"ws/chunk/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+    re_path(r"ws/asset/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+    re_path(r"ws/tool/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+    re_path(r"ws/character/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+]
 
 
 🟢 ============================================================================
@@ -632,9 +944,10 @@ class EditorConfig(AppConfig):
 🟢 ============================================================================
 📍 ПУТЬ: editor\urls.py
 📄 ФАЙЛ: urls.py
-📊 РАЗМЕР: 0.3 KB | СТРОК: 9
+📊 РАЗМЕР: 0.4 KB | СТРОК: 10
 ================================================================================
 
+# editor/urls.py
 from django.urls import path
 from . import views
 
@@ -1309,7 +1622,7 @@ COR Engine — это браузерный 3D-движок для **совмес
 🟢 ============================================================================
 📍 ПУТЬ: scenes\admin.py
 📄 ФАЙЛ: admin.py
-📊 РАЗМЕР: 8.2 KB | СТРОК: 235
+📊 РАЗМЕР: 8.1 KB | СТРОК: 234
 ================================================================================
 
 # scenes/admin.py
@@ -1382,7 +1695,7 @@ class WorldAdmin(admin.ModelAdmin):
         ).first()
 
         if center_chunk:
-            url = f"/editor/?world_id={obj.id}&chunk_id={center_chunk.id}"
+            url = f"/editor/chunk/{center_chunk.id}"
             return format_html(
                 '<a href="{}" target="_blank" style="background: #ff6600; color: white; '
                 'padding: 5px 15px; border-radius: 5px; text-decoration: none;">▶ Открыть</a>',
@@ -1457,8 +1770,7 @@ class ChunkAdmin(admin.ModelAdmin):
 
     def open_in_editor(self, obj):
         """Кнопка для открытия чанка в редакторе"""
-        world_id = obj.world.id if obj.world else ""
-        url = f"/editor/?world_id={world_id}&chunk_id={obj.id}"
+        url = f"/editor/chunk/{obj.id}"
         return format_html(
             '<a href="{}" target="_blank" style="background: #ff6600; color: white; '
             'padding: 3px 12px; border-radius: 5px; text-decoration: none;">▶</a>',
@@ -1561,346 +1873,6 @@ from django.apps import AppConfig
 class ScenesConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "scenes"
-
-
-🟢 ============================================================================
-📍 ПУТЬ: scenes\consumers.py
-📄 ФАЙЛ: consumers.py
-📊 РАЗМЕР: 12.7 KB | СТРОК: 332
-================================================================================
-
-# scenes/consumers.py
-# ==============================================================================
-# WEBSOCKET CONSUMER — реал-тайм совместное редактирование чанка
-#
-# Принцип работы:
-#   1. Клиент подключается к ws://.../ws/chunk/<chunk_id>/
-#   2. Сервер назначает user_id и цвет курсора
-#   3. При создании объекта клиент отправляет временный client_id
-#   4. Сервер создаёт WorldObject с СВОИМ UUID и возвращает mapping
-#   5. Все изменения транслируются всем участникам комнаты
-# ==============================================================================
-
-import json
-import uuid
-from channels.generic.websocket import AsyncWebsocketConsumer
-
-# Цвета для курсоров пользователей
-USER_COLORS = [
-    "#ff6600",  # оранжевый
-    "#00cc44",  # зелёный
-    "#3388ff",  # синий
-    "#ff3377",  # розовый
-    "#ffcc00",  # жёлтый
-    "#33cccc",  # бирюзовый
-    "#cc33ff",  # фиолетовый
-    "#ff8833",  # персиковый
-]
-
-
-class ChunkConsumer(AsyncWebsocketConsumer):
-    """
-    WebSocket-комната для одного чанка.
-    Все пользователи в комнате видят изменения друг друга в реальном времени.
-    """
-
-    # Общий словарь комнат (в памяти сервера)
-    # В продакшене нужно заменить на Redis
-    rooms = {}
-
-    async def connect(self):
-        """Подключение нового пользователя к чанку"""
-        self.chunk_id = self.scope["url_route"]["kwargs"]["chunk_id"]
-        self.room_group_name = f"chunk_{self.chunk_id}"
-
-        # Инициализируем комнату, если её ещё нет
-        if self.chunk_id not in self.rooms:
-            self.rooms[self.chunk_id] = {
-                "users": {},  # {user_id: {color, position, channel_name}}
-                "objects": {},  # {server_uuid: {object_data}} — кеш объектов комнаты
-                "next_color": 0,  # счётчик для раздачи цветов
-                "next_user_num": 0,  # счётчик для user_id
-            }
-
-        room = self.rooms[self.chunk_id]
-
-        # Назначаем пользователю ID и цвет
-        room["next_user_num"] += 1
-        self.user_id = f"user_{room['next_user_num']}"
-        color_index = room["next_color"] % len(USER_COLORS)
-        self.user_color = USER_COLORS[color_index]
-        room["next_color"] += 1
-
-        # Сохраняем данные пользователя
-        room["users"][self.user_id] = {
-            "color": self.user_color,
-            "position": {"x": 0, "y": 0, "z": 0},
-            "channel_name": self.channel_name,
-        }
-
-        # Добавляем в группу
-        await self.channel_layer.group_add(self.room_group_name, self.channel_name)
-        await self.accept()
-
-        # Отправляем приветствие с текущим состоянием комнаты
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "welcome",
-                    "user_id": self.user_id,
-                    "color": self.user_color,
-                    "objects": room["objects"],  # все объекты в комнате
-                    "cursors": {
-                        uid: {"color": data["color"], "position": data["position"]}
-                        for uid, data in room["users"].items()
-                        if uid != self.user_id
-                    },
-                }
-            )
-        )
-
-        # Оповещаем остальных о новом пользователе
-        await self.channel_layer.group_send(
-            self.room_group_name,
-            {
-                "type": "user_joined",
-                "user_id": self.user_id,
-                "color": self.user_color,
-                "position": {"x": 0, "y": 0, "z": 0},
-            },
-        )
-
-    async def disconnect(self, close_code):
-        """Отключение пользователя"""
-        room = self.rooms.get(self.chunk_id)
-        if room and self.user_id in room["users"]:
-            del room["users"][self.user_id]
-
-        # Оповещаем остальных
-        await self.channel_layer.group_send(
-            self.room_group_name,
-            {
-                "type": "user_left",
-                "user_id": self.user_id,
-            },
-        )
-
-        # Покидаем группу
-        await self.channel_layer.group_discard(self.room_group_name, self.channel_name)
-
-    # ==========================================================================
-    # ОБРАБОТКА ВХОДЯЩИХ СООБЩЕНИЙ
-    # ==========================================================================
-
-    async def receive(self, text_data):
-        """Обрабатывает сообщения от клиента"""
-        data = json.loads(text_data)
-        room = self.rooms.get(self.chunk_id)
-        if not room:
-            return
-
-        msg_type = data.get("type")
-
-        # ===== СОЗДАНИЕ ОБЪЕКТА =====
-        if msg_type == "object_create":
-            client_id = data.get("client_id")  # временный ID от клиента
-
-            # Сервер ВСЕГДА генерирует свой UUID
-            server_id = str(uuid.uuid4())
-
-            obj_data = {
-                "client_id": client_id,
-                "server_id": server_id,
-                "object_type": data.get("object_type", "mesh"),
-                "color": data.get("color", "#ff6600"),
-                "position": data.get("position", {"x": 0, "y": 0, "z": 0}),
-                "rotation": data.get("rotation", {"x": 0, "y": 0, "z": 0}),
-                "scale": data.get("scale", {"x": 1, "y": 1, "z": 1}),
-                "params": data.get("params", {}),
-                "created_by": self.user_id,
-            }
-
-            # Сохраняем в кеш комнаты
-            room["objects"][server_id] = obj_data
-
-            # Отправляем ВСЕМ (включая создателя) подтверждение
-            # с маппингом client_id -> server_id
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "object_created",
-                    "client_id": client_id,
-                    "server_id": server_id,
-                    "object_type": obj_data["object_type"],
-                    "color": obj_data["color"],
-                    "position": obj_data["position"],
-                    "rotation": obj_data["rotation"],
-                    "scale": obj_data["scale"],
-                    "params": obj_data["params"],
-                    "user_id": self.user_id,
-                },
-            )
-
-        # ===== ОБНОВЛЕНИЕ ОБЪЕКТА =====
-        elif msg_type == "object_updated":
-            server_id = data.get("server_id") or data.get("object_id")
-
-            if not server_id:
-                return
-
-            position = data.get("position")
-            rotation = data.get("rotation")
-            scale = data.get("scale")
-            params = data.get("params")
-
-            # Обновляем кеш
-            if server_id in room["objects"]:
-                obj = room["objects"][server_id]
-                if position:
-                    obj["position"] = position
-                if rotation:
-                    obj["rotation"] = rotation
-                if scale:
-                    obj["scale"] = scale
-                if params:
-                    obj["params"] = params
-
-            # Транслируем всем КРОМЕ отправителя
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "object_updated_broadcast",
-                    "server_id": server_id,
-                    "position": position,
-                    "rotation": rotation,
-                    "scale": scale,
-                    "params": params,
-                    "user_id": self.user_id,
-                },
-            )
-
-        # ===== УДАЛЕНИЕ ОБЪЕКТА =====
-        elif msg_type == "object_delete":
-            server_id = data.get("server_id") or data.get("object_id")
-
-            if server_id and server_id in room["objects"]:
-                del room["objects"][server_id]
-
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "object_deleted",
-                    "server_id": server_id,
-                    "user_id": self.user_id,
-                },
-            )
-
-        # ===== ПЕРЕМЕЩЕНИЕ КУРСОРА =====
-        elif msg_type == "cursor_move":
-            position = data.get("position", {"x": 0, "y": 0, "z": 0})
-
-            if self.user_id in room["users"]:
-                room["users"][self.user_id]["position"] = position
-
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "cursor_moved",
-                    "user_id": self.user_id,
-                    "color": self.user_color,
-                    "position": position,
-                },
-            )
-
-    # ==========================================================================
-    # ОТПРАВКА СОБЫТИЙ КЛИЕНТАМ
-    # ==========================================================================
-
-    async def object_created(self, event):
-        """Трансляция создания объекта"""
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "object_created",
-                    "client_id": event["client_id"],
-                    "server_id": event["server_id"],
-                    "object_type": event["object_type"],
-                    "color": event["color"],
-                    "position": event["position"],
-                    "rotation": event["rotation"],
-                    "scale": event["scale"],
-                    "params": event["params"],
-                    "user_id": event["user_id"],
-                }
-            )
-        )
-
-    async def object_updated_broadcast(self, event):
-        """Трансляция обновления объекта (только другим пользователям)"""
-        if event["user_id"] != self.user_id:
-            await self.send(
-                text_data=json.dumps(
-                    {
-                        "type": "object_updated",
-                        "server_id": event["server_id"],
-                        "position": event.get("position"),
-                        "rotation": event.get("rotation"),
-                        "scale": event.get("scale"),
-                        "params": event.get("params"),
-                        "user_id": event["user_id"],
-                    }
-                )
-            )
-
-    async def object_deleted(self, event):
-        """Трансляция удаления объекта"""
-        if event["user_id"] != self.user_id:
-            await self.send(
-                text_data=json.dumps(
-                    {
-                        "type": "object_deleted",
-                        "server_id": event["server_id"],
-                    }
-                )
-            )
-
-    async def cursor_moved(self, event):
-        """Трансляция перемещения курсора"""
-        if event["user_id"] != self.user_id:
-            await self.send(
-                text_data=json.dumps(
-                    {
-                        "type": "cursor_moved",
-                        "user_id": event["user_id"],
-                        "color": event["color"],
-                        "position": event["position"],
-                    }
-                )
-            )
-
-    async def user_joined(self, event):
-        """Оповещение о новом пользователе"""
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "cursor_moved",
-                    "user_id": event["user_id"],
-                    "color": event["color"],
-                    "position": event["position"],
-                }
-            )
-        )
-
-    async def user_left(self, event):
-        """Оповещение об уходе пользователя"""
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "user_left",
-                    "user_id": event["user_id"],
-                }
-            )
-        )
 
 
 🟢 ============================================================================
@@ -2506,23 +2478,6 @@ class WorldObject(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\routing.py
-📄 ФАЙЛ: routing.py
-📊 РАЗМЕР: 0.2 KB | СТРОК: 9
-================================================================================
-
-from django.urls import re_path
-from . import consumers
-
-websocket_urlpatterns = [
-    re_path(
-        r"ws/chunk/(?P<chunk_id>[^/]+)/$",
-        consumers.ChunkConsumer.as_asgi(),
-    ),
-]
-
-
-🟢 ============================================================================
 📍 ПУТЬ: scenes\tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
@@ -2749,47 +2704,6 @@ def user_worlds(request):
             ]
         }
     )
-
-
-🟢 ============================================================================
-📍 ПУТЬ: static\css\admin.css
-📄 ФАЙЛ: admin.css
-📊 РАЗМЕР: 1.1 KB | СТРОК: 33
-================================================================================
-
-/**
- * ================================================================
- * COR ENGINE — Admin Panel Logic
- * ================================================================
- */
-
-'use strict';
-
-document.addEventListener('DOMContentLoaded', ()=> {
-        console.log('💻 COR Admin Panel v1.0');
-
-        // Убираем стандартный заголовок Django если он ещё виден
-        removeDjangoHeader();
-    });
-
-/**
- * Убирает стандартный заголовок Django "Администрирование Django"
- */
-function removeDjangoHeader() {
-    // Скрываем через CSS (уже в styles.css) + удаляем если остался
-    const header=document.getElementById('header');
-
-    if (header) {
-        header.style.display='none';
-    }
-
-    // Убираем заголовок страницы если он стандартный
-    const contentH1=document.querySelector('#content h1');
-
-    if (contentH1 && contentH1.textContent.includes('Администрирование')) {
-        contentH1.style.display='none';
-    }
-}
 
 
 🟢 ============================================================================
@@ -4814,45 +4728,65 @@ export class BabylonSceneManager {
 🟢 ============================================================================
 📍 ПУТЬ: static\js\core\Config.js
 📄 ФАЙЛ: Config.js
-📊 РАЗМЕР: 1.5 KB | СТРОК: 36
+📊 РАЗМЕР: 2.1 KB | СТРОК: 56
 ================================================================================
 
 // static/js/core/Config.js
-// ==============================================================================
-// КОНФИГУРАЦИЯ — рабочая схема с двумя портами
-// ==============================================================================
-
 const urlParams = new URLSearchParams(window.location.search);
+const pathParts = window.location.pathname.split('/').filter(Boolean);
 
-const HTTP_PORT = '8001';  // Django runserver (статика + API)
-const WS_PORT = '8000';    // Daphne (WebSocket)
+const HTTP_PORT = '8001';
+const WS_PORT = '8000';
+
+// Определяем сущность из URL: /editor/<тип>/<id>/
+// Примеры:
+//   /editor/chunk/<id>/  → { type: 'chunk', id: '<id>' }
+//   /editor/asset/<id>/  → { type: 'asset', id: '<id>' }
+//   /editor/tool/<id>/   → { type: 'tool', id: '<id>' }
+//   /editor/             → фолбек
+function getEntityFromURL() {
+    // Если URL имеет формат /editor/<что-то>/<что-то>/
+    if (pathParts[0] === 'editor' && pathParts.length >= 3) {
+        return {
+            type: pathParts[1],  // первое после editor — тип сущности
+            id: pathParts[2],    // второе после editor — UUID
+        };
+    }
+    // Фолбек: /editor/ без параметров
+    return {
+        type: 'chunk',
+        id: urlParams.get('chunk_id') || 'demo-chunk',
+    };
+}
+
+const entity = getEntityFromURL();
 
 export const Config = {
-    // Чанк и мир из URL
-    chunkId: urlParams.get('chunk_id') || 'demo-chunk',
-    worldId: urlParams.get('world_id') || null,
+    entityType: entity.type,
+    entityId: entity.id,
 
-    // Порты (те самые, которые работают!)
+    get chunkId() { return this.entityType === 'chunk' ? this.entityId : 'demo-chunk'; },
+    get worldId() { return urlParams.get('world_id') || null; },
+
     httpPort: HTTP_PORT,
     wsPort: WS_PORT,
-
-    // Хост (без порта)
     hostname: window.location.hostname,
 
-    // Полные URL
     get apiBase() { return `http://${this.hostname}:${this.httpPort}`; },
     get wsBase() { return `ws://${this.hostname}:${this.wsPort}`; },
 
-    // API endpoints
+    get wsUrl() {
+        return `${this.wsBase}/ws/${this.entityType}/${this.entityId}/`;
+    },
+
     get chunkLoadUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/load/`; },
     get chunkSaveUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/save/`; },
     get toolbarUrl() { return `${this.apiBase}/api/v1/toolbar/${this.worldId ? `world/${this.worldId}/` : ''}`; },
     get assetsUrl() { return `${this.apiBase}/api/v1/assets/`; },
 };
 
-// Для отладки
-console.log(`🌍 Мир: ${Config.worldId} | 📦 Чанк: ${Config.chunkId}`);
-console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsBase}`);
+console.log(`🎮 Сущность: ${Config.entityType}/${Config.entityId}`);
+console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsUrl}`);
 
 
 🟢 ============================================================================
@@ -5246,7 +5180,7 @@ export class ObjectManager {
 🟢 ============================================================================
 📍 ПУТЬ: static\js\core\RealtimeSync.js
 📄 ФАЙЛ: RealtimeSync.js
-📊 РАЗМЕР: 6.2 KB | СТРОК: 168
+📊 РАЗМЕР: 6.1 KB | СТРОК: 168
 ================================================================================
 
 // static/js/core/RealtimeSync.js
@@ -5279,7 +5213,7 @@ export class RealtimeSync {
     /** Подключиться */
     connect() {
         this.sync = new SyncManager(
-            `${Config.wsBase}/ws/chunk/${Config.chunkId}/`,
+            Config.wsUrl,
             {
                 onWelcome: (data) => this._onWelcome(data),
                 onObjectUpdated: (data) => this._onObjectUpdated(data),
@@ -6023,11 +5957,12 @@ export function createSaveManager({ om, mode, entityId, setStatus, updateChildre
 🟢 ============================================================================
 📍 ПУТЬ: static\js\editor.js
 📄 ФАЙЛ: editor.js
-📊 РАЗМЕР: 7.4 KB | СТРОК: 201
+📊 РАЗМЕР: 7.5 KB | СТРОК: 211
 ================================================================================
 
 // static/js/editor.js — ЕДИНЫЙ РЕДАКТОР ДЛЯ ВСЕХ РЕЖИМОВ
 import * as BABYLON from './core/BabylonBridge.js';
+import { Config } from './core/Config.js';
 import { BabylonSceneManager } from './core/BabylonScene.js';
 import { ObjectManager } from './core/ObjectManager.js';
 import { RealtimeSync } from './core/RealtimeSync.js';
@@ -6037,9 +5972,9 @@ import { createInspectorPanel } from './editor/InspectorPanel.js';
 import { initKeyboard } from './editor/Keyboard.js';
 
 // ========== РЕЖИМ ==========
-const MODE = document.body.dataset.mode || 'world';
-const ENTITY_ID = document.body.dataset.entityId || null;
-console.log(`🎮 COR Editor — режим: ${MODE}${ENTITY_ID ? `, id: ${ENTITY_ID}` : ''}`);
+const MODE = Config.entityType;   // 'chunk' | 'asset' | 'tool' | ...
+const ENTITY_ID = Config.entityId;
+console.log(`🎮 COR Editor — сущность: ${MODE}/${ENTITY_ID}`);
 
 // ========== СЦЕНА ==========
 const sm = new BabylonSceneManager();
@@ -6080,7 +6015,6 @@ const saveMgr = createSaveManager({
 
 // ========== ВЫДЕЛЕНИЕ ==========
 let selected = null;
-
 function getSelected() { return selected; }
 
 scene.onPointerObservable.add((info) => {
@@ -6101,7 +6035,7 @@ function selectMesh(mesh) {
         mesh._savedColor = mesh.material.albedoColor.clone();
         mesh.material.albedoColor = new BABYLON.Color3(1, 0.6, 0);
     }
-    saveMgr.scheduleSave();
+    scheduleSave();
 }
 
 function deselectAll() {
@@ -6121,58 +6055,66 @@ om.createGeometry = function (...args) {
     return mesh;
 };
 
-// ========== СИНХРОНИЗАЦИЯ (только для мира) ==========
-if (MODE === 'world') {
-    const sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
+// ========== СИНХРОНИЗАЦИЯ (ВСЕ РЕЖИМЫ) ==========
+let sync = null;
+if (Config.wsUrl) {
+    sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
     sync.connect();
+}
 
-    const toolbar = new BabylonToolbar(scene, sm, {
-        onToolSelected: (tool) => {
-            const params = tool.default_params || {};
-            const geometry = params.geometry || 'BoxGeometry';
+// ========== ТУЛБАР (ВСЕ РЕЖИМЫ) ==========
+const toolbar = new BabylonToolbar(scene, sm, {
+    onToolSelected: (tool) => {
+        const params = tool.default_params || {};
+        const geometry = params.geometry || 'BoxGeometry';
 
-            if (geometry === 'Group' && params.children) {
-                const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
-                group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
-                group.metadata = { id: `${tool.name}-${Date.now()}`, type: 'group', geometry: 'Group', params };
-                params.children.forEach(childParams => {
-                    const method = `Create${(childParams.geometry || 'BoxGeometry').replace('Geometry', '')}`;
-                    const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
-                    if (childParams.position) child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
-                    child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
-                    child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
-                    child.isPickable = true;
-                    child.setParent(group);
-                });
-                om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
-                sync.sendCreate(group);
-                selectMesh(group);
-            } else {
-                const name = geometry.replace('Geometry', '');
-                const method = `Create${name}`;
-                const mesh = om.createGeometry(name, method, params, null, params.color,
-                    new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4));
-                sync.sendCreate(mesh);
-                selectMesh(mesh);
-            }
-            sync.scheduleSave();
-        },
-        onDelete: () => {
-            if (!selected) return;
-            const id = selected.metadata?.id;
-            sync.sendDelete(id);
-            om.removeObject(id);
-            deselectAll();
-            sync.scheduleSave();
-        },
-        onStatusChange: setStatus,
-    });
+        if (geometry === 'Group' && params.children) {
+            const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
+            group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
+            group.metadata = { id: `${tool.name}-${Date.now()}`, type: 'group', geometry: 'Group', params };
+            params.children.forEach(childParams => {
+                const method = `Create${(childParams.geometry || 'BoxGeometry').replace('Geometry', '')}`;
+                const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
+                if (childParams.position) child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
+                child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
+                child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
+                child.isPickable = true;
+                child.setParent(group);
+            });
+            om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
+            if (sync) sync.sendCreate(group);
+            selectMesh(group);
+        } else {
+            const name = geometry.replace('Geometry', '');
+            const method = `Create${name}`;
+            const mesh = om.createGeometry(name, method, params, null, params.color,
+                new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4));
+            if (sync) sync.sendCreate(mesh);
+            selectMesh(mesh);
+        }
+        scheduleSave();
+    },
+    onDelete: () => {
+        if (!selected) return;
+        const id = selected.metadata?.id;
+        if (sync) sync.sendDelete(id);
+        om.removeObject(id);
+        deselectAll();
+        scheduleSave();
+    },
+    onStatusChange: setStatus,
+});
 
-    toolbar.createWithoutGizmo = function () {
-        this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
-        this._loadFromDatabase();
-    };
-    toolbar.createWithoutGizmo();
+toolbar.createWithoutGizmo = function () {
+    this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
+    this._loadFromDatabase();
+};
+toolbar.createWithoutGizmo();
+
+// ========== АВТОСОХРАНЕНИЕ (единый вызов) ==========
+function scheduleSave() {
+    if (sync) sync.scheduleSave();
+    else saveMgr.scheduleSave();
 }
 
 // ========== КЛАВИШИ ==========
@@ -6181,22 +6123,24 @@ initKeyboard({
     getSelected,
     deselectAll,
     updateChildren: () => inspector.updateChildren(),
-    scheduleSave: () => saveMgr.scheduleSave(),
+    scheduleSave,
     highlightGizmoButton
 });
 
 // ========== ЗАГРУЗКА ПРИ СТАРТЕ ==========
-if (MODE !== 'world') {
+if (MODE !== 'chunk') {
     saveMgr.load();
 }
 
 // ========== УДАЛЕНИЕ (кнопка) ==========
 document.getElementById('delete-insp-btn')?.addEventListener('click', () => {
     if (!selected) return;
-    om.removeObject(selected.metadata?.id);
+    const id = selected.metadata?.id;
+    if (sync) sync.sendDelete(id);
+    om.removeObject(id);
     deselectAll();
     inspector.updateChildren();
-    saveMgr.scheduleSave();
+    scheduleSave();
 });
 
 // ========== UI: Гизмо-кнопки ==========
@@ -7056,7 +7000,7 @@ if (localStorage.getItem('cor_token')) {
         <button class="cor-btn cor-btn--icon active" data-mode="translate" title="Перемещение (W)">↕</button>
         <button class="cor-btn cor-btn--icon" data-mode="rotate" title="Вращение (E)">↻</button>
         <button class="cor-btn cor-btn--icon" data-mode="scale" title="Масштаб (R)">⤢</button>
-        {% if mode == 'world' %}
+        {% if mode == 'chunk' %}
           <button class="cor-btn cor-btn--icon" id="snap-grid-insp-btn" title="Сетка">🧲</button>
           <button class="cor-btn cor-btn--icon" id="snap-surface-insp-btn" title="К земле">⤓</button>
         {% endif %}
@@ -7179,17 +7123,11 @@ if (localStorage.getItem('cor_token')) {
 🟢 ============================================================================
 📍 ПУТЬ: templates\editor\includes\viewport.html
 📄 ФАЙЛ: viewport.html
-📊 РАЗМЕР: 1.3 KB | СТРОК: 37
+📊 РАЗМЕР: 1.2 KB | СТРОК: 31
 ================================================================================
 
 <div id="viewport" class="editor-viewport">
   <div id="viewport-grid"></div>
-  <div id="viewport-hex"
-    style="opacity:{% if mode == 'world' %}
-      0.25
-    {% else %}
-      0.15
-    {% endif %};"></div>
   <div id="info" class="editor-info">🎮 Загрузка...</div>
 
   {% if mode == 'world' %}

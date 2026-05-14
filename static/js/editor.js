@@ -1,5 +1,6 @@
 // static/js/editor.js — ЕДИНЫЙ РЕДАКТОР ДЛЯ ВСЕХ РЕЖИМОВ
 import * as BABYLON from './core/BabylonBridge.js';
+import { Config } from './core/Config.js';
 import { BabylonSceneManager } from './core/BabylonScene.js';
 import { ObjectManager } from './core/ObjectManager.js';
 import { RealtimeSync } from './core/RealtimeSync.js';
@@ -9,9 +10,9 @@ import { createInspectorPanel } from './editor/InspectorPanel.js';
 import { initKeyboard } from './editor/Keyboard.js';
 
 // ========== РЕЖИМ ==========
-const MODE = document.body.dataset.mode || 'world';
-const ENTITY_ID = document.body.dataset.entityId || null;
-console.log(`🎮 COR Editor — режим: ${MODE}${ENTITY_ID ? `, id: ${ENTITY_ID}` : ''}`);
+const MODE = Config.entityType;   // 'chunk' | 'asset' | 'tool' | ...
+const ENTITY_ID = Config.entityId;
+console.log(`🎮 COR Editor — сущность: ${MODE}/${ENTITY_ID}`);
 
 // ========== СЦЕНА ==========
 const sm = new BabylonSceneManager();
@@ -52,7 +53,6 @@ const saveMgr = createSaveManager({
 
 // ========== ВЫДЕЛЕНИЕ ==========
 let selected = null;
-
 function getSelected() { return selected; }
 
 scene.onPointerObservable.add((info) => {
@@ -73,7 +73,7 @@ function selectMesh(mesh) {
         mesh._savedColor = mesh.material.albedoColor.clone();
         mesh.material.albedoColor = new BABYLON.Color3(1, 0.6, 0);
     }
-    saveMgr.scheduleSave();
+    scheduleSave();
 }
 
 function deselectAll() {
@@ -93,58 +93,66 @@ om.createGeometry = function (...args) {
     return mesh;
 };
 
-// ========== СИНХРОНИЗАЦИЯ (только для мира) ==========
-if (MODE === 'world') {
-    const sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
+// ========== СИНХРОНИЗАЦИЯ (ВСЕ РЕЖИМЫ) ==========
+let sync = null;
+if (Config.wsUrl) {
+    sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
     sync.connect();
+}
 
-    const toolbar = new BabylonToolbar(scene, sm, {
-        onToolSelected: (tool) => {
-            const params = tool.default_params || {};
-            const geometry = params.geometry || 'BoxGeometry';
+// ========== ТУЛБАР (ВСЕ РЕЖИМЫ) ==========
+const toolbar = new BabylonToolbar(scene, sm, {
+    onToolSelected: (tool) => {
+        const params = tool.default_params || {};
+        const geometry = params.geometry || 'BoxGeometry';
 
-            if (geometry === 'Group' && params.children) {
-                const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
-                group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
-                group.metadata = { id: `${tool.name}-${Date.now()}`, type: 'group', geometry: 'Group', params };
-                params.children.forEach(childParams => {
-                    const method = `Create${(childParams.geometry || 'BoxGeometry').replace('Geometry', '')}`;
-                    const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
-                    if (childParams.position) child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
-                    child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
-                    child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
-                    child.isPickable = true;
-                    child.setParent(group);
-                });
-                om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
-                sync.sendCreate(group);
-                selectMesh(group);
-            } else {
-                const name = geometry.replace('Geometry', '');
-                const method = `Create${name}`;
-                const mesh = om.createGeometry(name, method, params, null, params.color,
-                    new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4));
-                sync.sendCreate(mesh);
-                selectMesh(mesh);
-            }
-            sync.scheduleSave();
-        },
-        onDelete: () => {
-            if (!selected) return;
-            const id = selected.metadata?.id;
-            sync.sendDelete(id);
-            om.removeObject(id);
-            deselectAll();
-            sync.scheduleSave();
-        },
-        onStatusChange: setStatus,
-    });
+        if (geometry === 'Group' && params.children) {
+            const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
+            group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
+            group.metadata = { id: `${tool.name}-${Date.now()}`, type: 'group', geometry: 'Group', params };
+            params.children.forEach(childParams => {
+                const method = `Create${(childParams.geometry || 'BoxGeometry').replace('Geometry', '')}`;
+                const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
+                if (childParams.position) child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
+                child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
+                child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
+                child.isPickable = true;
+                child.setParent(group);
+            });
+            om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
+            if (sync) sync.sendCreate(group);
+            selectMesh(group);
+        } else {
+            const name = geometry.replace('Geometry', '');
+            const method = `Create${name}`;
+            const mesh = om.createGeometry(name, method, params, null, params.color,
+                new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4));
+            if (sync) sync.sendCreate(mesh);
+            selectMesh(mesh);
+        }
+        scheduleSave();
+    },
+    onDelete: () => {
+        if (!selected) return;
+        const id = selected.metadata?.id;
+        if (sync) sync.sendDelete(id);
+        om.removeObject(id);
+        deselectAll();
+        scheduleSave();
+    },
+    onStatusChange: setStatus,
+});
 
-    toolbar.createWithoutGizmo = function () {
-        this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
-        this._loadFromDatabase();
-    };
-    toolbar.createWithoutGizmo();
+toolbar.createWithoutGizmo = function () {
+    this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
+    this._loadFromDatabase();
+};
+toolbar.createWithoutGizmo();
+
+// ========== АВТОСОХРАНЕНИЕ (единый вызов) ==========
+function scheduleSave() {
+    if (sync) sync.scheduleSave();
+    else saveMgr.scheduleSave();
 }
 
 // ========== КЛАВИШИ ==========
@@ -153,22 +161,24 @@ initKeyboard({
     getSelected,
     deselectAll,
     updateChildren: () => inspector.updateChildren(),
-    scheduleSave: () => saveMgr.scheduleSave(),
+    scheduleSave,
     highlightGizmoButton
 });
 
 // ========== ЗАГРУЗКА ПРИ СТАРТЕ ==========
-if (MODE !== 'world') {
+if (MODE !== 'chunk') {
     saveMgr.load();
 }
 
 // ========== УДАЛЕНИЕ (кнопка) ==========
 document.getElementById('delete-insp-btn')?.addEventListener('click', () => {
     if (!selected) return;
-    om.removeObject(selected.metadata?.id);
+    const id = selected.metadata?.id;
+    if (sync) sync.sendDelete(id);
+    om.removeObject(id);
     deselectAll();
     inspector.updateChildren();
-    saveMgr.scheduleSave();
+    scheduleSave();
 });
 
 // ========== UI: Гизмо-кнопки ==========

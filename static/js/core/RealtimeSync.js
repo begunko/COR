@@ -28,7 +28,7 @@ export class RealtimeSync {
     /** Подключиться */
     connect() {
         this.sync = new SyncManager(
-            `${Config.wsBase}/ws/chunk/${Config.chunkId}/`,
+            Config.wsUrl,
             {
                 onWelcome: (data) => this._onWelcome(data),
                 onObjectUpdated: (data) => this._onObjectUpdated(data),
