@@ -30,9 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ТУЛБАР: КНОПКИ ТАБОВ
 // ==============================
 function initToolbarTabs() {
-    document.querySelectorAll('#cor-topbar .cor-topbar-link[data-tab]').forEach(btn => {
+    document.querySelectorAll('#cor-topbar .cor-btn--toolbar[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.querySelectorAll('#cor-topbar .cor-topbar-link[data-tab]').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('#cor-topbar .cor-btn--toolbar[data-tab]').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             state.tab = btn.dataset.tab;
             showTab(state.tab);

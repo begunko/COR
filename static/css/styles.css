@@ -183,81 +183,6 @@ a {
     flex: 1;
 }
 
-/* Старые классы для совместимости */
-.toolbar-group {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.logo-icon {
-    font-size: 18px;
-    color: var(--accent);
-    font-weight: 700;
-}
-
-.logo-text {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--text-bright);
-    letter-spacing: 1px;
-}
-
-.toolbar-divider {
-    width: 1px;
-    height: 24px;
-    background: var(--border);
-    margin: 0 4px;
-}
-
-.toolbar-spacer {
-    flex: 1;
-}
-
-/* Старые классы кнопок тулбара (для обратной совместимости) */
-.toolbar-btn {
-    height: 32px;
-    min-width: 32px;
-    padding: 0 8px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    font-family: var(--font);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    transition: all var(--transition);
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-.toolbar-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: var(--border);
-}
-
-.toolbar-btn.primary {
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-}
-
-.toolbar-btn.primary:hover {
-    background: #ff7722;
-    box-shadow: 0 0 20px var(--accent-glow);
-}
-
-.toolbar-btn.active {
-    background: var(--accent-strong);
-    color: #fff;
-    border-color: var(--accent);
-    box-shadow: 0 0 12px var(--accent-glow);
-}
-
 /* cor-topbar-link (для monitoring.html и admin) */
 .cor-topbar-link {
     background: transparent;
@@ -292,8 +217,8 @@ a {
 }
 
 /* ============================================================
-   КНОПКИ — ЕДИНАЯ СИСТЕМА
-   ============================================================ */
+КНОПКИ — ЕДИНАЯ СИСТЕМА
+============================================================ */
 .cor-btn {
     display: inline-flex;
     align-items: center;
@@ -1779,8 +1704,8 @@ li.error {
 }
 
 /* ============================================================
-   АНИМАЦИИ
-   ============================================================ */
+АНИМАЦИИ
+============================================================ */
 @keyframes fadeIn {
     from {
         opacity: 0;

@@ -1,6 +1,6 @@
 ================================================================================
 ПРОЕКТ: COR (Бэкенд)
-Дата создания отчёта: 2026-05-14 13:01:02
+Дата создания отчёта: 2026-05-14 16:19:37
 Режим сбора: backend
 Исключено файлов: 13
 ================================================================================
@@ -718,7 +718,7 @@ from assets.models import Asset
 @staff_member_required
 def monitoring_page(request):
     """Страница мониторинга системы"""
-    return render(request, "monitoring/monitoring.html", {"title": "Мониторинг"})
+    return render(request, "monitoring/index.html", {"title": "Мониторинг"})
 
 
 def monitoring_api(request):

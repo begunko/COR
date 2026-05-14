@@ -1,13 +1,13 @@
 ================================================================================
 ПРОЕКТ: COR (Frontend)
-Дата создания отчёта: 2026-05-14 13:01:03
+Дата создания отчёта: 2026-05-14 16:19:37
 Режим сбора: frontend
 Исключено файлов: 1
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
-  static\css\styles.css (35.6 KB)
+  static\css\styles.css (34.1 KB)
   static\js\admin.js (0.7 KB)
   static\js\core\BabylonBridge.js (1.0 KB)
   static\js\core\BabylonScene.js (6.9 KB)
@@ -17,12 +17,14 @@
   static\js\core\RealtimeSync.js (6.2 KB)
   static\js\core\SyncManager.js (4.7 KB)
   static\js\core\WebSocketClient.js (1.2 KB)
-  static\js\editor.js (14.4 KB)
+  static\js\editor\BabylonToolbar.js (5.9 KB)
+  static\js\editor\InspectorPanel.js (2.8 KB)
+  static\js\editor\Keyboard.js (1.6 KB)
+  static\js\editor\SaveManager.js (4.7 KB)
+  static\js\editor.js (7.4 KB)
   static\js\monitoring.js (8.2 KB)
   static\js\objects\BabylonMeshFactory.js (7.7 KB)
   static\js\portal.js (1.8 KB)
-  static\js\tools\BabylonToolbar.js (5.9 KB)
-  static\js\tools\Inspector.js (3.5 KB)
   templates\admin\base_site.html (0.5 KB)
   templates\admin\includes\footer.html (0.1 KB)
   templates\admin\includes\head.html (0.3 KB)
@@ -33,9 +35,8 @@
   templates\editor\includes\head.html (0.2 KB)
   templates\editor\includes\inspector.html (1.7 KB)
   templates\editor\includes\left_panel.html (1.9 KB)
-  templates\editor\includes\modals.html (1.5 KB)
   templates\editor\includes\scripts.html (0.5 KB)
-  templates\editor\includes\topbar.html (1.3 KB)
+  templates\editor\includes\topbar.html (1.2 KB)
   templates\editor\includes\viewport.html (1.3 KB)
   templates\editor\index.html (0.5 KB)
   templates\monitoring\includes\footer.html (0.1 KB)
@@ -47,7 +48,7 @@
   templates\monitoring\includes\tab_overview.html (3.0 KB)
   templates\monitoring\includes\tab_users.html (0.6 KB)
   templates\monitoring\includes\topbar.html (1.1 KB)
-  templates\monitoring\monitoring.html (0.6 KB)
+  templates\monitoring\index.html (0.6 KB)
   templates\portal\index.html (1.4 KB)
 
 ================================================================================
@@ -58,7 +59,7 @@
 🟢 ============================================================================
 📍 ПУТЬ: static\css\styles.css
 📄 ФАЙЛ: styles.css
-📊 РАЗМЕР: 35.6 KB | СТРОК: 1798
+📊 РАЗМЕР: 34.1 KB | СТРОК: 1723
 ================================================================================
 
 /**
@@ -246,81 +247,6 @@ a {
     flex: 1;
 }
 
-/* Старые классы для совместимости */
-.toolbar-group {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.logo-icon {
-    font-size: 18px;
-    color: var(--accent);
-    font-weight: 700;
-}
-
-.logo-text {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--text-bright);
-    letter-spacing: 1px;
-}
-
-.toolbar-divider {
-    width: 1px;
-    height: 24px;
-    background: var(--border);
-    margin: 0 4px;
-}
-
-.toolbar-spacer {
-    flex: 1;
-}
-
-/* Старые классы кнопок тулбара (для обратной совместимости) */
-.toolbar-btn {
-    height: 32px;
-    min-width: 32px;
-    padding: 0 8px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    font-family: var(--font);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    transition: all var(--transition);
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-.toolbar-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: var(--border);
-}
-
-.toolbar-btn.primary {
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-}
-
-.toolbar-btn.primary:hover {
-    background: #ff7722;
-    box-shadow: 0 0 20px var(--accent-glow);
-}
-
-.toolbar-btn.active {
-    background: var(--accent-strong);
-    color: #fff;
-    border-color: var(--accent);
-    box-shadow: 0 0 12px var(--accent-glow);
-}
-
 /* cor-topbar-link (для monitoring.html и admin) */
 .cor-topbar-link {
     background: transparent;
@@ -355,8 +281,8 @@ a {
 }
 
 /* ============================================================
-   КНОПКИ — ЕДИНАЯ СИСТЕМА
-   ============================================================ */
+КНОПКИ — ЕДИНАЯ СИСТЕМА
+============================================================ */
 .cor-btn {
     display: inline-flex;
     align-items: center;
@@ -1842,8 +1768,8 @@ li.error {
 }
 
 /* ============================================================
-   АНИМАЦИИ
-   ============================================================ */
+АНИМАЦИИ
+============================================================ */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -2961,18 +2887,418 @@ export class WebSocketClient {
 
 
 🟢 ============================================================================
+📍 ПУТЬ: static\js\editor\BabylonToolbar.js
+📄 ФАЙЛ: BabylonToolbar.js
+📊 РАЗМЕР: 5.9 KB | СТРОК: 148
+================================================================================
+
+// static/js/tools/BabylonToolbar.js
+// ==============================================================================
+// ТУЛБАР — инструменты из базы данных (иконки тоже из базы)
+// ==============================================================================
+
+import * as BABYLON from '../core/BabylonBridge.js';
+import { Config } from '../core/Config.js';
+
+export class BabylonToolbar {
+    constructor(scene, sceneManager, callbacks = {}) {
+        this.scene = scene;
+        this.sm = sceneManager;
+        this.callbacks = callbacks;
+        this.gui = null;
+    }
+
+    async create() {
+        this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
+        this._createGizmoPanel();
+        await this._loadFromDatabase();
+    }
+
+    async _loadFromDatabase() {
+        try {
+            const response = await fetch(Config.toolbarUrl);
+            const data = await response.json();
+            const toolkits = data.toolkits || [];
+
+            if (toolkits.length === 0) {
+                console.warn('⚠️ База пуста. Создай инструменты через: python manage.py shell');
+                return;
+            }
+
+            // Создаём панель для кнопок
+            const panel = new BABYLON.GUI.StackPanel('tool-panel');
+            panel.width = '56px';
+            panel.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_LEFT;
+            panel.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+            panel.paddingLeft = '12px';
+            panel.spacing = 8;
+            this.gui.addControl(panel);
+
+            // Для каждого набора — разделитель и кнопки
+            toolkits.forEach((toolkit, kitIndex) => {
+                // Разделитель между наборами (кроме первого)
+                if (kitIndex > 0) {
+                    const sep = new BABYLON.GUI.Rectangle(`sep-${kitIndex}`);
+                    sep.height = '2px';
+                    sep.width = '48px';
+                    sep.background = 'rgba(255, 102, 0, 0.3)';
+                    sep.cornerRadius = 2;
+                    panel.addControl(sep);
+                }
+
+                // Кнопки инструментов
+                (toolkit.tools || []).forEach(tool => {
+                    const params = tool.default_params || {};
+                    // Иконка из базы (toolkit.icon) или эмодзи по умолчанию
+                    const icon = toolkit.icon || '📦';
+
+                    const btn = this._createToolButton(
+                        tool.name,
+                        icon,
+                        tool.display_name || tool.name,
+                        () => {
+                            if (this.callbacks.onToolSelected) {
+                                this.callbacks.onToolSelected(tool);
+                            }
+                            if (this.callbacks.onStatusChange) {
+                                this.callbacks.onStatusChange(`✅ ${tool.display_name || tool.name}`);
+                                setTimeout(() => this.callbacks.onStatusChange('🟢 Подключено'), 2000);
+                            }
+                        }
+                    );
+                    panel.addControl(btn);
+                });
+            });
+
+        } catch (err) {
+            console.warn('⚠️ База недоступна:', err.message);
+        }
+    }
+
+    _createGizmoPanel() {
+        const panel = new BABYLON.GUI.StackPanel('gizmo-panel');
+        panel.isVertical = false;
+        panel.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+        panel.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_BOTTOM;
+        panel.paddingBottom = '20px';
+        panel.height = '44px';
+        panel.spacing = 8;
+        this.gui.addControl(panel);
+
+        // Перемещение / Вращение / Масштаб
+        [
+            { label: '↕', mode: 'translate' },
+            { label: '↻', mode: 'rotate' },
+            { label: '⤢', mode: 'scale' },
+        ].forEach(({ label, mode }) => {
+            const btn = this._createButton(
+                `gizmo-${mode}`, label,
+                () => {
+                    this.sm.setGizmoMode(mode);
+                    panel.children.forEach(c => c.background = 'rgba(30, 30, 60, 0.8)');
+                    btn.background = 'rgba(255, 102, 0, 0.8)';
+                },
+                '40px', '40px', 'rgba(30, 30, 60, 0.8)', '#aaaaaa'
+            );
+            panel.addControl(btn);
+        });
+
+        // Удаление
+        const delBtn = this._createButton(
+            'delete-btn', '✕',
+            () => { if (this.callbacks.onDelete) this.callbacks.onDelete(); },
+            '40px', '40px', 'rgba(60, 20, 20, 0.6)', '#ff6666'
+        );
+        panel.addControl(delBtn);
+    }
+
+    _createToolButton(name, icon, hint, onClick) {
+        return this._createButton(name, icon, onClick, '48px', '48px', 'rgba(30, 30, 60, 0.85)', '#ffffff', hint);
+    }
+
+    _createButton(name, text, onClick, w = '48px', h = '48px', bg = 'rgba(30, 30, 60, 0.85)', color = '#ffffff', hint = null) {
+        const btn = BABYLON.GUI.Button.CreateSimpleButton(name, text);
+        btn.width = w;
+        btn.height = h;
+        btn.color = color;
+        btn.background = bg;
+        btn.cornerRadius = 10;
+        btn.thickness = 1;
+
+        if (hint) {
+            btn.onPointerEnterObservable.add(() => {
+                btn.background = 'rgba(255, 102, 0, 0.7)';
+                if (this.callbacks.onStatusChange) this.callbacks.onStatusChange(hint);
+            });
+            btn.onPointerOutObservable.add(() => {
+                btn.background = bg;
+                if (this.callbacks.onStatusChange) this.callbacks.onStatusChange('🟢 Подключено');
+            });
+        }
+
+        btn.onPointerClickObservable.add(onClick);
+        return btn;
+    }
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\editor\InspectorPanel.js
+📄 ФАЙЛ: InspectorPanel.js
+📊 РАЗМЕР: 2.8 KB | СТРОК: 58
+================================================================================
+
+// static/js/editor/InspectorPanel.js
+// Обновление HTML-панели инспектора и списка children
+
+/**
+ * @param {Object} opts
+ * @param {Object} opts.om - ObjectManager (для updateChildrenList)
+ * @param {Function} opts.getSelected - функция получения выделенного объекта
+ * @param {Function} opts.onChildClick - callback при клике на элемент списка
+ */
+export function createInspectorPanel({ om, getSelected, onChildClick }) {
+
+    /** Обновить правую панель инспектора */
+    function updateInspector(mesh) {
+        const propsDiv = document.getElementById('inspector-props');
+        if (!propsDiv) return;
+
+        if (!mesh) {
+            propsDiv.innerHTML = '<div class="inspector-section"><div class="inspector-section-title">Ничего не выбрано</div></div>';
+            return;
+        }
+
+        const meta = mesh.metadata || {};
+        const pos = mesh.position;
+
+        propsDiv.innerHTML = `
+            <div class="inspector-section">
+                <div class="inspector-section-title">📍 Позиция</div>
+                <div class="inspector-row"><label>X</label><input type="text" value="${pos.x.toFixed(2)}" class="coord-input" disabled></div>
+                <div class="inspector-row"><label>Y</label><input type="text" value="${pos.y.toFixed(2)}" class="coord-input" disabled></div>
+                <div class="inspector-row"><label>Z</label><input type="text" value="${pos.z.toFixed(2)}" class="coord-input" disabled></div>
+            </div>
+            <div class="inspector-section">
+                <div class="inspector-section-title">🎨 Материал</div>
+                <div class="color-preview">
+                    <div class="color-swatch" style="background:${meta.color || '#ff6600'};"></div>
+                    <span>${meta.color || '#ff6600'}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    /** Обновить список children в левой панели */
+    function updateChildren() {
+        const list = document.getElementById('children-list');
+        if (!list) return;
+        list.innerHTML = '';
+        const selected = getSelected();
+        Object.entries(om.allObjects).forEach(([id, entry]) => {
+            const div = document.createElement('div');
+            div.className = 'child-item' + (selected === entry.mesh ? ' selected' : '');
+            div.textContent = `${entry.metadata?.name || entry.params?.name || entry.metadata?.geometry || entry.params?.geometry || 'object'}`;
+            div.onclick = () => onChildClick(entry.mesh);
+            list.appendChild(div);
+        });
+    }
+
+    return { updateInspector, updateChildren };
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\editor\Keyboard.js
+📄 ФАЙЛ: Keyboard.js
+📊 РАЗМЕР: 1.6 KB | СТРОК: 42
+================================================================================
+
+// static/js/editor/Keyboard.js
+// Горячие клавиши редактора
+
+/**
+ * @param {Object} opts
+ * @param {Object} opts.sm - BabylonSceneManager
+ * @param {Object} opts.om - ObjectManager
+ * @param {Function} opts.getSelected - получить выделенный объект
+ * @param {Function} opts.deselectAll - снять выделение
+ * @param {Function} opts.updateChildren - обновить список children
+ * @param {Function} opts.scheduleSave - запланировать сохранение
+ * @param {Function} opts.highlightGizmoButton - подсветить кнопку гизмо
+ */
+export function initKeyboard({ sm, om, getSelected, deselectAll, updateChildren, scheduleSave, highlightGizmoButton }) {
+
+    window.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        const k = e.key.toLowerCase();
+        const selected = getSelected();
+
+        // Гизмо
+        const gizmoMap = { w: 'translate', e: 'rotate', r: 'scale' };
+        if (gizmoMap[k]) {
+            sm.setGizmoMode(gizmoMap[k]);
+            highlightGizmoButton(gizmoMap[k]);
+        }
+
+        // Удаление
+        if (k === 'delete' || k === 'backspace') {
+            if (selected) {
+                om.removeObject(selected.metadata?.id);
+                deselectAll();
+                updateChildren();
+                scheduleSave();
+            }
+        }
+
+        // Отмена выделения
+        if (k === 'escape') deselectAll();
+    });
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\editor\SaveManager.js
+📄 ФАЙЛ: SaveManager.js
+📊 РАЗМЕР: 4.7 KB | СТРОК: 118
+================================================================================
+
+// static/js/editor/SaveManager.js
+// Автосохранение для всех режимов
+import * as BABYLON from '../core/BabylonBridge.js';
+/**
+ * @param {Object} opts
+ * @param {Object} opts.om - ObjectManager
+ * @param {string} opts.mode - 'world' | 'asset' | 'tool'
+ * @param {string} opts.entityId - UUID сущности
+ * @param {Function} opts.setStatus - вывод в info-строку
+ * @param {Function} opts.updateChildrenList - обновление списка children
+ */
+export function createSaveManager({ om, mode, entityId, setStatus, updateChildrenList }) {
+
+    let saveTimer = null;
+
+    /** Запланировать автосохранение с debounce 2 сек */
+    function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => save(), 2000);
+    }
+
+    /** Сохранить все объекты */
+    async function save() {
+        // Мир сохраняется через WebSocket (RealtimeSync), здесь не трогаем
+        if (mode === 'world') return;
+        if (!entityId) return;
+
+        const children = Object.values(om.allObjects).map((entry) => ({
+            name: entry.params?.name || 'object',
+            geometry: entry.params?.geometry || 'BoxGeometry',
+            color: entry.params?.color || '#ff6600',
+            position: [
+                +entry.mesh.position.x.toFixed(3),
+                +entry.mesh.position.y.toFixed(3),
+                +entry.mesh.position.z.toFixed(3)
+            ],
+            rotation: [
+                +entry.mesh.rotation.x.toFixed(3),
+                +entry.mesh.rotation.y.toFixed(3),
+                +entry.mesh.rotation.z.toFixed(3)
+            ],
+            scale: [
+                +entry.mesh.scaling.x.toFixed(3),
+                +entry.mesh.scaling.y.toFixed(3),
+                +entry.mesh.scaling.z.toFixed(3)
+            ],
+            roughness: entry.params?.roughness ?? 0.3,
+            metalness: entry.params?.metalness ?? 0.1
+        }));
+
+        const payload = {
+            name: document.getElementById('entity-name')?.value || 'Без имени',
+            description: document.getElementById('entity-desc')?.value || ''
+        };
+
+        if (mode === 'asset') payload.data = { children };
+        else if (mode === 'tool') payload.default_params = { geometry: 'Group', children };
+
+        const API_URL = mode === 'asset'
+            ? `/api/v1/assets/${entityId}/`
+            : `/api/v1/tools/${entityId}/`;
+
+        try {
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            setStatus(
+                data.status === 'ok' ? '💾 Сохранено' : `❌ ${data.error || res.status}`,
+                data.status === 'ok' ? 'rgba(0,150,0,0.75)' : 'rgba(200,0,0,0.75)'
+            );
+        } catch (err) {
+            console.error('Ошибка сохранения:', err);
+        }
+    }
+
+    /** Загрузить сущность */
+    async function load() {
+        if (!entityId || mode === 'world') return;
+
+        const API_URL = mode === 'asset'
+            ? `/api/v1/assets/${entityId}/`
+            : `/api/v1/tools/${entityId}/`;
+
+        try {
+            const res = await fetch(API_URL);
+            const data = await res.json();
+
+            document.getElementById('entity-name').value = data.name || '';
+            document.getElementById('entity-desc').value = data.description || '';
+
+            const childrenSource = mode === 'asset'
+                ? (data.data?.children || [])
+                : (data.default_params?.children || (data.default_params?.geometry ? [data.default_params] : []));
+
+            childrenSource.forEach((child) => {
+                const pos = child.position
+                    ? new BABYLON.Vector3(child.position[0], child.position[1], child.position[2])
+                    : new BABYLON.Vector3((Math.random() - 0.5) * 2, 0.5, (Math.random() - 0.5) * 2);
+                om.createGeometry(
+                    child.geometry || 'BoxGeometry',
+                    `Create${(child.geometry || 'BoxGeometry').replace('Geometry', '')}`,
+                    child, null, child.color, pos
+                );
+                updateChildrenList();
+            });
+
+            setStatus(`📂 ${data.name}`);
+        } catch (err) {
+            console.error('Ошибка загрузки:', err);
+            setStatus('⚠️ Не загружен');
+        }
+    }
+
+    return { scheduleSave, save, load };
+}
+
+
+🟢 ============================================================================
 📍 ПУТЬ: static\js\editor.js
 📄 ФАЙЛ: editor.js
-📊 РАЗМЕР: 14.4 KB | СТРОК: 382
+📊 РАЗМЕР: 7.4 KB | СТРОК: 201
 ================================================================================
 
 // static/js/editor.js — ЕДИНЫЙ РЕДАКТОР ДЛЯ ВСЕХ РЕЖИМОВ
 import * as BABYLON from './core/BabylonBridge.js';
-import { Config } from './core/Config.js';
 import { BabylonSceneManager } from './core/BabylonScene.js';
 import { ObjectManager } from './core/ObjectManager.js';
 import { RealtimeSync } from './core/RealtimeSync.js';
-import { BabylonToolbar } from './tools/BabylonToolbar.js';
+import { BabylonToolbar } from './editor/BabylonToolbar.js';
+import { createSaveManager } from './editor/SaveManager.js';
+import { createInspectorPanel } from './editor/InspectorPanel.js';
+import { initKeyboard } from './editor/Keyboard.js';
 
 // ========== РЕЖИМ ==========
 const MODE = document.body.dataset.mode || 'world';
@@ -2995,6 +3321,27 @@ if (viewportDiv && sm.canvas) {
 // ========== МЕНЕДЖЕР ОБЪЕКТОВ ==========
 const om = new ObjectManager(scene, sm.shadowGenerator);
 
+// ========== СТАТУС ==========
+function setStatus(text, bg) {
+    const el = document.getElementById('info');
+    if (!el) return;
+    el.textContent = text;
+    if (bg) el.style.background = bg;
+}
+
+// ========== ИНСПЕКТОР ==========
+const inspector = createInspectorPanel({
+    om,
+    getSelected: () => selected,
+    onChildClick: (mesh) => selectMesh(mesh)
+});
+
+// ========== АВТОСОХРАНЕНИЕ ==========
+const saveMgr = createSaveManager({
+    om, mode: MODE, entityId: ENTITY_ID, setStatus,
+    updateChildrenList: () => inspector.updateChildren()
+});
+
 // ========== ВЫДЕЛЕНИЕ ==========
 let selected = null;
 
@@ -3013,13 +3360,12 @@ function selectMesh(mesh) {
     deselectAll();
     selected = mesh;
     sm.gizmoManager.attachToMesh(mesh);
-    updateInspectorPanel(mesh);
+    inspector.updateInspector(mesh);
     if (mesh.material?.albedoColor) {
         mesh._savedColor = mesh.material.albedoColor.clone();
         mesh.material.albedoColor = new BABYLON.Color3(1, 0.6, 0);
     }
-    // Автосохранение при выборе
-    if (MODE !== 'world') scheduleEntitySave();
+    saveMgr.scheduleSave();
 }
 
 function deselectAll() {
@@ -3028,176 +3374,14 @@ function deselectAll() {
         selected = null;
     }
     sm.gizmoManager.attachToMesh(null);
-    updateInspectorPanel(null);
-}
-
-// ========== ИНСПЕКТОР ==========
-function updateInspectorPanel(mesh) {
-    const propsDiv = document.getElementById('inspector-props');
-    if (!propsDiv) return;
-
-    if (!mesh) {
-        propsDiv.innerHTML = '<div class="inspector-section"><div class="inspector-section-title">Ничего не выбрано</div></div>';
-        return;
-    }
-
-    const meta = mesh.metadata || {};
-    const pos = mesh.position;
-
-    propsDiv.innerHTML = `
-        <div class="inspector-section">
-            <div class="inspector-section-title">📍 Позиция</div>
-            <div class="inspector-row"><label>X</label><input type="text" value="${pos.x.toFixed(2)}" class="coord-input" disabled></div>
-            <div class="inspector-row"><label>Y</label><input type="text" value="${pos.y.toFixed(2)}" class="coord-input" disabled></div>
-            <div class="inspector-row"><label>Z</label><input type="text" value="${pos.z.toFixed(2)}" class="coord-input" disabled></div>
-        </div>
-        <div class="inspector-section">
-            <div class="inspector-section-title">🎨 Материал</div>
-            <div class="color-preview">
-                <div class="color-swatch" style="background:${meta.color || '#ff6600'};"></div>
-                <span>${meta.color || '#ff6600'}</span>
-            </div>
-        </div>
-    `;
-}
-
-// ========== СТАТУС ==========
-function setStatus(text, bg) {
-    const el = document.getElementById('info');
-    if (!el) return;
-    el.textContent = text;
-    if (bg) el.style.background = bg;
-}
-
-// ========== СОХРАНЕНИЕ (зависит от режима) ==========
-let saveTimer = null;
-
-function scheduleEntitySave() {
-    if (MODE === 'world') return; // Для мира — через RealtimeSync
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => saveEntity(), 2000);
-}
-
-async function saveEntity() {
-    if (!ENTITY_ID) return;
-
-    const children = Object.values(om.allObjects).map((entry) => ({
-        name: entry.params?.name || 'object',
-        geometry: entry.params?.geometry || 'BoxGeometry',
-        color: entry.params?.color || '#ff6600',
-        position: [
-            +entry.mesh.position.x.toFixed(3),
-            +entry.mesh.position.y.toFixed(3),
-            +entry.mesh.position.z.toFixed(3)
-        ],
-        rotation: [
-            +entry.mesh.rotation.x.toFixed(3),
-            +entry.mesh.rotation.y.toFixed(3),
-            +entry.mesh.rotation.z.toFixed(3)
-        ],
-        scale: [
-            +entry.mesh.scaling.x.toFixed(3),
-            +entry.mesh.scaling.y.toFixed(3),
-            +entry.mesh.scaling.z.toFixed(3)
-        ],
-        roughness: entry.params?.roughness ?? 0.3,
-        metalness: entry.params?.metalness ?? 0.1
-    }));
-
-    const payload = {
-        name: document.getElementById('entity-name')?.value || 'Без имени',
-        description: document.getElementById('entity-desc')?.value || ''
-    };
-
-    if (MODE === 'asset') {
-        payload.data = { children };
-    } else if (MODE === 'tool') {
-        payload.default_params = { geometry: 'Group', children };
-    }
-
-    const API_URL = MODE === 'asset'
-        ? `/api/v1/assets/${ENTITY_ID}/`
-        : `/api/v1/tools/${ENTITY_ID}/`;
-
-    try {
-        const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        setStatus(
-            data.status === 'ok' ? '💾 Сохранено' : `❌ ${data.error || res.status}`,
-            data.status === 'ok' ? 'rgba(0,150,0,0.75)' : 'rgba(200,0,0,0.75)'
-        );
-    } catch (err) {
-        console.error('Ошибка сохранения:', err);
-    }
-}
-
-// Ручное сохранение по кнопке
-document.getElementById('save-entity-btn')?.addEventListener('click', saveEntity);
-
-// ========== ЗАГРУЗКА СУЩНОСТИ ==========
-async function loadEntity() {
-    if (!ENTITY_ID || MODE === 'world') return;
-
-    const API_URL = MODE === 'asset'
-        ? `/api/v1/assets/${ENTITY_ID}/`
-        : `/api/v1/tools/${ENTITY_ID}/`;
-
-    try {
-        const res = await fetch(API_URL);
-        const data = await res.json();
-
-        document.getElementById('entity-name').value = data.name || '';
-        document.getElementById('entity-desc').value = data.description || '';
-
-        // Определяем источник children
-        const childrenSource = MODE === 'asset'
-            ? (data.data?.children || [])
-            : (data.default_params?.children || (data.default_params?.geometry ? [data.default_params] : []));
-
-        childrenSource.forEach((child) => {
-            const pos = child.position
-                ? new BABYLON.Vector3(child.position[0], child.position[1], child.position[2])
-                : new BABYLON.Vector3((Math.random() - 0.5) * 2, 0.5, (Math.random() - 0.5) * 2);
-            const mesh = om.createGeometry(
-                child.geometry || 'BoxGeometry',
-                `Create${(child.geometry || 'BoxGeometry').replace('Geometry', '')}`,
-                child,
-                null,
-                child.color,
-                pos
-            );
-            updateChildrenList();
-        });
-
-        setStatus(`📂 ${data.name}`);
-    } catch (err) {
-        console.error('Ошибка загрузки:', err);
-        setStatus('⚠️ Не загружен');
-    }
-}
-
-function updateChildrenList() {
-    const list = document.getElementById('children-list');
-    if (!list) return;
-    list.innerHTML = '';
-    Object.entries(om.allObjects).forEach(([id, entry]) => {
-        const div = document.createElement('div');
-        div.className = 'child-item' + (selected === entry.mesh ? ' selected' : '');
-        div.textContent = `${entry.params?.name || entry.params?.geometry || 'object'}`;
-        div.onclick = () => selectMesh(entry.mesh);
-        list.appendChild(div);
-    });
+    inspector.updateInspector(null);
 }
 
 // Переопределяем createGeometry чтобы обновлять список
 const originalCreateGeometry = om.createGeometry.bind(om);
 om.createGeometry = function (...args) {
     const mesh = originalCreateGeometry(...args);
-    updateChildrenList();
+    inspector.updateChildren();
     return mesh;
 };
 
@@ -3206,7 +3390,6 @@ if (MODE === 'world') {
     const sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
     sync.connect();
 
-    // Тулбар из базы
     const toolbar = new BabylonToolbar(scene, sm, {
         onToolSelected: (tool) => {
             const params = tool.default_params || {};
@@ -3256,51 +3439,37 @@ if (MODE === 'world') {
     toolbar.createWithoutGizmo();
 }
 
+// ========== КЛАВИШИ ==========
+initKeyboard({
+    sm, om,
+    getSelected,
+    deselectAll,
+    updateChildren: () => inspector.updateChildren(),
+    scheduleSave: () => saveMgr.scheduleSave(),
+    highlightGizmoButton
+});
+
 // ========== ЗАГРУЗКА ПРИ СТАРТЕ ==========
 if (MODE !== 'world') {
-    loadEntity();
+    saveMgr.load();
 }
 
-// ========== УДАЛЕНИЕ ==========
+// ========== УДАЛЕНИЕ (кнопка) ==========
 document.getElementById('delete-insp-btn')?.addEventListener('click', () => {
     if (!selected) return;
-    const id = selected.metadata?.id;
-    if (MODE === 'world') {
-        // sync.sendDelete(id);
-    }
-    om.removeObject(id);
+    om.removeObject(selected.metadata?.id);
     deselectAll();
-    updateChildrenList();
-    if (MODE !== 'world') scheduleEntitySave();
+    inspector.updateChildren();
+    saveMgr.scheduleSave();
 });
 
-// ========== КЛАВИШИ ==========
-window.addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-    const k = e.key.toLowerCase();
-    const gizmoMap = { w: 'translate', e: 'rotate', r: 'scale' };
-    if (gizmoMap[k]) {
-        sm.setGizmoMode(gizmoMap[k]);
-        highlightGizmoButton(gizmoMap[k]);
-    }
-    if (k === 'delete' || k === 'backspace') {
-        if (selected) {
-            om.removeObject(selected.metadata?.id);
-            deselectAll();
-            updateChildrenList();
-            if (MODE !== 'world') scheduleEntitySave();
-        }
-    }
-    if (k === 'escape') deselectAll();
-});
-
+// ========== UI: Гизмо-кнопки ==========
 function highlightGizmoButton(mode) {
     document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(b => {
         b.classList.toggle('active', b.dataset.mode === mode);
     });
 }
 
-// ========== ИНИЦИАЛИЗАЦИЯ UI ==========
 document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
         highlightGizmoButton(btn.dataset.mode);
@@ -3308,7 +3477,7 @@ document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(btn =>
     });
 });
 
-// Сворачивание панелей
+// ========== UI: Сворачивание панелей ==========
 document.getElementById('collapse-outliner-btn')?.addEventListener('click', () => {
     const el = document.getElementById('outliner');
     if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
@@ -3318,32 +3487,6 @@ document.getElementById('collapse-inspector-btn')?.addEventListener('click', () 
     const el = document.getElementById('inspector');
     if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
 });
-
-// Модалка ролей (только для мира)
-if (MODE === 'world') {
-    const roleBadge = document.getElementById('role-badge');
-    const roleModal = document.getElementById('role-modal');
-    if (roleBadge && roleModal) {
-        roleBadge.addEventListener('click', () => roleModal.style.display = 'flex');
-        roleModal.addEventListener('click', (e) => {
-            if (e.target === roleModal) roleModal.style.display = 'none';
-        });
-    }
-    document.getElementById('apply-role-btn')?.addEventListener('click', () => {
-        const sel = document.querySelector('#role-modal .modal-option.selected');
-        if (sel && roleBadge) {
-            const names = { marketer: '📢 Маркетолог', artist: '🎨 Художник', designer: '🏗 Дизайнер', programmer: '💻 Программист' };
-            roleBadge.textContent = names[sel.dataset.role] || '🎭 Гость';
-            roleModal.style.display = 'none';
-        }
-    });
-    document.querySelectorAll('#role-modal .modal-option').forEach(opt => {
-        opt.addEventListener('click', () => {
-            document.querySelectorAll('#role-modal .modal-option').forEach(o => o.classList.remove('selected'));
-            opt.classList.add('selected');
-        });
-    });
-}
 
 // ========== СТАРТ ==========
 setStatus('🎮 COR Ready');
@@ -3388,9 +3531,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ТУЛБАР: КНОПКИ ТАБОВ
 // ==============================
 function initToolbarTabs() {
-    document.querySelectorAll('#cor-topbar .cor-topbar-link[data-tab]').forEach(btn => {
+    document.querySelectorAll('#cor-topbar .cor-btn--toolbar[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.querySelectorAll('#cor-topbar .cor-topbar-link[data-tab]').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('#cor-topbar .cor-btn--toolbar[data-tab]').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             state.tab = btn.dataset.tab;
             showTab(state.tab);
@@ -3916,260 +4059,6 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\tools\BabylonToolbar.js
-📄 ФАЙЛ: BabylonToolbar.js
-📊 РАЗМЕР: 5.9 KB | СТРОК: 148
-================================================================================
-
-// static/js/tools/BabylonToolbar.js
-// ==============================================================================
-// ТУЛБАР — инструменты из базы данных (иконки тоже из базы)
-// ==============================================================================
-
-import * as BABYLON from '../core/BabylonBridge.js';
-import { Config } from '../core/Config.js';
-
-export class BabylonToolbar {
-    constructor(scene, sceneManager, callbacks = {}) {
-        this.scene = scene;
-        this.sm = sceneManager;
-        this.callbacks = callbacks;
-        this.gui = null;
-    }
-
-    async create() {
-        this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
-        this._createGizmoPanel();
-        await this._loadFromDatabase();
-    }
-
-    async _loadFromDatabase() {
-        try {
-            const response = await fetch(Config.toolbarUrl);
-            const data = await response.json();
-            const toolkits = data.toolkits || [];
-
-            if (toolkits.length === 0) {
-                console.warn('⚠️ База пуста. Создай инструменты через: python manage.py shell');
-                return;
-            }
-
-            // Создаём панель для кнопок
-            const panel = new BABYLON.GUI.StackPanel('tool-panel');
-            panel.width = '56px';
-            panel.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_LEFT;
-            panel.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
-            panel.paddingLeft = '12px';
-            panel.spacing = 8;
-            this.gui.addControl(panel);
-
-            // Для каждого набора — разделитель и кнопки
-            toolkits.forEach((toolkit, kitIndex) => {
-                // Разделитель между наборами (кроме первого)
-                if (kitIndex > 0) {
-                    const sep = new BABYLON.GUI.Rectangle(`sep-${kitIndex}`);
-                    sep.height = '2px';
-                    sep.width = '48px';
-                    sep.background = 'rgba(255, 102, 0, 0.3)';
-                    sep.cornerRadius = 2;
-                    panel.addControl(sep);
-                }
-
-                // Кнопки инструментов
-                (toolkit.tools || []).forEach(tool => {
-                    const params = tool.default_params || {};
-                    // Иконка из базы (toolkit.icon) или эмодзи по умолчанию
-                    const icon = toolkit.icon || '📦';
-
-                    const btn = this._createToolButton(
-                        tool.name,
-                        icon,
-                        tool.display_name || tool.name,
-                        () => {
-                            if (this.callbacks.onToolSelected) {
-                                this.callbacks.onToolSelected(tool);
-                            }
-                            if (this.callbacks.onStatusChange) {
-                                this.callbacks.onStatusChange(`✅ ${tool.display_name || tool.name}`);
-                                setTimeout(() => this.callbacks.onStatusChange('🟢 Подключено'), 2000);
-                            }
-                        }
-                    );
-                    panel.addControl(btn);
-                });
-            });
-
-        } catch (err) {
-            console.warn('⚠️ База недоступна:', err.message);
-        }
-    }
-
-    _createGizmoPanel() {
-        const panel = new BABYLON.GUI.StackPanel('gizmo-panel');
-        panel.isVertical = false;
-        panel.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-        panel.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_BOTTOM;
-        panel.paddingBottom = '20px';
-        panel.height = '44px';
-        panel.spacing = 8;
-        this.gui.addControl(panel);
-
-        // Перемещение / Вращение / Масштаб
-        [
-            { label: '↕', mode: 'translate' },
-            { label: '↻', mode: 'rotate' },
-            { label: '⤢', mode: 'scale' },
-        ].forEach(({ label, mode }) => {
-            const btn = this._createButton(
-                `gizmo-${mode}`, label,
-                () => {
-                    this.sm.setGizmoMode(mode);
-                    panel.children.forEach(c => c.background = 'rgba(30, 30, 60, 0.8)');
-                    btn.background = 'rgba(255, 102, 0, 0.8)';
-                },
-                '40px', '40px', 'rgba(30, 30, 60, 0.8)', '#aaaaaa'
-            );
-            panel.addControl(btn);
-        });
-
-        // Удаление
-        const delBtn = this._createButton(
-            'delete-btn', '✕',
-            () => { if (this.callbacks.onDelete) this.callbacks.onDelete(); },
-            '40px', '40px', 'rgba(60, 20, 20, 0.6)', '#ff6666'
-        );
-        panel.addControl(delBtn);
-    }
-
-    _createToolButton(name, icon, hint, onClick) {
-        return this._createButton(name, icon, onClick, '48px', '48px', 'rgba(30, 30, 60, 0.85)', '#ffffff', hint);
-    }
-
-    _createButton(name, text, onClick, w = '48px', h = '48px', bg = 'rgba(30, 30, 60, 0.85)', color = '#ffffff', hint = null) {
-        const btn = BABYLON.GUI.Button.CreateSimpleButton(name, text);
-        btn.width = w;
-        btn.height = h;
-        btn.color = color;
-        btn.background = bg;
-        btn.cornerRadius = 10;
-        btn.thickness = 1;
-
-        if (hint) {
-            btn.onPointerEnterObservable.add(() => {
-                btn.background = 'rgba(255, 102, 0, 0.7)';
-                if (this.callbacks.onStatusChange) this.callbacks.onStatusChange(hint);
-            });
-            btn.onPointerOutObservable.add(() => {
-                btn.background = bg;
-                if (this.callbacks.onStatusChange) this.callbacks.onStatusChange('🟢 Подключено');
-            });
-        }
-
-        btn.onPointerClickObservable.add(onClick);
-        return btn;
-    }
-}
-
-
-🟢 ============================================================================
-📍 ПУТЬ: static\js\tools\Inspector.js
-📄 ФАЙЛ: Inspector.js
-📊 РАЗМЕР: 3.5 KB | СТРОК: 90
-================================================================================
-
-// static/js/tools/Inspector.js
-// ==============================================================================
-// ИНСПЕКТОР — показывает свойства выделенного объекта
-// ==============================================================================
-
-import * as BABYLON from '../core/BabylonBridge.js';
-
-export class Inspector {
-    constructor(scene) {
-        this.scene = scene;
-        this.selectedMesh = null;
-        this.gui = null;
-        this.panel = null;
-        this._labels = {};
-    }
-
-    create() {
-        this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('inspector-ui');
-
-        // Панель справа
-        this.panel = new BABYLON.GUI.StackPanel('inspector-panel');
-        this.panel.width = '260px';
-        this.panel.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_RIGHT;
-        this.panel.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_TOP;
-        this.panel.paddingTop = '10px';
-        this.panel.paddingRight = '10px';
-        this.panel.spacing = 4;
-        this.panel.background = 'rgba(20, 20, 40, 0.9)';
-        this.panel.cornerRadius = 12;
-        this.panel.paddingLeft = '10px';
-        this.panel.paddingBottom = '10px';
-        this.panel.isVisible = false;
-        this.gui.addControl(this.panel);
-
-        // Заголовок
-        this._addLabel('title', 'Инспектор', '16px', '#ff6600');
-        this._addSeparator();
-        this._addLabel('name', '', '14px', '#ffffff');
-        this._addSeparator();
-        this._addLabel('position', '', '12px', '#aaaaaa');
-        this._addLabel('rotation', '', '12px', '#aaaaaa');
-        this._addLabel('scale', '', '12px', '#aaaaaa');
-        this._addSeparator();
-        this._addLabel('color', '', '12px', '#aaaaaa');
-    }
-
-    attach(mesh) {
-        this.selectedMesh = mesh;
-        this._update();
-        this.panel.isVisible = true;
-    }
-
-    detach() {
-        this.selectedMesh = null;
-        this.panel.isVisible = false;
-    }
-
-    _update() {
-        if (!this.selectedMesh) return;
-
-        const m = this.selectedMesh;
-        const meta = m.metadata || {};
-
-        this._labels['name'].text = `📦 ${meta.geometry || meta.type || 'Объект'}`;
-        this._labels['position'].text = `📍 Позиция: ${m.position.x.toFixed(2)}, ${m.position.y.toFixed(2)}, ${m.position.z.toFixed(2)}`;
-        this._labels['rotation'].text = `🔄 Поворот: ${(m.rotation.x * 180 / Math.PI).toFixed(1)}°, ${(m.rotation.y * 180 / Math.PI).toFixed(1)}°, ${(m.rotation.z * 180 / Math.PI).toFixed(1)}°`;
-        this._labels['scale'].text = `📏 Масштаб: ${m.scaling.x.toFixed(2)} × ${m.scaling.y.toFixed(2)} × ${m.scaling.z.toFixed(2)}`;
-        this._labels['color'].text = `🎨 Цвет: ${meta.color || '#ffffff'}`;
-    }
-
-    _addLabel(key, text, fontSize = '12px', color = '#ffffff') {
-        const label = new BABYLON.GUI.TextBlock(key, text);
-        label.fontSize = fontSize;
-        label.color = color;
-        label.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_LEFT;
-        label.height = fontSize === '16px' ? '24px' : '20px';
-        this.panel.addControl(label);
-        this._labels[key] = label;
-    }
-
-    _addSeparator() {
-        const sep = new BABYLON.GUI.Rectangle('sep');
-        sep.height = '1px';
-        sep.background = 'rgba(255, 102, 0, 0.2)';
-        sep.cornerRadius = 1;
-        sep.paddingTop = '4px';
-        sep.paddingBottom = '4px';
-        this.panel.addControl(sep);
-    }
-}
-
-
-🟢 ============================================================================
 📍 ПУТЬ: templates\admin\base_site.html
 📄 ФАЙЛ: base_site.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 22
@@ -4496,50 +4385,6 @@ export class Inspector {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\modals.html
-📄 ФАЙЛ: modals.html
-📊 РАЗМЕР: 1.5 KB | СТРОК: 36
-================================================================================
-
-{% if mode == 'world' %}
-  <div class="modal-overlay" id="role-modal" style="display:none;">
-    <div class="modal fade-in">
-      <h3>🎭 Выберите роль</h3>
-      <div class="modal-option" data-role="marketer">
-        <span class="role-icon">📢</span>
-        <div>
-          <div class="role-name">Маркетолог</div>
-          <div class="role-desc">Только Viewport и презентация</div>
-        </div>
-      </div>
-      <div class="modal-option" data-role="artist">
-        <span class="role-icon">🎨</span>
-        <div>
-          <div class="role-name">Художник</div>
-          <div class="role-desc">Ассеты, материалы, Outliner</div>
-        </div>
-      </div>
-      <div class="modal-option selected" data-role="designer">
-        <span class="role-icon">🏗</span>
-        <div>
-          <div class="role-name">Дизайнер</div>
-          <div class="role-desc">Полный доступ к объектам и сцене</div>
-        </div>
-      </div>
-      <div class="modal-option" data-role="programmer">
-        <span class="role-icon">💻</span>
-        <div>
-          <div class="role-name">Программист</div>
-          <div class="role-desc">Код, скрипты, граф зависимостей</div>
-        </div>
-      </div>
-      <button id="apply-role-btn" class="cor-btn cor-btn--primary cor-btn--full">Применить</button>
-    </div>
-  </div>
-{% endif %}
-
-
-🟢 ============================================================================
 📍 ПУТЬ: templates\editor\includes\scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 8
@@ -4558,7 +4403,7 @@ export class Inspector {
 🟢 ============================================================================
 📍 ПУТЬ: templates\editor\includes\topbar.html
 📄 ФАЙЛ: topbar.html
-📊 РАЗМЕР: 1.3 KB | СТРОК: 36
+📊 РАЗМЕР: 1.2 KB | СТРОК: 32
 ================================================================================
 
 <!-- TOP TOOLBAR -->
@@ -4592,10 +4437,6 @@ export class Inspector {
   {% endif %}
 
   <div class="cor-toolbar__spacer"></div>
-
-  {% if mode == 'world' %}
-    <div id="role-badge" class="cor-badge">🏗 Дизайнер</div>
-  {% endif %}
 </div>
 
 
@@ -4647,7 +4488,7 @@ export class Inspector {
 🟢 ============================================================================
 📍 ПУТЬ: templates\editor\index.html
 📄 ФАЙЛ: index.html
-📊 РАЗМЕР: 0.5 KB | СТРОК: 19
+📊 РАЗМЕР: 0.5 KB | СТРОК: 17
 ================================================================================
 
 {% load static %}
@@ -4664,8 +4505,6 @@ export class Inspector {
       {% include 'editor/includes/viewport.html' %}
       {% include 'editor/includes/inspector.html' %}
     </div>
-
-    {% include 'editor/includes/modals.html' %}
     {% include 'editor/includes/scripts.html' %}
   </body>
 </html>
@@ -4956,11 +4795,11 @@ export class Inspector {
     <span class="cor-toolbar__logo-text">COR</span>
   </a>
   <div class="cor-topbar-divider"></div>
-  <button class="cor-topbar-link active" data-tab="overview">📊 Обзор</button>
-  <button class="cor-topbar-link" data-tab="errors">❌ Ошибки</button>
-  <button class="cor-topbar-link" data-tab="chunks">🍯 Чанки</button>
-  <button class="cor-topbar-link" data-tab="users">👥 Пользователи</button>
-  <button class="cor-topbar-link" data-tab="database">🗄 База данных</button>
+  <button class="cor-btn cor-btn--toolbar" data-tab="overview">📊 Обзор</button>
+  <button class="cor-btn cor-btn--toolbar" data-tab="errors">❌ Ошибки</button>
+  <button class="cor-btn cor-btn--toolbar" data-tab="chunks">🍯 Чанки</button>
+  <button class="cor-btn cor-btn--toolbar" data-tab="users">👥 Пользователи</button>
+  <button class="cor-btn cor-btn--toolbar" data-tab="database">🗄 База данных</button>
   <div class="cor-topbar-spacer"></div>
 
   <a href="{% url 'admin:index' %}" class="cor-topbar-link" target="_blank" title="Дашборд">📊 Дашборд</a>
@@ -4972,8 +4811,8 @@ export class Inspector {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\monitoring.html
-📄 ФАЙЛ: monitoring.html
+📍 ПУТЬ: templates\monitoring\index.html
+📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 19
 ================================================================================
 
