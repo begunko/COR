@@ -1,58 +1,58 @@
 ================================================================================
 ПРОЕКТ: COR (Frontend)
-Дата создания отчёта: 2026-05-16 23:24:30
+Дата создания отчёта: 2026-05-18 00:32:17
 Режим сбора: frontend
 Исключено файлов: 0
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
-  static\css\styles.css (34.1 KB)
-  static\js\admin.js (0.7 KB)
-  static\js\commands\CreateCommand.js (1.2 KB)
-  static\js\commands\DeleteCommand.js (1.6 KB)
-  static\js\core\BabylonBridge.js (1.0 KB)
-  static\js\core\BabylonScene.js (6.9 KB)
-  static\js\core\Config.js (2.1 KB)
-  static\js\core\NetworkManager.js (2.5 KB)
-  static\js\core\ObjectManager.js (10.6 KB)
-  static\js\core\RealtimeSync.js (6.1 KB)
-  static\js\core\SyncManager.js (4.7 KB)
-  static\js\core\WebSocketClient.js (1.2 KB)
-  static\js\editor\BabylonToolbar.js (5.9 KB)
-  static\js\editor\CommandManager.js (2.0 KB)
-  static\js\editor\InspectorPanel.js (2.8 KB)
-  static\js\editor\Keyboard.js (1.6 KB)
-  static\js\editor\SaveManager.js (4.7 KB)
-  static\js\editor.js (7.7 KB)
-  static\js\monitoring.js (8.2 KB)
-  static\js\objects\BabylonMeshFactory.js (7.7 KB)
-  static\js\portal.js (1.8 KB)
-  templates\admin\base_site.html (0.5 KB)
-  templates\admin\includes\footer.html (0.1 KB)
-  templates\admin\includes\head.html (0.3 KB)
-  templates\admin\includes\scripts.html (0.1 KB)
-  templates\admin\includes\sidebar.html (1.7 KB)
-  templates\admin\includes\topbar.html (1.0 KB)
-  templates\admin\index.html (3.9 KB)
-  templates\editor\includes\head.html (0.2 KB)
-  templates\editor\includes\inspector.html (1.7 KB)
-  templates\editor\includes\left_panel.html (1.9 KB)
-  templates\editor\includes\scripts.html (0.5 KB)
-  templates\editor\includes\topbar.html (1.5 KB)
-  templates\editor\includes\viewport.html (1.2 KB)
-  templates\editor\index.html (0.5 KB)
-  templates\monitoring\includes\footer.html (0.1 KB)
-  templates\monitoring\includes\head.html (0.2 KB)
-  templates\monitoring\includes\scripts.html (0.1 KB)
-  templates\monitoring\includes\tab_chunks.html (1.1 KB)
-  templates\monitoring\includes\tab_database.html (1.4 KB)
-  templates\monitoring\includes\tab_errors.html (0.9 KB)
-  templates\monitoring\includes\tab_overview.html (3.0 KB)
-  templates\monitoring\includes\tab_users.html (0.6 KB)
-  templates\monitoring\includes\topbar.html (1.1 KB)
-  templates\monitoring\index.html (0.6 KB)
-  templates\portal\index.html (1.4 KB)
+  static/css/styles.css (34.1 KB)
+  static/js/admin.js (0.7 KB)
+  static/js/commands/CreateCommand.js (1.2 KB)
+  static/js/commands/DeleteCommand.js (1.5 KB)
+  static/js/core/BabylonBridge.js (1.0 KB)
+  static/js/core/BabylonScene.js (6.9 KB)
+  static/js/core/Config.js (2.1 KB)
+  static/js/core/NetworkManager.js (2.5 KB)
+  static/js/core/ObjectManager.js (10.6 KB)
+  static/js/core/RealtimeSync.js (6.1 KB)
+  static/js/core/SyncManager.js (4.7 KB)
+  static/js/core/WebSocketClient.js (1.2 KB)
+  static/js/editor/BabylonToolbar.js (5.9 KB)
+  static/js/editor/CommandManager.js (2.0 KB)
+  static/js/editor/InspectorPanel.js (2.7 KB)
+  static/js/editor/Keyboard.js (1.5 KB)
+  static/js/editor/SaveManager.js (6.9 KB)
+  static/js/editor.js (7.7 KB)
+  static/js/monitoring.js (8.2 KB)
+  static/js/objects/BabylonMeshFactory.js (7.7 KB)
+  static/js/portal.js (1.8 KB)
+  templates/admin/base_site.html (0.5 KB)
+  templates/admin/includes/footer.html (0.1 KB)
+  templates/admin/includes/head.html (0.3 KB)
+  templates/admin/includes/scripts.html (0.1 KB)
+  templates/admin/includes/sidebar.html (1.7 KB)
+  templates/admin/includes/topbar.html (1.0 KB)
+  templates/admin/index.html (3.9 KB)
+  templates/editor/includes/head.html (0.2 KB)
+  templates/editor/includes/inspector.html (1.6 KB)
+  templates/editor/includes/left_panel.html (1.8 KB)
+  templates/editor/includes/scripts.html (0.5 KB)
+  templates/editor/includes/topbar.html (1.5 KB)
+  templates/editor/includes/viewport.html (1.1 KB)
+  templates/editor/index.html (0.5 KB)
+  templates/monitoring/includes/footer.html (0.1 KB)
+  templates/monitoring/includes/head.html (0.2 KB)
+  templates/monitoring/includes/scripts.html (0.1 KB)
+  templates/monitoring/includes/tab_chunks.html (1.1 KB)
+  templates/monitoring/includes/tab_database.html (1.4 KB)
+  templates/monitoring/includes/tab_errors.html (0.8 KB)
+  templates/monitoring/includes/tab_overview.html (2.9 KB)
+  templates/monitoring/includes/tab_users.html (0.6 KB)
+  templates/monitoring/includes/topbar.html (1.1 KB)
+  templates/monitoring/index.html (0.6 KB)
+  templates/portal/index.html (1.4 KB)
 
 ================================================================================
 📄 ИСХОДНЫЙ КОД
@@ -60,7 +60,7 @@
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\css\styles.css
+📍 ПУТЬ: static/css/styles.css
 📄 ФАЙЛ: styles.css
 📊 РАЗМЕР: 34.1 KB | СТРОК: 1723
 ================================================================================
@@ -1791,7 +1791,7 @@ li.error {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\admin.js
+📍 ПУТЬ: static/js/admin.js
 📄 ФАЙЛ: admin.js
 📊 РАЗМЕР: 0.7 KB | СТРОК: 26
 ================================================================================
@@ -1825,7 +1825,7 @@ function highlightActiveSidebar() {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\commands\CreateCommand.js
+📍 ПУТЬ: static/js/commands/CreateCommand.js
 📄 ФАЙЛ: CreateCommand.js
 📊 РАЗМЕР: 1.2 KB | СТРОК: 41
 ================================================================================
@@ -1874,9 +1874,9 @@ export class CreateCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\commands\DeleteCommand.js
+📍 ПУТЬ: static/js/commands/DeleteCommand.js
 📄 ФАЙЛ: DeleteCommand.js
-📊 РАЗМЕР: 1.6 KB | СТРОК: 50
+📊 РАЗМЕР: 1.5 KB | СТРОК: 50
 ================================================================================
 
 // static/js/commands/DeleteCommand.js
@@ -1932,7 +1932,7 @@ export class DeleteCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\BabylonBridge.js
+📍 ПУТЬ: static/js/core/BabylonBridge.js
 📄 ФАЙЛ: BabylonBridge.js
 📊 РАЗМЕР: 1.0 KB | СТРОК: 27
 ================================================================================
@@ -1967,7 +1967,7 @@ export default B;
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\BabylonScene.js
+📍 ПУТЬ: static/js/core/BabylonScene.js
 📄 ФАЙЛ: BabylonScene.js
 📊 РАЗМЕР: 6.9 KB | СТРОК: 211
 ================================================================================
@@ -2186,7 +2186,7 @@ export class BabylonSceneManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\Config.js
+📍 ПУТЬ: static/js/core/Config.js
 📄 ФАЙЛ: Config.js
 📊 РАЗМЕР: 2.1 KB | СТРОК: 56
 ================================================================================
@@ -2250,7 +2250,7 @@ console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsUrl}`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\NetworkManager.js
+📍 ПУТЬ: static/js/core/NetworkManager.js
 📄 ФАЙЛ: NetworkManager.js
 📊 РАЗМЕР: 2.5 KB | СТРОК: 73
 ================================================================================
@@ -2331,7 +2331,7 @@ export class NetworkManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\ObjectManager.js
+📍 ПУТЬ: static/js/core/ObjectManager.js
 📄 ФАЙЛ: ObjectManager.js
 📊 РАЗМЕР: 10.6 KB | СТРОК: 299
 ================================================================================
@@ -2638,7 +2638,7 @@ export class ObjectManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\RealtimeSync.js
+📍 ПУТЬ: static/js/core/RealtimeSync.js
 📄 ФАЙЛ: RealtimeSync.js
 📊 РАЗМЕР: 6.1 KB | СТРОК: 168
 ================================================================================
@@ -2814,7 +2814,7 @@ export class RealtimeSync {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\SyncManager.js
+📍 ПУТЬ: static/js/core/SyncManager.js
 📄 ФАЙЛ: SyncManager.js
 📊 РАЗМЕР: 4.7 KB | СТРОК: 144
 ================================================================================
@@ -2966,7 +2966,7 @@ export class SyncManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\WebSocketClient.js
+📍 ПУТЬ: static/js/core/WebSocketClient.js
 📄 ФАЙЛ: WebSocketClient.js
 📊 РАЗМЕР: 1.2 KB | СТРОК: 43
 ================================================================================
@@ -3017,7 +3017,7 @@ export class WebSocketClient {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\BabylonToolbar.js
+📍 ПУТЬ: static/js/editor/BabylonToolbar.js
 📄 ФАЙЛ: BabylonToolbar.js
 📊 РАЗМЕР: 5.9 KB | СТРОК: 148
 ================================================================================
@@ -3173,7 +3173,7 @@ export class BabylonToolbar {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\CommandManager.js
+📍 ПУТЬ: static/js/editor/CommandManager.js
 📄 ФАЙЛ: CommandManager.js
 📊 РАЗМЕР: 2.0 KB | СТРОК: 72
 ================================================================================
@@ -3253,9 +3253,9 @@ export class CommandManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\InspectorPanel.js
+📍 ПУТЬ: static/js/editor/InspectorPanel.js
 📄 ФАЙЛ: InspectorPanel.js
-📊 РАЗМЕР: 2.8 KB | СТРОК: 58
+📊 РАЗМЕР: 2.7 KB | СТРОК: 58
 ================================================================================
 
 // static/js/editor/InspectorPanel.js
@@ -3319,9 +3319,9 @@ export function createInspectorPanel({ om, getSelected, onChildClick }) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\Keyboard.js
+📍 ПУТЬ: static/js/editor/Keyboard.js
 📄 ФАЙЛ: Keyboard.js
-📊 РАЗМЕР: 1.6 KB | СТРОК: 42
+📊 РАЗМЕР: 1.5 KB | СТРОК: 42
 ================================================================================
 
 // static/js/editor/Keyboard.js
@@ -3369,14 +3369,14 @@ export function initKeyboard({ sm, om, getSelected, deselectAll, updateChildren,
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\SaveManager.js
+📍 ПУТЬ: static/js/editor/SaveManager.js
 📄 ФАЙЛ: SaveManager.js
-📊 РАЗМЕР: 4.7 KB | СТРОК: 118
+📊 РАЗМЕР: 6.9 KB | СТРОК: 221
 ================================================================================
 
 // static/js/editor/SaveManager.js
 // Автосохранение для всех режимов
-import * as BABYLON from '../core/BabylonBridge.js';
+import * as BABYLON from "../core/BabylonBridge.js";
 /**
  * @param {Object} opts
  * @param {Object} opts.om - ObjectManager
@@ -3385,117 +3385,220 @@ import * as BABYLON from '../core/BabylonBridge.js';
  * @param {Function} opts.setStatus - вывод в info-строку
  * @param {Function} opts.updateChildrenList - обновление списка children
  */
-export function createSaveManager({ om, mode, entityId, setStatus, updateChildrenList }) {
+export function createSaveManager({
+  om,
+  mode,
+  entityId,
+  setStatus,
+  updateChildrenList,
+}) {
+  let saveTimer = null;
 
-    let saveTimer = null;
+  /** Запланировать автосохранение с debounce 2 сек */
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => save(), 2000);
+  }
 
-    /** Запланировать автосохранение с debounce 2 сек */
-    function scheduleSave() {
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => save(), 2000);
+  /** Сохранить все объекты */
+  async function save() {
+    // Мир сохраняется через WebSocket (RealtimeSync), здесь не трогаем
+    if (mode === "world") return;
+    if (!entityId) return;
+
+    const children = Object.values(om.allObjects).map((entry) => ({
+      name: entry.params?.name || "object",
+      geometry: entry.params?.geometry || "BoxGeometry",
+      color: entry.params?.color || "#ff6600",
+      position: [
+        +entry.mesh.position.x.toFixed(3),
+        +entry.mesh.position.y.toFixed(3),
+        +entry.mesh.position.z.toFixed(3),
+      ],
+      rotation: [
+        +entry.mesh.rotation.x.toFixed(3),
+        +entry.mesh.rotation.y.toFixed(3),
+        +entry.mesh.rotation.z.toFixed(3),
+      ],
+      scale: [
+        +entry.mesh.scaling.x.toFixed(3),
+        +entry.mesh.scaling.y.toFixed(3),
+        +entry.mesh.scaling.z.toFixed(3),
+      ],
+      roughness: entry.params?.roughness ?? 0.3,
+      metalness: entry.params?.metalness ?? 0.1,
+    }));
+
+    const payload = {
+      name: document.getElementById("entity-name")?.value || "Без имени",
+      description: document.getElementById("entity-desc")?.value || "",
+    };
+
+    if (mode === "asset") payload.data = { children };
+    else if (mode === "tool")
+      payload.default_params = { geometry: "Group", children };
+
+    const API_URL =
+      mode === "asset"
+        ? `/api/v1/assets/${entityId}/`
+        : `/api/v1/tools/${entityId}/`;
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      setStatus(
+        data.status === "ok"
+          ? "💾 Сохранено"
+          : `❌ ${data.error || res.status}`,
+        data.status === "ok" ? "rgba(0,150,0,0.75)" : "rgba(200,0,0,0.75)",
+      );
+    } catch (err) {
+      console.error("Ошибка сохранения:", err);
     }
+  }
 
-    /** Сохранить все объекты */
-    async function save() {
-        // Мир сохраняется через WebSocket (RealtimeSync), здесь не трогаем
-        if (mode === 'world') return;
-        if (!entityId) return;
+  /** Загрузить сущность */
+  // static/js/editor/SaveManager.js (исправленная версия load)
 
-        const children = Object.values(om.allObjects).map((entry) => ({
-            name: entry.params?.name || 'object',
-            geometry: entry.params?.geometry || 'BoxGeometry',
-            color: entry.params?.color || '#ff6600',
-            position: [
-                +entry.mesh.position.x.toFixed(3),
-                +entry.mesh.position.y.toFixed(3),
-                +entry.mesh.position.z.toFixed(3)
-            ],
-            rotation: [
-                +entry.mesh.rotation.x.toFixed(3),
-                +entry.mesh.rotation.y.toFixed(3),
-                +entry.mesh.rotation.z.toFixed(3)
-            ],
-            scale: [
-                +entry.mesh.scaling.x.toFixed(3),
-                +entry.mesh.scaling.y.toFixed(3),
-                +entry.mesh.scaling.z.toFixed(3)
-            ],
-            roughness: entry.params?.roughness ?? 0.3,
-            metalness: entry.params?.metalness ?? 0.1
-        }));
+  async function load() {
+    if (!entityId || mode === "world") return;
 
-        const payload = {
-            name: document.getElementById('entity-name')?.value || 'Без имени',
-            description: document.getElementById('entity-desc')?.value || ''
+    const API_URL =
+      mode === "asset"
+        ? `/api/v1/assets/${entityId}/`
+        : `/api/v1/tools/${entityId}/`;
+
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+
+      document.getElementById("entity-name").value = data.name || "";
+      document.getElementById("entity-desc").value = data.description || "";
+
+      // Получаем список детей из правильного места
+      let childrenSource = [];
+      if (mode === "asset") {
+        childrenSource = data.data?.children || [];
+      } else {
+        // mode === 'tool'
+        const params = data.default_params || {};
+        if (params.geometry === "Group" && params.children) {
+          childrenSource = params.children;
+        } else if (params.geometry) {
+          childrenSource = [params]; // Простой объект
+        }
+      }
+
+      // === ИСПРАВЛЕННЫЙ ЦИКЛ ===
+      childrenSource.forEach((child) => {
+        // Преобразуем AI-формат в формат ObjectManager
+        const geometry = child.geometry || "BoxGeometry";
+        const method = `Create${geometry.replace("Geometry", "")}`;
+
+        // Собираем параметры как в Tool.default_params
+        const params = {
+          geometry: geometry,
+          color: child.color || "#ff6600",
+          // Передаём все остальные параметры
+          ...child,
+          // Убираем дублирующиеся поля верхнего уровня
+          position: undefined,
+          rotation: undefined,
+          scale: undefined,
         };
 
-        if (mode === 'asset') payload.data = { children };
-        else if (mode === 'tool') payload.default_params = { geometry: 'Group', children };
-
-        const API_URL = mode === 'asset'
-            ? `/api/v1/assets/${entityId}/`
-            : `/api/v1/tools/${entityId}/`;
-
-        try {
-            const res = await fetch(API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            setStatus(
-                data.status === 'ok' ? '💾 Сохранено' : `❌ ${data.error || res.status}`,
-                data.status === 'ok' ? 'rgba(0,150,0,0.75)' : 'rgba(200,0,0,0.75)'
+        // Позиция: может быть массивом [x,y,z] или объектом {x,y,z}
+        let positionVec = null;
+        if (child.position) {
+          if (Array.isArray(child.position)) {
+            positionVec = new BABYLON.Vector3(
+              child.position[0] || 0,
+              child.position[1] || 0.5,
+              child.position[2] || 0,
             );
-        } catch (err) {
-            console.error('Ошибка сохранения:', err);
+          } else if (child.position.x !== undefined) {
+            positionVec = new BABYLON.Vector3(
+              child.position.x,
+              child.position.y,
+              child.position.z,
+            );
+          }
         }
-    }
 
-    /** Загрузить сущность */
-    async function load() {
-        if (!entityId || mode === 'world') return;
-
-        const API_URL = mode === 'asset'
-            ? `/api/v1/assets/${entityId}/`
-            : `/api/v1/tools/${entityId}/`;
-
-        try {
-            const res = await fetch(API_URL);
-            const data = await res.json();
-
-            document.getElementById('entity-name').value = data.name || '';
-            document.getElementById('entity-desc').value = data.description || '';
-
-            const childrenSource = mode === 'asset'
-                ? (data.data?.children || [])
-                : (data.default_params?.children || (data.default_params?.geometry ? [data.default_params] : []));
-
-            childrenSource.forEach((child) => {
-                const pos = child.position
-                    ? new BABYLON.Vector3(child.position[0], child.position[1], child.position[2])
-                    : new BABYLON.Vector3((Math.random() - 0.5) * 2, 0.5, (Math.random() - 0.5) * 2);
-                om.createGeometry(
-                    child.geometry || 'BoxGeometry',
-                    `Create${(child.geometry || 'BoxGeometry').replace('Geometry', '')}`,
-                    child, null, child.color, pos
-                );
-                updateChildrenList();
-            });
-
-            setStatus(`📂 ${data.name}`);
-        } catch (err) {
-            console.error('Ошибка загрузки:', err);
-            setStatus('⚠️ Не загружен');
+        if (!positionVec) {
+          // Случайная позиция, если не задана
+          positionVec = new BABYLON.Vector3(
+            (Math.random() - 0.5) * 2,
+            0.5,
+            (Math.random() - 0.5) * 2,
+          );
         }
-    }
 
-    return { scheduleSave, save, load };
+        // Создаём объект
+        const mesh = om.createGeometry(
+          geometry,
+          method,
+          params,
+          null,
+          child.color,
+          positionVec,
+        );
+
+        // Применяем поворот и масштаб (если есть)
+        if (mesh && child.rotation) {
+          if (Array.isArray(child.rotation)) {
+            mesh.rotation.set(
+              child.rotation[0] || 0,
+              child.rotation[1] || 0,
+              child.rotation[2] || 0,
+            );
+          } else {
+            mesh.rotation.set(
+              child.rotation.x || 0,
+              child.rotation.y || 0,
+              child.rotation.z || 0,
+            );
+          }
+        }
+
+        if (mesh && child.scale) {
+          if (Array.isArray(child.scale)) {
+            mesh.scaling.set(
+              child.scale[0] || 1,
+              child.scale[1] || 1,
+              child.scale[2] || 1,
+            );
+          } else {
+            mesh.scaling.set(
+              child.scale.x || 1,
+              child.scale.y || 1,
+              child.scale.z || 1,
+            );
+          }
+        }
+
+        if (mesh && updateChildrenList) {
+          updateChildrenList();
+        }
+      });
+
+      setStatus(`📂 ${data.name}`);
+    } catch (err) {
+      console.error("❌ Ошибка загрузки:", err);
+      setStatus("⚠️ Не загружен");
+    }
+  }
+
+  return { scheduleSave, save, load };
 }
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor.js
+📍 ПУТЬ: static/js/editor.js
 📄 ФАЙЛ: editor.js
 📊 РАЗМЕР: 7.7 KB | СТРОК: 215
 ================================================================================
@@ -3718,7 +3821,7 @@ console.log(`🚀 COR Editor запущен (mode: ${MODE})`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\monitoring.js
+📍 ПУТЬ: static/js/monitoring.js
 📄 ФАЙЛ: monitoring.js
 📊 РАЗМЕР: 8.2 KB | СТРОК: 229
 ================================================================================
@@ -3955,7 +4058,7 @@ function esc(str) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\objects\BabylonMeshFactory.js
+📍 ПУТЬ: static/js/objects/BabylonMeshFactory.js
 📄 ФАЙЛ: BabylonMeshFactory.js
 📊 РАЗМЕР: 7.7 KB | СТРОК: 248
 ================================================================================
@@ -4211,7 +4314,7 @@ export { GEOMETRY_MAP };
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\portal.js
+📍 ПУТЬ: static/js/portal.js
 📄 ФАЙЛ: portal.js
 📊 РАЗМЕР: 1.8 KB | СТРОК: 64
 ================================================================================
@@ -4283,7 +4386,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\base_site.html
+📍 ПУТЬ: templates/admin/base_site.html
 📄 ФАЙЛ: base_site.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 22
 ================================================================================
@@ -4313,7 +4416,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\footer.html
+📍 ПУТЬ: templates/admin/includes/footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -4324,7 +4427,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\head.html
+📍 ПУТЬ: templates/admin/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.3 KB | СТРОК: 10
 ================================================================================
@@ -4342,7 +4445,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\scripts.html
+📍 ПУТЬ: templates/admin/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 4
 ================================================================================
@@ -4354,7 +4457,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\sidebar.html
+📍 ПУТЬ: templates/admin/includes/sidebar.html
 📄 ФАЙЛ: sidebar.html
 📊 РАЗМЕР: 1.7 KB | СТРОК: 28
 ================================================================================
@@ -4390,7 +4493,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\topbar.html
+📍 ПУТЬ: templates/admin/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.0 KB | СТРОК: 15
 ================================================================================
@@ -4413,7 +4516,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\index.html
+📍 ПУТЬ: templates/admin/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 3.9 KB | СТРОК: 87
 ================================================================================
@@ -4508,7 +4611,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\head.html
+📍 ПУТЬ: templates/editor/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -4521,9 +4624,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\inspector.html
+📍 ПУТЬ: templates/editor/includes/inspector.html
 📄 ФАЙЛ: inspector.html
-📊 РАЗМЕР: 1.7 KB | СТРОК: 32
+📊 РАЗМЕР: 1.6 KB | СТРОК: 32
 ================================================================================
 
 <div class="side-panel right" id="inspector" style="display:flex;">
@@ -4561,9 +4664,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\left_panel.html
+📍 ПУТЬ: templates/editor/includes/left_panel.html
 📄 ФАЙЛ: left_panel.html
-📊 РАЗМЕР: 1.9 KB | СТРОК: 40
+📊 РАЗМЕР: 1.8 KB | СТРОК: 40
 ================================================================================
 
 {% if mode == 'world' %}
@@ -4609,7 +4712,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\scripts.html
+📍 ПУТЬ: templates/editor/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 8
 ================================================================================
@@ -4625,7 +4728,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\topbar.html
+📍 ПУТЬ: templates/editor/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.5 KB | СТРОК: 37
 ================================================================================
@@ -4670,9 +4773,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\viewport.html
+📍 ПУТЬ: templates/editor/includes/viewport.html
 📄 ФАЙЛ: viewport.html
-📊 РАЗМЕР: 1.2 KB | СТРОК: 31
+📊 РАЗМЕР: 1.1 KB | СТРОК: 31
 ================================================================================
 
 <div id="viewport" class="editor-viewport">
@@ -4709,7 +4812,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\index.html
+📍 ПУТЬ: templates/editor/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 17
 ================================================================================
@@ -4734,7 +4837,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\footer.html
+📍 ПУТЬ: templates/monitoring/includes/footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -4745,7 +4848,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\head.html
+📍 ПУТЬ: templates/monitoring/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -4758,7 +4861,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\scripts.html
+📍 ПУТЬ: templates/monitoring/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 2
 ================================================================================
@@ -4768,7 +4871,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_chunks.html
+📍 ПУТЬ: templates/monitoring/includes/tab_chunks.html
 📄 ФАЙЛ: tab_chunks.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 23
 ================================================================================
@@ -4799,7 +4902,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_database.html
+📍 ПУТЬ: templates/monitoring/includes/tab_database.html
 📄 ФАЙЛ: tab_database.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 53
 ================================================================================
@@ -4860,9 +4963,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_errors.html
+📍 ПУТЬ: templates/monitoring/includes/tab_errors.html
 📄 ФАЙЛ: tab_errors.html
-📊 РАЗМЕР: 0.9 KB | СТРОК: 17
+📊 РАЗМЕР: 0.8 KB | СТРОК: 17
 ================================================================================
 
 <div id="tab-errors" class="monitoring-tab" style="display:none;">
@@ -4885,9 +4988,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_overview.html
+📍 ПУТЬ: templates/monitoring/includes/tab_overview.html
 📄 ФАЙЛ: tab_overview.html
-📊 РАЗМЕР: 3.0 KB | СТРОК: 88
+📊 РАЗМЕР: 2.9 KB | СТРОК: 88
 ================================================================================
 
 <div id="tab-overview" class="monitoring-tab">
@@ -4981,7 +5084,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_users.html
+📍 ПУТЬ: templates/monitoring/includes/tab_users.html
 📄 ФАЙЛ: tab_users.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 18
 ================================================================================
@@ -5007,7 +5110,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\topbar.html
+📍 ПУТЬ: templates/monitoring/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 19
 ================================================================================
@@ -5034,7 +5137,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\index.html
+📍 ПУТЬ: templates/monitoring/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 19
 ================================================================================
@@ -5061,7 +5164,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\portal\index.html
+📍 ПУТЬ: templates/portal/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 38
 ================================================================================

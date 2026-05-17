@@ -9,6 +9,7 @@ SECRET_KEY = "django-insecure-dev-only-change-in-production-146555678923456"
 DEBUG = True
 ALLOWED_HOSTS = [
     "192.168.1.41",
+    "192.168.1.48",
     "91.77.168.17",
     "127.0.0.1",
     "localhost",

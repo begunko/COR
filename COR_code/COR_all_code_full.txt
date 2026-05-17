@@ -1,113 +1,114 @@
 ================================================================================
 ПРОЕКТ: COR (Весь код: бэкенд + фронтенд)
-Дата создания отчёта: 2026-05-16 23:24:29
+Дата создания отчёта: 2026-05-18 00:32:17
 Режим сбора: all
 Исключено файлов: 13
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
-  ai_create_asset.py (5.7 KB)
-  ai_create_asset_fixed.py (9.7 KB)
-  ai_fill_chunk.py (5.8 KB)
-  ai_mass_asset_generator.py (11.0 KB)
-  ai_mass_asset_generator_advanced.py (10.8 KB)
-  assets\admin.py (1.9 KB)
-  assets\apps.py (0.2 KB)
-  assets\models.py (3.1 KB)
-  assets\tests.py (0.1 KB)
-  assets\urls.py (0.3 KB)
-  assets\views.py (2.2 KB)
-  check_chunk.py (2.8 KB)
-  cor\asgi.py (0.5 KB)
-  cor\consumers.py (9.4 KB)
-  cor\routing.py (0.4 KB)
-  cor\settings.py (3.0 KB)
-  cor\urls.py (0.9 KB)
-  cor\wsgi.py (0.2 KB)
-  devapp\apps.py (0.2 KB)
-  do.py (0.4 KB)
-  editor\apps.py (0.2 KB)
-  editor\urls.py (0.4 KB)
-  editor\views.py (0.6 KB)
-  manage.py (0.6 KB)
-  monitoring\apps.py (0.2 KB)
-  monitoring\urls.py (0.2 KB)
-  monitoring\views.py (5.9 KB)
-  projects\admin.py (1.2 KB)
-  projects\apps.py (0.1 KB)
-  projects\models.py (1.9 KB)
-  projects\tests.py (0.1 KB)
-  projects\views.py (0.1 KB)
-  requirements.txt (0.4 KB)
+  README.md (11.7 KB)
   ROADMAP.md (10.6 KB)
-  scenes\admin.py (8.1 KB)
-  scenes\apps.py (0.1 KB)
-  scenes\models\__init__.py (1.1 KB)
-  scenes\models\chunk.py (10.0 KB)
-  scenes\models\world.py (4.8 KB)
-  scenes\models\world_object.py (5.8 KB)
-  scenes\tests.py (0.1 KB)
-  scenes\urls.py (0.3 KB)
-  scenes\views.py (6.7 KB)
-  static\css\styles.css (34.1 KB)
-  static\js\admin.js (0.7 KB)
-  static\js\commands\CreateCommand.js (1.2 KB)
-  static\js\commands\DeleteCommand.js (1.6 KB)
-  static\js\core\BabylonBridge.js (1.0 KB)
-  static\js\core\BabylonScene.js (6.9 KB)
-  static\js\core\Config.js (2.1 KB)
-  static\js\core\NetworkManager.js (2.5 KB)
-  static\js\core\ObjectManager.js (10.6 KB)
-  static\js\core\RealtimeSync.js (6.1 KB)
-  static\js\core\SyncManager.js (4.7 KB)
-  static\js\core\WebSocketClient.js (1.2 KB)
-  static\js\editor\BabylonToolbar.js (5.9 KB)
-  static\js\editor\CommandManager.js (2.0 KB)
-  static\js\editor\InspectorPanel.js (2.8 KB)
-  static\js\editor\Keyboard.js (1.6 KB)
-  static\js\editor\SaveManager.js (4.7 KB)
-  static\js\editor.js (7.7 KB)
-  static\js\monitoring.js (8.2 KB)
-  static\js\objects\BabylonMeshFactory.js (7.7 KB)
-  static\js\portal.js (1.8 KB)
-  templates\admin\base_site.html (0.5 KB)
-  templates\admin\includes\footer.html (0.1 KB)
-  templates\admin\includes\head.html (0.3 KB)
-  templates\admin\includes\scripts.html (0.1 KB)
-  templates\admin\includes\sidebar.html (1.7 KB)
-  templates\admin\includes\topbar.html (1.0 KB)
-  templates\admin\index.html (3.9 KB)
-  templates\editor\includes\head.html (0.2 KB)
-  templates\editor\includes\inspector.html (1.7 KB)
-  templates\editor\includes\left_panel.html (1.9 KB)
-  templates\editor\includes\scripts.html (0.5 KB)
-  templates\editor\includes\topbar.html (1.5 KB)
-  templates\editor\includes\viewport.html (1.2 KB)
-  templates\editor\index.html (0.5 KB)
-  templates\monitoring\includes\footer.html (0.1 KB)
-  templates\monitoring\includes\head.html (0.2 KB)
-  templates\monitoring\includes\scripts.html (0.1 KB)
-  templates\monitoring\includes\tab_chunks.html (1.1 KB)
-  templates\monitoring\includes\tab_database.html (1.4 KB)
-  templates\monitoring\includes\tab_errors.html (0.9 KB)
-  templates\monitoring\includes\tab_overview.html (3.0 KB)
-  templates\monitoring\includes\tab_users.html (0.6 KB)
-  templates\monitoring\includes\topbar.html (1.1 KB)
-  templates\monitoring\index.html (0.6 KB)
-  templates\portal\index.html (1.4 KB)
-  tools\admin.py (8.1 KB)
-  tools\apps.py (0.2 KB)
-  tools\models.py (12.6 KB)
-  tools\tests.py (0.1 KB)
-  tools\urls.py (0.3 KB)
-  tools\views.py (4.6 KB)
-  users\admin.py (2.1 KB)
-  users\apps.py (0.1 KB)
-  users\models.py (4.0 KB)
-  users\tests.py (0.1 KB)
-  users\urls.py (0.3 KB)
-  users\views.py (0.1 KB)
+  ai_create_asset.py (5.5 KB)
+  ai_create_asset_fixed.py (9.4 KB)
+  ai_fill_chunk.py (5.7 KB)
+  ai_mass_asset_generator.py (10.7 KB)
+  ai_mass_asset_generator_advanced.py (10.5 KB)
+  assets/admin.py (1.9 KB)
+  assets/apps.py (0.2 KB)
+  assets/models.py (3.1 KB)
+  assets/tests.py (0.1 KB)
+  assets/urls.py (0.3 KB)
+  assets/views.py (2.2 KB)
+  check_chunk.py (2.7 KB)
+  cor/asgi.py (0.5 KB)
+  cor/consumers.py (9.4 KB)
+  cor/routing.py (0.4 KB)
+  cor/settings.py (3.0 KB)
+  cor/urls.py (0.9 KB)
+  cor/wsgi.py (0.2 KB)
+  devapp/apps.py (0.2 KB)
+  do.py (0.4 KB)
+  editor/apps.py (0.2 KB)
+  editor/urls.py (0.3 KB)
+  editor/views.py (0.6 KB)
+  manage.py (0.6 KB)
+  monitoring/apps.py (0.2 KB)
+  monitoring/urls.py (0.2 KB)
+  monitoring/views.py (5.9 KB)
+  projects/admin.py (1.2 KB)
+  projects/apps.py (0.1 KB)
+  projects/models.py (1.9 KB)
+  projects/tests.py (0.1 KB)
+  projects/views.py (0.1 KB)
+  requirements.txt (0.4 KB)
+  scenes/admin.py (8.1 KB)
+  scenes/apps.py (0.1 KB)
+  scenes/models/__init__.py (1.1 KB)
+  scenes/models/chunk.py (10.0 KB)
+  scenes/models/world.py (4.8 KB)
+  scenes/models/world_object.py (5.8 KB)
+  scenes/tests.py (0.1 KB)
+  scenes/urls.py (0.3 KB)
+  scenes/views.py (6.7 KB)
+  static/css/styles.css (34.1 KB)
+  static/js/admin.js (0.7 KB)
+  static/js/commands/CreateCommand.js (1.2 KB)
+  static/js/commands/DeleteCommand.js (1.5 KB)
+  static/js/core/BabylonBridge.js (1.0 KB)
+  static/js/core/BabylonScene.js (6.9 KB)
+  static/js/core/Config.js (2.1 KB)
+  static/js/core/NetworkManager.js (2.5 KB)
+  static/js/core/ObjectManager.js (10.6 KB)
+  static/js/core/RealtimeSync.js (6.1 KB)
+  static/js/core/SyncManager.js (4.7 KB)
+  static/js/core/WebSocketClient.js (1.2 KB)
+  static/js/editor/BabylonToolbar.js (5.9 KB)
+  static/js/editor/CommandManager.js (2.0 KB)
+  static/js/editor/InspectorPanel.js (2.7 KB)
+  static/js/editor/Keyboard.js (1.5 KB)
+  static/js/editor/SaveManager.js (6.9 KB)
+  static/js/editor.js (7.7 KB)
+  static/js/monitoring.js (8.2 KB)
+  static/js/objects/BabylonMeshFactory.js (7.7 KB)
+  static/js/portal.js (1.8 KB)
+  templates/admin/base_site.html (0.5 KB)
+  templates/admin/includes/footer.html (0.1 KB)
+  templates/admin/includes/head.html (0.3 KB)
+  templates/admin/includes/scripts.html (0.1 KB)
+  templates/admin/includes/sidebar.html (1.7 KB)
+  templates/admin/includes/topbar.html (1.0 KB)
+  templates/admin/index.html (3.9 KB)
+  templates/editor/includes/head.html (0.2 KB)
+  templates/editor/includes/inspector.html (1.6 KB)
+  templates/editor/includes/left_panel.html (1.8 KB)
+  templates/editor/includes/scripts.html (0.5 KB)
+  templates/editor/includes/topbar.html (1.5 KB)
+  templates/editor/includes/viewport.html (1.1 KB)
+  templates/editor/index.html (0.5 KB)
+  templates/monitoring/includes/footer.html (0.1 KB)
+  templates/monitoring/includes/head.html (0.2 KB)
+  templates/monitoring/includes/scripts.html (0.1 KB)
+  templates/monitoring/includes/tab_chunks.html (1.1 KB)
+  templates/monitoring/includes/tab_database.html (1.4 KB)
+  templates/monitoring/includes/tab_errors.html (0.8 KB)
+  templates/monitoring/includes/tab_overview.html (2.9 KB)
+  templates/monitoring/includes/tab_users.html (0.6 KB)
+  templates/monitoring/includes/topbar.html (1.1 KB)
+  templates/monitoring/index.html (0.6 KB)
+  templates/portal/index.html (1.4 KB)
+  tools/admin.py (8.1 KB)
+  tools/apps.py (0.2 KB)
+  tools/models.py (12.6 KB)
+  tools/tests.py (0.1 KB)
+  tools/urls.py (0.3 KB)
+  tools/views.py (4.6 KB)
+  users/admin.py (2.1 KB)
+  users/apps.py (0.1 KB)
+  users/models.py (4.0 KB)
+  users/tests.py (0.1 KB)
+  users/urls.py (0.3 KB)
+  users/views.py (0.1 KB)
 
 ================================================================================
 📄 ИСХОДНЫЙ КОД
@@ -115,9 +116,518 @@
 
 
 🟢 ============================================================================
+📍 ПУТЬ: README.md
+📄 ФАЙЛ: README.md
+📊 РАЗМЕР: 11.7 KB | СТРОК: 314
+================================================================================
+
+# ⬡ COR Engine
+
+## Браузерный 3D-движок для совместного создания миров
+
+<p align="center">
+  <img src="https://via.placeholder.com/1200x400/12122a/ff6600?text=COR+Engine" width="100%">
+</p>
+
+<p align="center">
+  <strong>Редактируй вместе. Создавай без границ.</strong>
+</p>
+
+<p align="center">
+  <a href="#-демо">Демо</a> •
+  <a href="#-возможности">Возможности</a> •
+  <a href="#-архитектура">Архитектура</a> •
+  <a href="#-api">API</a> •
+  <a href="#-лицензия">Лицензия</a>
+</p>
+
+Понял, друг! Сейчас сделаю обычный текст, без хитрых форматирований, который можно просто скопировать и вставить. Поехали.
+
+---
+
+# ⬡ COR Engine
+
+Браузерный 3D-движок для совместного создания миров
+
+Редактируй вместе. Создавай без границ.
+
+---
+
+## 🎯 О проекте
+
+COR Engine — это браузерный 3D-движок, созданный для командной работы над игровыми мирами в реальном времени.
+
+В отличие от Unity и Unreal, COR работает прямо в браузере. Ничего не нужно скачивать — открыл ссылку и попал в редактор.
+
+Ключевая фишка: Сколько угодно человек могут одновременно редактировать один и тот же мир. Как Google Docs, но для 3D-миров.
+
+Нужно поделиться своим проектом, или миром - скопировал ссылку и отправил заказчику, другу, оценщику.
+
+---
+
+## ✨ Возможности
+```
+Возможности
+
+🎨 3D-редактор (кубы, сферы, цилиндры) ✅ 
+👥 Совместная работа через WebSocket ✅ 
+💾 Автосохранение в базу данных ✅ 
+🗺 Гексагональные чанки-соты ✅ 
+🛠 Панель инструментов с наборами ✅ 
+📐 Трансформация объектов ✅ 
+🎭 Undo/Redo (Ctrl+Z/Ctrl+Y) ✅ 
+🎮 Режим Play (просмотр готового мира) 🚧 
+🤖 AI-генерация ассетов ✅ 
+📦 Ассеты из примитивов ✅ 
+👤 Ролевая система 🚧 
+```
+---
+
+## 🏗 Архитектура
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                         Браузер                             │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
+│  │ Babylon.js  │  │  Интерфейс  │  │  WebSocket Client   │  │
+│  └──────┬──────┘  └──────┬──────┘  └──────────┬──────────┘  │
+└─────────┼────────────────┼────────────────────┼─────────────┘
+          │ HTTP           │ Статика            │ WS
+          ▼                ▼                    ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      Сервер (Django + Daphne)               │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  Users │ Projects │ Scenes │ Tools │ Assets │ AI    │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                          │                                  │
+│                          ▼                                  │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │                    PostgreSQL                       │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🚀 Быстрый старт
+
+### Требования
+
+Python 3.14+
+16+ GB RAM (для AI-генерации)
+Git
+Ollama (опционально, для AI-функций)
+
+### Установка
+
+1. Клонируй репозиторий
+
+git clone https://github.com/begunko/COR.git
+cd COR
+
+2. Создай виртуальное окружение
+
+Windows:
+python -m venv venv
+venv\Scripts\activate
+
+Linux/Mac:
+python -m venv venv
+source venv/bin/activate
+
+3. Установи зависимости
+
+pip install -r requirements.txt
+
+4. Примени миграции
+
+python manage.py migrate
+
+5. Создай суперпользователя
+
+python manage.py createsuperuser
+
+6. Запусти сервер
+
+python manage.py rundev
+
+Команда rundev запускает сразу два сервера: Daphne (WebSocket) и Django (HTTP)
+
+### После запуска
+
+Редактор: http://localhost:8001/editor/
+Админка: http://localhost:8001/admin/
+Мониторинг: http://localhost:8001/monitoring/
+
+### Установка AI (Ollama) — опционально
+
+Если хочешь использовать AI-генерацию ассетов:
+
+1. Установи Ollama
+curl -fsSL https://ollama.com/install.sh | sh
+
+2. Скачай модель (9 GB, займёт 10-30 минут)
+ollama pull qwen2.5:14b
+
+3. Проверь, что работает
+ollama run qwen2.5:14b "Привет"
+
+Без AI движок тоже работает, но функции генерации ассетов будут недоступны.
+
+---
+
+## 🎮 Как это работает
+
+### Гексагональные чанки
+
+Мир построен на шестигранных призмах, которые автоматически стыкуются друг с другом. Никаких щелей и ручной подгонки.
+
+# Координаты чанка
+grid_q, grid_r = 0, 0  # осевые координаты
+grid_y = 0              # вертикальный слой
+
+# 18 соседей
+neighbors = chunk.activate_neighbors()
+
+### AI-генерация ассетов
+
+# Создать простой ассет
+python ai_create_asset_fixed.py
+
+# Массовая генерация (на ночь)
+python ai_mass_asset_generator_advanced.py
+
+Выбери сложность:
+1 - Простой (5-12 элементов)
+2 - Средний (12-25 элементов)
+3 - Сложный (25-50 элементов) - рекомендуется
+4 - Эпический (50-100 элементов)
+5 - Безумный (100-200 элементов) - ОСТОРОЖНО!
+
+### Совместное редактирование
+
+// WebSocket синхронизация
+socket.send({
+    type: 'object_updated',
+    server_id: objectId,
+    position: {x, y, z}
+});
+
+---
+
+## 📁 Структура проекта
+```
+cor-engine/
+├── cor/                    # Настройки проекта
+│   ├── settings.py
+│   ├── consumers.py        # WebSocket
+│   └── routing.py
+│
+├── scenes/                 # Миры, чанки, объекты
+├── assets/                 # Ассеты (JSON-объекты)
+├── tools/                  # Инструменты и наборы
+├── users/                  # Пользователи и права
+├── monitoring/             # Системный мониторинг
+│
+├── static/                 # Фронтенд
+│   ├── css/               # Стили
+│   └── js/                # JavaScript (Babylon.js)
+│
+├── templates/              # HTML-шаблоны
+│
+├── ai_*.py                 # Скрипты AI-генерации
+└── requirements.txt
+```
+---
+
+## 🛠 API
+```
+GET  /api/v1/assets/              - Список ассетов
+GET  /api/v1/assets/{id}/         - Детали ассета
+POST /api/v1/assets/{id}/         - Обновление ассета
+GET  /api/v1/tools/{id}/          - Детали инструмента
+POST /api/v1/tools/{id}/          - Обновление инструмента
+GET  /api/v1/toolbar/             - Наборы инструментов
+GET  /api/chunk/{id}/load/        - Загрузка чанка
+POST /api/chunk/{id}/save/        - Сохранение чанка
+GET  /api/monitoring/             - Статистика системы
+```
+
+### WebSocket
+
+ws://host:8000/ws/chunk/{chunk_id}/
+ws://host:8000/ws/asset/{asset_id}/
+
+---
+
+## 🐛 Известные проблемы и решения
+
+Проблема: Ошибка 500 при загрузке чанка
+Решение: Убедись, что в properties правильная структура (geometry и material должны быть словарями)
+
+Проблема: AI долго думает (40+ минут)
+Решение: Используй уровень сложности "Сложный" (3), а не "Безумный" (5)
+
+Проблема: Объекты не отображаются
+Решение: Проверь координаты (должны быть в пределах ±25 от центра чанка)
+
+Проблема: WebSocket не подключается
+Решение: Убедись, что Daphne запущен на порту 8000
+
+---
+
+## 🔧 Полезные команды
+```
+# Запуск сервера (HTTP + WebSocket)
+python manage.py rundev
+
+# Проверка объектов в чанке
+python check_chunk.py <chunk_id>
+
+# Генерация ассета через AI
+python ai_create_asset_fixed.py
+
+# Массовая генерация ассетов
+python ai_mass_asset_generator_advanced.py
+
+# Заполнение чанка объектами
+python ai_fill_chunk.py <chunk_id>
+
+# Создание бэкапа базы данных
+python manage.py dumpdata > backup.json
+
+# Восстановление из бэкапа
+python manage.py loaddata backup.json
+```
+---
+
+## 🤝 Как помочь проекту
+
+Поставь звёздочку на GitHub
+Сообщи о багах в Issues
+Сделай Pull Request с новыми фичами
+Поддержи проект на Boosty или GitHub Sponsors
+
+---
+
+## 📄 Лицензия
+
+MIT License — свободно используйте, модифицируйте, распространяйте.
+
+Copyright (c) 2026 COR Engine Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction...
+
+---
+
+## 🌟 Контакты
+
+Telegram: @begunko
+Email: begunko@gmail.com.com
+GitHub: https://github.com/begunko/COR
+
+---
+
+Сделано с ❤️ для инди-разработчиков по всему миру
+
+⬡ COR Engine — твой мир начинается здесь. 🚀
+
+---
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ROADMAP.md
+📄 ФАЙЛ: ROADMAP.md
+📊 РАЗМЕР: 10.6 KB | СТРОК: 179
+================================================================================
+
+# 🛤️ ROADMAP — COR Engine
+
+> **Статус:** Pre-Alpha (v0.2.0)  
+> **Последнее обновление:** 2026-05-12  
+> **Архитектура:** Django + Daphne (ASGI) + Babylon.js + WebSocket
+
+---
+
+## 🎯 Видение
+
+COR Engine — это браузерный 3D-движок для **совместного** редактирования игровых миров с шестигранными чанками (сотами).  
+Цель: дать командам (художникам, дизайнерам, программистам, маркетологам) гибкий инструмент, который растёт вместе с пользователем — от новичка до профи.
+
+**Принципы:**
+- **Open Source:** всё в открытом доступе, формат документации — Markdown.
+- **Ролевая модель:** интерфейс адаптируется под права (Маркетолог не видит гизмо).
+- **Чанки-соты:** мир делится на шестигранные призмы. Радиус чанка — 50м.
+- **Совместность в реальном времени:** WebSocket-комнаты, soft-lock объектов.
+- **Гибкие настройки:** пользователь сам решает, создавать ли объекты с коллизией по умолчанию.
+
+---
+
+## 📦 Текущая архитектура (Что уже есть)
+
+- **Django-приложения:**
+  - `assets` — составные объекты (JSON-описание геометрии).
+  - `projects` — контейнеры верхнего уровня (одна игра = один проект).
+  - `scenes` — миры (`World`), чанки (`Chunk`), объекты (`WorldObject`).
+  - `tools` — реестр инструментов (`Tool`), наборы (`Toolkit`), категории (`Category`).
+  - `users` — кастомная модель `User`, права `ProjectPermission`.
+- **ASGI:** Daphne на порту 8000 (WebSocket), Django runserver на 8001 (статика + API).
+- **Фронтенд:** Babylon.js (модули `BabylonScene`, `ObjectManager`, `RealtimeSync`, `Inspector`, `BabylonToolbar`).
+- **Чанки:** модель `Chunk` с гексагональной математикой. 18 соседей (6 горизонтальных + 6 верхних + 6 нижних).
+
+---
+
+## 🧩 Фазы развития
+
+### Фаза 1: Стабилизация и базовые фичи (v0.3.0)
+**Цель:** Сделать редактор удобным для одного дизайнера.
+
+- [ ] **1.1 Инспектор с редактированием**
+  - Сейчас: только отображает позицию/поворот/масштаб.
+  - Надо: добавить поля ввода (`<input>`) в GUI-панель.
+  - Реализовать арифметику в полях (`10+5/2`).
+  - Связать поля с `ObjectManager.updateObject()` и отправкой через `RealtimeSync.sendUpdate()`.
+
+- [ ] **1.2 Soft Lock объектов**
+  - Сейчас: `ChunkConsumer` рассылает `object_updated` всем.
+  - Надо: при начале редактирования отправлять `lock_object`, при потере фокуса — `unlock_object`.
+  - В `Inspector` блокировать поля, если получен `lock` от другого пользователя (серый цвет, иконка замка).
+
+- [ ] **1.3 Prefab Defaults (настройки создания)**
+  - Сейчас: `Tool.default_params` задаёт геометрию, но не коллизию/физику.
+  - Надо: в `User.tools_config` добавить поле `default_collision: true/false`.
+  - При создании объекта через `BabylonToolbar` проверять эту настройку и включать `mesh.checkCollisions`.
+
+- [ ] **1.4 Snap to Surface (магнит к земле)**
+  - Сейчас: объект создаётся на фиксированной высоте.
+  - Надо: при перетаскивании делать рейкаст вниз, устанавливать `position.y` на поверхность.
+  - Кнопка-переключатель на панели гизмо.
+
+- [ ] **1.5 Performance Profiler (окно FPS)**
+  - Сейчас: нет.
+  - Надо: отдельная GUI-панель (как Inspector), показывает текущий FPS, количество draw calls, загруженные чанки.
+  - В Outliner подсвечивать "тяжёлые" объекты красным.
+
+---
+
+### Фаза 2: Совместная работа и чанки (v0.4.0)
+**Цель:** Настоящий мультиплеер и бесшовный мир.
+
+- [ ] **2.1 Сфера загрузки чанков (19 сот)**
+  - Сейчас: `BabylonScene` одна статичная, `Chunk.load_chunk()` возвращает объекты одного чанка.
+  - Надо: при движении камеры определять центральный чанк, запрашивать через API 19 чанков (центральный + 6 вокруг + 6 сверху + 6 снизу).
+  - Рендерить объекты всех загруженных чанков.
+
+- [ ] **2.2 Предзагрузка (LOD)**
+  - Чанки на расстоянии > 1 слоя загружаются с пониженной детализацией (меньше полигонов, нет теней).
+  - Использовать `mesh.simplify()` или заранее сгенерированные LOD-модели.
+
+- [ ] **2.3 Outliner (дерево сцены)**
+  - Сейчас: только HTML-список в `entity_editor.html`.
+  - Надо: отдельная GUI-панель с вкладками:
+    - **World Map:** иерархия `Чанк → Группа → Объект`.
+    - **Prefabs:** список доступных Tool/Asset для перетаскивания в Viewport.
+    - **Data Graph:** зависимости ассетов (кто ссылается).
+
+- [ ] **2.4 Чат и голосовая связь**
+  - Сейчас: нет.
+  - Надо: текстовый чат через WebSocket (та же комната чанка).
+  - Голос: WebRTC (опционально, SFU сервер).
+
+---
+
+### Фаза 3: Роли и кастомизация (v0.5.0)
+**Цель:** Каждому по потребностям — от маркетолога до программиста.
+
+- [ ] **3.1 Ролевые интерфейсы**
+  - Сейчас: роли есть в модели `ProjectPermission`, но не влияют на UI.
+  - Надо: при загрузке редактора проверять `permission`:
+    - `viewer` (Маркетолог) — только Viewport + кнопка Play. Нет гизмо, нет инспектора.
+    - `editor` — полный доступ к гизмо и инспектору.
+    - `designer` — доступ к Outliner и Node Editor (когда будет).
+    - `admin` — всё.
+  - Хранить раскладку панелей в `User.tools_config.ui_layout` (JSON).
+
+- [ ] **3.2 Panel Manager (кнопка `+`)**
+  - Сейчас: панели фиксированы.
+  - Надо: возможность добавлять/скрывать панели.
+  - Сохранять раскладку в профиле.
+
+- [ ] **3.3 Kiosk Mode (режим презентации)**
+  - Сейчас: нет.
+  - Надо: при входе с параметром `?mode=kiosk` или для роли `viewer` показывать только Viewport.
+  - Кнопка Play запускает игру, кнопка Rec (GIF/MP4) записывает экран.
+
+- [ ] **3.4 Встроенная запись GIF/MP4**
+  - Использовать WebCodecs API.
+  - Кнопка доступна маркетологу и дизайнеру.
+
+---
+
+### Фаза 4: Контент и ассеты (v0.6.0)
+**Цель:** Полноценный пайплайн работы художников.
+
+- [ ] **4.1 Content Browser**
+  - Сейчас: `assets/views.py` отдаёт список, но перетащить ассет в сцену нельзя.
+  - Надо: GUI-панель с превью ассетов. Drag-and-drop в Viewport создаёт `WorldObject` со ссылкой на `Asset`.
+
+- [ ] **4.2 Node Editor (графы материалов и логики)**
+  - Сейчас: нет.
+  - Надо: полотно для визуального программирования.
+  - Вкладка "Materials" — ноды PBR.
+  - Вкладка "Level Logic" — триггеры, условия, действия.
+  - Генерировать текстовое описание квестов (Quest Summary).
+
+- [ ] **4.3 Database Editor (таблицы)**
+  - Сейчас: `django-admin` на порту 8001.
+  - Надо: встроенный CRUD-редактор таблиц (`Items`, `NPCs`, `Quests`).
+  - Инлайн-редактирование ячеек, связь с квестами, экспорт в CSV.
+
+---
+
+### Фаза 5: Скриптинг и программирование (v0.7.0)
+**Цель:** Инструменты для программистов.
+
+- [ ] **5.1 Script Editor (Monaco)**
+  - Сейчас: нет.
+  - Надо: встроенный редактор кода (JS, Lua, Python).
+  - Хот-релоад через WebSocket.
+  - Автодополнение API движка.
+
+- [ ] **5.2 Терминал (Django Shell)**
+  - Доступен только роли `admin`.
+  - Выполнение команд в песочнице.
+
+---
+
+### Фаза 6: Продакшн и полировка (v1.0.0)
+**Цель:** Стабильность, безопасность, экспорт.
+
+- [ ] **6.1 Оффлайн-режим (PWA)**
+  - Service Workers для кеширования.
+  - Очередь изменений при обрыве связи, автосинхронизация.
+
+- [ ] **6.2 Экспорт сборок**
+  - Кнопка "Собрать билд" — статический HTML + JS бандл для деплоя.
+
+- [ ] **6.3 Тесты и безопасность**
+  - Юнит-тесты для моделей и consumers.
+  - Защита терминала, аудит действий.
+
+---
+
+## 📝 Формат документации
+
+Вся проектная документация ведётся в **Markdown** (`.md` файлы) для удобной версионности в Git.  
+Структура документации:
+
+
+🟢 ============================================================================
 📍 ПУТЬ: ai_create_asset.py
 📄 ФАЙЛ: ai_create_asset.py
-📊 РАЗМЕР: 5.7 KB | СТРОК: 171
+📊 РАЗМЕР: 5.5 KB | СТРОК: 171
 ================================================================================
 
 # ai_create_asset.py (исправленная версия)
@@ -296,7 +806,7 @@ if __name__ == "__main__":
 🟢 ============================================================================
 📍 ПУТЬ: ai_create_asset_fixed.py
 📄 ФАЙЛ: ai_create_asset_fixed.py
-📊 РАЗМЕР: 9.7 KB | СТРОК: 287
+📊 РАЗМЕР: 9.4 KB | СТРОК: 287
 ================================================================================
 
 #!/usr/bin/env python
@@ -591,7 +1101,7 @@ if __name__ == "__main__":
 🟢 ============================================================================
 📍 ПУТЬ: ai_fill_chunk.py
 📄 ФАЙЛ: ai_fill_chunk.py
-📊 РАЗМЕР: 5.8 KB | СТРОК: 158
+📊 РАЗМЕР: 5.7 KB | СТРОК: 158
 ================================================================================
 
 # ai_fill_chunk.py
@@ -757,7 +1267,7 @@ if __name__ == "__main__":
 🟢 ============================================================================
 📍 ПУТЬ: ai_mass_asset_generator.py
 📄 ФАЙЛ: ai_mass_asset_generator.py
-📊 РАЗМЕР: 11.0 KB | СТРОК: 260
+📊 РАЗМЕР: 10.7 KB | СТРОК: 260
 ================================================================================
 
 #!/usr/bin/env python
@@ -1025,7 +1535,7 @@ if __name__ == "__main__":
 🟢 ============================================================================
 📍 ПУТЬ: ai_mass_asset_generator_advanced.py
 📄 ФАЙЛ: ai_mass_asset_generator_advanced.py
-📊 РАЗМЕР: 10.8 KB | СТРОК: 303
+📊 РАЗМЕР: 10.5 KB | СТРОК: 303
 ================================================================================
 
 #!/usr/bin/env python
@@ -1334,7 +1844,7 @@ if __name__ == "__main__":
 
 
 🟢 ============================================================================
-📍 ПУТЬ: assets\admin.py
+📍 ПУТЬ: assets/admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 1.9 KB | СТРОК: 65
 ================================================================================
@@ -1407,7 +1917,7 @@ class AssetAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: assets\apps.py
+📍 ПУТЬ: assets/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 8
 ================================================================================
@@ -1423,7 +1933,7 @@ class AssetsConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: assets\models.py
+📍 ПУТЬ: assets/models.py
 📄 ФАЙЛ: models.py
 📊 РАЗМЕР: 3.1 KB | СТРОК: 96
 ================================================================================
@@ -1527,7 +2037,7 @@ class Asset(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: assets\tests.py
+📍 ПУТЬ: assets/tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -1538,7 +2048,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: assets\urls.py
+📍 ПУТЬ: assets/urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 8
 ================================================================================
@@ -1554,7 +2064,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: assets\views.py
+📍 ПУТЬ: assets/views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 2.2 KB | СТРОК: 74
 ================================================================================
@@ -1638,7 +2148,7 @@ def asset_detail(request, asset_id):
 🟢 ============================================================================
 📍 ПУТЬ: check_chunk.py
 📄 ФАЙЛ: check_chunk.py
-📊 РАЗМЕР: 2.8 KB | СТРОК: 79
+📊 РАЗМЕР: 2.7 KB | СТРОК: 79
 ================================================================================
 
 #!/usr/bin/env python
@@ -1723,7 +2233,7 @@ if __name__ == "__main__":
 
 
 🟢 ============================================================================
-📍 ПУТЬ: cor\asgi.py
+📍 ПУТЬ: cor/asgi.py
 📄 ФАЙЛ: asgi.py
 📊 РАЗМЕР: 0.5 KB | СТРОК: 15
 ================================================================================
@@ -1746,7 +2256,7 @@ application = ProtocolTypeRouter(
 
 
 🟢 ============================================================================
-📍 ПУТЬ: cor\consumers.py
+📍 ПУТЬ: cor/consumers.py
 📄 ФАЙЛ: consumers.py
 📊 РАЗМЕР: 9.4 KB | СТРОК: 286
 ================================================================================
@@ -2040,7 +2550,7 @@ class EntityConsumer(AsyncWebsocketConsumer):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: cor\routing.py
+📍 ПУТЬ: cor/routing.py
 📄 ФАЙЛ: routing.py
 📊 РАЗМЕР: 0.4 KB | СТРОК: 10
 ================================================================================
@@ -2058,9 +2568,9 @@ websocket_urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: cor\settings.py
+📍 ПУТЬ: cor/settings.py
 📄 ФАЙЛ: settings.py
-📊 РАЗМЕР: 3.0 KB | СТРОК: 113
+📊 РАЗМЕР: 3.0 KB | СТРОК: 119
 ================================================================================
 
 import os
@@ -2072,7 +2582,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-dev-only-change-in-production-146555678923456"
 
 DEBUG = True
-ALLOWED_HOSTS = ["192.168.1.41", "91.77.168.17", "127.0.0.1", "localhost"]
+ALLOWED_HOSTS = [
+    "192.168.1.41",
+    "192.168.1.48",
+    "91.77.168.17",
+    "127.0.0.1",
+    "localhost",
+]
 
 # Приложения
 INSTALLED_APPS = [
@@ -2179,7 +2695,7 @@ CHANNEL_LAYERS = {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: cor\urls.py
+📍 ПУТЬ: cor/urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.9 KB | СТРОК: 26
 ================================================================================
@@ -2213,7 +2729,7 @@ if settings.DEBUG:
 
 
 🟢 ============================================================================
-📍 ПУТЬ: cor\wsgi.py
+📍 ПУТЬ: cor/wsgi.py
 📄 ФАЙЛ: wsgi.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 7
 ================================================================================
@@ -2228,7 +2744,7 @@ application = get_wsgi_application()
 
 
 🟢 ============================================================================
-📍 ПУТЬ: devapp\apps.py
+📍 ПУТЬ: devapp/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 7
 ================================================================================
@@ -2262,7 +2778,7 @@ for obj in objects:
 
 
 🟢 ============================================================================
-📍 ПУТЬ: editor\apps.py
+📍 ПУТЬ: editor/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 7
 ================================================================================
@@ -2277,9 +2793,9 @@ class EditorConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: editor\urls.py
+📍 ПУТЬ: editor/urls.py
 📄 ФАЙЛ: urls.py
-📊 РАЗМЕР: 0.4 KB | СТРОК: 10
+📊 РАЗМЕР: 0.3 KB | СТРОК: 10
 ================================================================================
 
 # editor/urls.py
@@ -2295,7 +2811,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: editor\views.py
+📍 ПУТЬ: editor/views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 0.6 KB | СТРОК: 17
 ================================================================================
@@ -2350,7 +2866,7 @@ if __name__ == '__main__':
 
 
 🟢 ============================================================================
-📍 ПУТЬ: monitoring\apps.py
+📍 ПУТЬ: monitoring/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 8
 ================================================================================
@@ -2366,7 +2882,7 @@ class MonitoringConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: monitoring\urls.py
+📍 ПУТЬ: monitoring/urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 8
 ================================================================================
@@ -2382,7 +2898,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: monitoring\views.py
+📍 ПУТЬ: monitoring/views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 5.9 KB | СТРОК: 171
 ================================================================================
@@ -2561,7 +3077,7 @@ def monitoring_api(request):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: projects\admin.py
+📍 ПУТЬ: projects/admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 1.2 KB | СТРОК: 49
 ================================================================================
@@ -2618,7 +3134,7 @@ class ProjectAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: projects\apps.py
+📍 ПУТЬ: projects/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 6
 ================================================================================
@@ -2632,7 +3148,7 @@ class ProjectsConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: projects\models.py
+📍 ПУТЬ: projects/models.py
 📄 ФАЙЛ: models.py
 📊 РАЗМЕР: 1.9 KB | СТРОК: 62
 ================================================================================
@@ -2702,7 +3218,7 @@ class Project(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: projects\tests.py
+📍 ПУТЬ: projects/tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -2713,7 +3229,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: projects\views.py
+📍 ПУТЬ: projects/views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -2768,194 +3284,7 @@ zope.interface
 
 
 🟢 ============================================================================
-📍 ПУТЬ: ROADMAP.md
-📄 ФАЙЛ: ROADMAP.md
-📊 РАЗМЕР: 10.6 KB | СТРОК: 179
-================================================================================
-
-# 🛤️ ROADMAP — COR Engine
-
-> **Статус:** Pre-Alpha (v0.2.0)  
-> **Последнее обновление:** 2026-05-12  
-> **Архитектура:** Django + Daphne (ASGI) + Babylon.js + WebSocket
-
----
-
-## 🎯 Видение
-
-COR Engine — это браузерный 3D-движок для **совместного** редактирования игровых миров с шестигранными чанками (сотами).  
-Цель: дать командам (художникам, дизайнерам, программистам, маркетологам) гибкий инструмент, который растёт вместе с пользователем — от новичка до профи.
-
-**Принципы:**
-- **Open Source:** всё в открытом доступе, формат документации — Markdown.
-- **Ролевая модель:** интерфейс адаптируется под права (Маркетолог не видит гизмо).
-- **Чанки-соты:** мир делится на шестигранные призмы. Радиус чанка — 50м.
-- **Совместность в реальном времени:** WebSocket-комнаты, soft-lock объектов.
-- **Гибкие настройки:** пользователь сам решает, создавать ли объекты с коллизией по умолчанию.
-
----
-
-## 📦 Текущая архитектура (Что уже есть)
-
-- **Django-приложения:**
-  - `assets` — составные объекты (JSON-описание геометрии).
-  - `projects` — контейнеры верхнего уровня (одна игра = один проект).
-  - `scenes` — миры (`World`), чанки (`Chunk`), объекты (`WorldObject`).
-  - `tools` — реестр инструментов (`Tool`), наборы (`Toolkit`), категории (`Category`).
-  - `users` — кастомная модель `User`, права `ProjectPermission`.
-- **ASGI:** Daphne на порту 8000 (WebSocket), Django runserver на 8001 (статика + API).
-- **Фронтенд:** Babylon.js (модули `BabylonScene`, `ObjectManager`, `RealtimeSync`, `Inspector`, `BabylonToolbar`).
-- **Чанки:** модель `Chunk` с гексагональной математикой. 18 соседей (6 горизонтальных + 6 верхних + 6 нижних).
-
----
-
-## 🧩 Фазы развития
-
-### Фаза 1: Стабилизация и базовые фичи (v0.3.0)
-**Цель:** Сделать редактор удобным для одного дизайнера.
-
-- [ ] **1.1 Инспектор с редактированием**
-  - Сейчас: только отображает позицию/поворот/масштаб.
-  - Надо: добавить поля ввода (`<input>`) в GUI-панель.
-  - Реализовать арифметику в полях (`10+5/2`).
-  - Связать поля с `ObjectManager.updateObject()` и отправкой через `RealtimeSync.sendUpdate()`.
-
-- [ ] **1.2 Soft Lock объектов**
-  - Сейчас: `ChunkConsumer` рассылает `object_updated` всем.
-  - Надо: при начале редактирования отправлять `lock_object`, при потере фокуса — `unlock_object`.
-  - В `Inspector` блокировать поля, если получен `lock` от другого пользователя (серый цвет, иконка замка).
-
-- [ ] **1.3 Prefab Defaults (настройки создания)**
-  - Сейчас: `Tool.default_params` задаёт геометрию, но не коллизию/физику.
-  - Надо: в `User.tools_config` добавить поле `default_collision: true/false`.
-  - При создании объекта через `BabylonToolbar` проверять эту настройку и включать `mesh.checkCollisions`.
-
-- [ ] **1.4 Snap to Surface (магнит к земле)**
-  - Сейчас: объект создаётся на фиксированной высоте.
-  - Надо: при перетаскивании делать рейкаст вниз, устанавливать `position.y` на поверхность.
-  - Кнопка-переключатель на панели гизмо.
-
-- [ ] **1.5 Performance Profiler (окно FPS)**
-  - Сейчас: нет.
-  - Надо: отдельная GUI-панель (как Inspector), показывает текущий FPS, количество draw calls, загруженные чанки.
-  - В Outliner подсвечивать "тяжёлые" объекты красным.
-
----
-
-### Фаза 2: Совместная работа и чанки (v0.4.0)
-**Цель:** Настоящий мультиплеер и бесшовный мир.
-
-- [ ] **2.1 Сфера загрузки чанков (19 сот)**
-  - Сейчас: `BabylonScene` одна статичная, `Chunk.load_chunk()` возвращает объекты одного чанка.
-  - Надо: при движении камеры определять центральный чанк, запрашивать через API 19 чанков (центральный + 6 вокруг + 6 сверху + 6 снизу).
-  - Рендерить объекты всех загруженных чанков.
-
-- [ ] **2.2 Предзагрузка (LOD)**
-  - Чанки на расстоянии > 1 слоя загружаются с пониженной детализацией (меньше полигонов, нет теней).
-  - Использовать `mesh.simplify()` или заранее сгенерированные LOD-модели.
-
-- [ ] **2.3 Outliner (дерево сцены)**
-  - Сейчас: только HTML-список в `entity_editor.html`.
-  - Надо: отдельная GUI-панель с вкладками:
-    - **World Map:** иерархия `Чанк → Группа → Объект`.
-    - **Prefabs:** список доступных Tool/Asset для перетаскивания в Viewport.
-    - **Data Graph:** зависимости ассетов (кто ссылается).
-
-- [ ] **2.4 Чат и голосовая связь**
-  - Сейчас: нет.
-  - Надо: текстовый чат через WebSocket (та же комната чанка).
-  - Голос: WebRTC (опционально, SFU сервер).
-
----
-
-### Фаза 3: Роли и кастомизация (v0.5.0)
-**Цель:** Каждому по потребностям — от маркетолога до программиста.
-
-- [ ] **3.1 Ролевые интерфейсы**
-  - Сейчас: роли есть в модели `ProjectPermission`, но не влияют на UI.
-  - Надо: при загрузке редактора проверять `permission`:
-    - `viewer` (Маркетолог) — только Viewport + кнопка Play. Нет гизмо, нет инспектора.
-    - `editor` — полный доступ к гизмо и инспектору.
-    - `designer` — доступ к Outliner и Node Editor (когда будет).
-    - `admin` — всё.
-  - Хранить раскладку панелей в `User.tools_config.ui_layout` (JSON).
-
-- [ ] **3.2 Panel Manager (кнопка `+`)**
-  - Сейчас: панели фиксированы.
-  - Надо: возможность добавлять/скрывать панели.
-  - Сохранять раскладку в профиле.
-
-- [ ] **3.3 Kiosk Mode (режим презентации)**
-  - Сейчас: нет.
-  - Надо: при входе с параметром `?mode=kiosk` или для роли `viewer` показывать только Viewport.
-  - Кнопка Play запускает игру, кнопка Rec (GIF/MP4) записывает экран.
-
-- [ ] **3.4 Встроенная запись GIF/MP4**
-  - Использовать WebCodecs API.
-  - Кнопка доступна маркетологу и дизайнеру.
-
----
-
-### Фаза 4: Контент и ассеты (v0.6.0)
-**Цель:** Полноценный пайплайн работы художников.
-
-- [ ] **4.1 Content Browser**
-  - Сейчас: `assets/views.py` отдаёт список, но перетащить ассет в сцену нельзя.
-  - Надо: GUI-панель с превью ассетов. Drag-and-drop в Viewport создаёт `WorldObject` со ссылкой на `Asset`.
-
-- [ ] **4.2 Node Editor (графы материалов и логики)**
-  - Сейчас: нет.
-  - Надо: полотно для визуального программирования.
-  - Вкладка "Materials" — ноды PBR.
-  - Вкладка "Level Logic" — триггеры, условия, действия.
-  - Генерировать текстовое описание квестов (Quest Summary).
-
-- [ ] **4.3 Database Editor (таблицы)**
-  - Сейчас: `django-admin` на порту 8001.
-  - Надо: встроенный CRUD-редактор таблиц (`Items`, `NPCs`, `Quests`).
-  - Инлайн-редактирование ячеек, связь с квестами, экспорт в CSV.
-
----
-
-### Фаза 5: Скриптинг и программирование (v0.7.0)
-**Цель:** Инструменты для программистов.
-
-- [ ] **5.1 Script Editor (Monaco)**
-  - Сейчас: нет.
-  - Надо: встроенный редактор кода (JS, Lua, Python).
-  - Хот-релоад через WebSocket.
-  - Автодополнение API движка.
-
-- [ ] **5.2 Терминал (Django Shell)**
-  - Доступен только роли `admin`.
-  - Выполнение команд в песочнице.
-
----
-
-### Фаза 6: Продакшн и полировка (v1.0.0)
-**Цель:** Стабильность, безопасность, экспорт.
-
-- [ ] **6.1 Оффлайн-режим (PWA)**
-  - Service Workers для кеширования.
-  - Очередь изменений при обрыве связи, автосинхронизация.
-
-- [ ] **6.2 Экспорт сборок**
-  - Кнопка "Собрать билд" — статический HTML + JS бандл для деплоя.
-
-- [ ] **6.3 Тесты и безопасность**
-  - Юнит-тесты для моделей и consumers.
-  - Защита терминала, аудит действий.
-
----
-
-## 📝 Формат документации
-
-Вся проектная документация ведётся в **Markdown** (`.md` файлы) для удобной версионности в Git.  
-Структура документации:
-
-
-🟢 ============================================================================
-📍 ПУТЬ: scenes\admin.py
+📍 ПУТЬ: scenes/admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 8.1 KB | СТРОК: 234
 ================================================================================
@@ -3197,7 +3526,7 @@ class WorldObjectAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\apps.py
+📍 ПУТЬ: scenes/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 6
 ================================================================================
@@ -3211,7 +3540,7 @@ class ScenesConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\__init__.py
+📍 ПУТЬ: scenes/models/__init__.py
 📄 ФАЙЛ: __init__.py
 📊 РАЗМЕР: 1.1 KB | СТРОК: 24
 ================================================================================
@@ -3243,7 +3572,7 @@ __all__ = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\chunk.py
+📍 ПУТЬ: scenes/models/chunk.py
 📄 ФАЙЛ: chunk.py
 📊 РАЗМЕР: 10.0 KB | СТРОК: 251
 ================================================================================
@@ -3502,7 +3831,7 @@ class Chunk(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\world.py
+📍 ПУТЬ: scenes/models/world.py
 📄 ФАЙЛ: world.py
 📊 РАЗМЕР: 4.8 KB | СТРОК: 128
 ================================================================================
@@ -3638,7 +3967,7 @@ class World(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\world_object.py
+📍 ПУТЬ: scenes/models/world_object.py
 📄 ФАЙЛ: world_object.py
 📊 РАЗМЕР: 5.8 KB | СТРОК: 167
 ================================================================================
@@ -3813,7 +4142,7 @@ class WorldObject(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\tests.py
+📍 ПУТЬ: scenes/tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -3824,7 +4153,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\urls.py
+📍 ПУТЬ: scenes/urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 9
 ================================================================================
@@ -3841,7 +4170,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\views.py
+📍 ПУТЬ: scenes/views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 6.7 KB | СТРОК: 208
 ================================================================================
@@ -4057,7 +4386,7 @@ def user_worlds(request):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\css\styles.css
+📍 ПУТЬ: static/css/styles.css
 📄 ФАЙЛ: styles.css
 📊 РАЗМЕР: 34.1 KB | СТРОК: 1723
 ================================================================================
@@ -5788,7 +6117,7 @@ li.error {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\admin.js
+📍 ПУТЬ: static/js/admin.js
 📄 ФАЙЛ: admin.js
 📊 РАЗМЕР: 0.7 KB | СТРОК: 26
 ================================================================================
@@ -5822,7 +6151,7 @@ function highlightActiveSidebar() {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\commands\CreateCommand.js
+📍 ПУТЬ: static/js/commands/CreateCommand.js
 📄 ФАЙЛ: CreateCommand.js
 📊 РАЗМЕР: 1.2 KB | СТРОК: 41
 ================================================================================
@@ -5871,9 +6200,9 @@ export class CreateCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\commands\DeleteCommand.js
+📍 ПУТЬ: static/js/commands/DeleteCommand.js
 📄 ФАЙЛ: DeleteCommand.js
-📊 РАЗМЕР: 1.6 KB | СТРОК: 50
+📊 РАЗМЕР: 1.5 KB | СТРОК: 50
 ================================================================================
 
 // static/js/commands/DeleteCommand.js
@@ -5929,7 +6258,7 @@ export class DeleteCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\BabylonBridge.js
+📍 ПУТЬ: static/js/core/BabylonBridge.js
 📄 ФАЙЛ: BabylonBridge.js
 📊 РАЗМЕР: 1.0 KB | СТРОК: 27
 ================================================================================
@@ -5964,7 +6293,7 @@ export default B;
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\BabylonScene.js
+📍 ПУТЬ: static/js/core/BabylonScene.js
 📄 ФАЙЛ: BabylonScene.js
 📊 РАЗМЕР: 6.9 KB | СТРОК: 211
 ================================================================================
@@ -6183,7 +6512,7 @@ export class BabylonSceneManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\Config.js
+📍 ПУТЬ: static/js/core/Config.js
 📄 ФАЙЛ: Config.js
 📊 РАЗМЕР: 2.1 KB | СТРОК: 56
 ================================================================================
@@ -6247,7 +6576,7 @@ console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsUrl}`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\NetworkManager.js
+📍 ПУТЬ: static/js/core/NetworkManager.js
 📄 ФАЙЛ: NetworkManager.js
 📊 РАЗМЕР: 2.5 KB | СТРОК: 73
 ================================================================================
@@ -6328,7 +6657,7 @@ export class NetworkManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\ObjectManager.js
+📍 ПУТЬ: static/js/core/ObjectManager.js
 📄 ФАЙЛ: ObjectManager.js
 📊 РАЗМЕР: 10.6 KB | СТРОК: 299
 ================================================================================
@@ -6635,7 +6964,7 @@ export class ObjectManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\RealtimeSync.js
+📍 ПУТЬ: static/js/core/RealtimeSync.js
 📄 ФАЙЛ: RealtimeSync.js
 📊 РАЗМЕР: 6.1 KB | СТРОК: 168
 ================================================================================
@@ -6811,7 +7140,7 @@ export class RealtimeSync {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\SyncManager.js
+📍 ПУТЬ: static/js/core/SyncManager.js
 📄 ФАЙЛ: SyncManager.js
 📊 РАЗМЕР: 4.7 KB | СТРОК: 144
 ================================================================================
@@ -6963,7 +7292,7 @@ export class SyncManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\WebSocketClient.js
+📍 ПУТЬ: static/js/core/WebSocketClient.js
 📄 ФАЙЛ: WebSocketClient.js
 📊 РАЗМЕР: 1.2 KB | СТРОК: 43
 ================================================================================
@@ -7014,7 +7343,7 @@ export class WebSocketClient {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\BabylonToolbar.js
+📍 ПУТЬ: static/js/editor/BabylonToolbar.js
 📄 ФАЙЛ: BabylonToolbar.js
 📊 РАЗМЕР: 5.9 KB | СТРОК: 148
 ================================================================================
@@ -7170,7 +7499,7 @@ export class BabylonToolbar {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\CommandManager.js
+📍 ПУТЬ: static/js/editor/CommandManager.js
 📄 ФАЙЛ: CommandManager.js
 📊 РАЗМЕР: 2.0 KB | СТРОК: 72
 ================================================================================
@@ -7250,9 +7579,9 @@ export class CommandManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\InspectorPanel.js
+📍 ПУТЬ: static/js/editor/InspectorPanel.js
 📄 ФАЙЛ: InspectorPanel.js
-📊 РАЗМЕР: 2.8 KB | СТРОК: 58
+📊 РАЗМЕР: 2.7 KB | СТРОК: 58
 ================================================================================
 
 // static/js/editor/InspectorPanel.js
@@ -7316,9 +7645,9 @@ export function createInspectorPanel({ om, getSelected, onChildClick }) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\Keyboard.js
+📍 ПУТЬ: static/js/editor/Keyboard.js
 📄 ФАЙЛ: Keyboard.js
-📊 РАЗМЕР: 1.6 KB | СТРОК: 42
+📊 РАЗМЕР: 1.5 KB | СТРОК: 42
 ================================================================================
 
 // static/js/editor/Keyboard.js
@@ -7366,14 +7695,14 @@ export function initKeyboard({ sm, om, getSelected, deselectAll, updateChildren,
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\SaveManager.js
+📍 ПУТЬ: static/js/editor/SaveManager.js
 📄 ФАЙЛ: SaveManager.js
-📊 РАЗМЕР: 4.7 KB | СТРОК: 118
+📊 РАЗМЕР: 6.9 KB | СТРОК: 221
 ================================================================================
 
 // static/js/editor/SaveManager.js
 // Автосохранение для всех режимов
-import * as BABYLON from '../core/BabylonBridge.js';
+import * as BABYLON from "../core/BabylonBridge.js";
 /**
  * @param {Object} opts
  * @param {Object} opts.om - ObjectManager
@@ -7382,117 +7711,220 @@ import * as BABYLON from '../core/BabylonBridge.js';
  * @param {Function} opts.setStatus - вывод в info-строку
  * @param {Function} opts.updateChildrenList - обновление списка children
  */
-export function createSaveManager({ om, mode, entityId, setStatus, updateChildrenList }) {
+export function createSaveManager({
+  om,
+  mode,
+  entityId,
+  setStatus,
+  updateChildrenList,
+}) {
+  let saveTimer = null;
 
-    let saveTimer = null;
+  /** Запланировать автосохранение с debounce 2 сек */
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => save(), 2000);
+  }
 
-    /** Запланировать автосохранение с debounce 2 сек */
-    function scheduleSave() {
-        clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => save(), 2000);
+  /** Сохранить все объекты */
+  async function save() {
+    // Мир сохраняется через WebSocket (RealtimeSync), здесь не трогаем
+    if (mode === "world") return;
+    if (!entityId) return;
+
+    const children = Object.values(om.allObjects).map((entry) => ({
+      name: entry.params?.name || "object",
+      geometry: entry.params?.geometry || "BoxGeometry",
+      color: entry.params?.color || "#ff6600",
+      position: [
+        +entry.mesh.position.x.toFixed(3),
+        +entry.mesh.position.y.toFixed(3),
+        +entry.mesh.position.z.toFixed(3),
+      ],
+      rotation: [
+        +entry.mesh.rotation.x.toFixed(3),
+        +entry.mesh.rotation.y.toFixed(3),
+        +entry.mesh.rotation.z.toFixed(3),
+      ],
+      scale: [
+        +entry.mesh.scaling.x.toFixed(3),
+        +entry.mesh.scaling.y.toFixed(3),
+        +entry.mesh.scaling.z.toFixed(3),
+      ],
+      roughness: entry.params?.roughness ?? 0.3,
+      metalness: entry.params?.metalness ?? 0.1,
+    }));
+
+    const payload = {
+      name: document.getElementById("entity-name")?.value || "Без имени",
+      description: document.getElementById("entity-desc")?.value || "",
+    };
+
+    if (mode === "asset") payload.data = { children };
+    else if (mode === "tool")
+      payload.default_params = { geometry: "Group", children };
+
+    const API_URL =
+      mode === "asset"
+        ? `/api/v1/assets/${entityId}/`
+        : `/api/v1/tools/${entityId}/`;
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      setStatus(
+        data.status === "ok"
+          ? "💾 Сохранено"
+          : `❌ ${data.error || res.status}`,
+        data.status === "ok" ? "rgba(0,150,0,0.75)" : "rgba(200,0,0,0.75)",
+      );
+    } catch (err) {
+      console.error("Ошибка сохранения:", err);
     }
+  }
 
-    /** Сохранить все объекты */
-    async function save() {
-        // Мир сохраняется через WebSocket (RealtimeSync), здесь не трогаем
-        if (mode === 'world') return;
-        if (!entityId) return;
+  /** Загрузить сущность */
+  // static/js/editor/SaveManager.js (исправленная версия load)
 
-        const children = Object.values(om.allObjects).map((entry) => ({
-            name: entry.params?.name || 'object',
-            geometry: entry.params?.geometry || 'BoxGeometry',
-            color: entry.params?.color || '#ff6600',
-            position: [
-                +entry.mesh.position.x.toFixed(3),
-                +entry.mesh.position.y.toFixed(3),
-                +entry.mesh.position.z.toFixed(3)
-            ],
-            rotation: [
-                +entry.mesh.rotation.x.toFixed(3),
-                +entry.mesh.rotation.y.toFixed(3),
-                +entry.mesh.rotation.z.toFixed(3)
-            ],
-            scale: [
-                +entry.mesh.scaling.x.toFixed(3),
-                +entry.mesh.scaling.y.toFixed(3),
-                +entry.mesh.scaling.z.toFixed(3)
-            ],
-            roughness: entry.params?.roughness ?? 0.3,
-            metalness: entry.params?.metalness ?? 0.1
-        }));
+  async function load() {
+    if (!entityId || mode === "world") return;
 
-        const payload = {
-            name: document.getElementById('entity-name')?.value || 'Без имени',
-            description: document.getElementById('entity-desc')?.value || ''
+    const API_URL =
+      mode === "asset"
+        ? `/api/v1/assets/${entityId}/`
+        : `/api/v1/tools/${entityId}/`;
+
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+
+      document.getElementById("entity-name").value = data.name || "";
+      document.getElementById("entity-desc").value = data.description || "";
+
+      // Получаем список детей из правильного места
+      let childrenSource = [];
+      if (mode === "asset") {
+        childrenSource = data.data?.children || [];
+      } else {
+        // mode === 'tool'
+        const params = data.default_params || {};
+        if (params.geometry === "Group" && params.children) {
+          childrenSource = params.children;
+        } else if (params.geometry) {
+          childrenSource = [params]; // Простой объект
+        }
+      }
+
+      // === ИСПРАВЛЕННЫЙ ЦИКЛ ===
+      childrenSource.forEach((child) => {
+        // Преобразуем AI-формат в формат ObjectManager
+        const geometry = child.geometry || "BoxGeometry";
+        const method = `Create${geometry.replace("Geometry", "")}`;
+
+        // Собираем параметры как в Tool.default_params
+        const params = {
+          geometry: geometry,
+          color: child.color || "#ff6600",
+          // Передаём все остальные параметры
+          ...child,
+          // Убираем дублирующиеся поля верхнего уровня
+          position: undefined,
+          rotation: undefined,
+          scale: undefined,
         };
 
-        if (mode === 'asset') payload.data = { children };
-        else if (mode === 'tool') payload.default_params = { geometry: 'Group', children };
-
-        const API_URL = mode === 'asset'
-            ? `/api/v1/assets/${entityId}/`
-            : `/api/v1/tools/${entityId}/`;
-
-        try {
-            const res = await fetch(API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            setStatus(
-                data.status === 'ok' ? '💾 Сохранено' : `❌ ${data.error || res.status}`,
-                data.status === 'ok' ? 'rgba(0,150,0,0.75)' : 'rgba(200,0,0,0.75)'
+        // Позиция: может быть массивом [x,y,z] или объектом {x,y,z}
+        let positionVec = null;
+        if (child.position) {
+          if (Array.isArray(child.position)) {
+            positionVec = new BABYLON.Vector3(
+              child.position[0] || 0,
+              child.position[1] || 0.5,
+              child.position[2] || 0,
             );
-        } catch (err) {
-            console.error('Ошибка сохранения:', err);
+          } else if (child.position.x !== undefined) {
+            positionVec = new BABYLON.Vector3(
+              child.position.x,
+              child.position.y,
+              child.position.z,
+            );
+          }
         }
-    }
 
-    /** Загрузить сущность */
-    async function load() {
-        if (!entityId || mode === 'world') return;
-
-        const API_URL = mode === 'asset'
-            ? `/api/v1/assets/${entityId}/`
-            : `/api/v1/tools/${entityId}/`;
-
-        try {
-            const res = await fetch(API_URL);
-            const data = await res.json();
-
-            document.getElementById('entity-name').value = data.name || '';
-            document.getElementById('entity-desc').value = data.description || '';
-
-            const childrenSource = mode === 'asset'
-                ? (data.data?.children || [])
-                : (data.default_params?.children || (data.default_params?.geometry ? [data.default_params] : []));
-
-            childrenSource.forEach((child) => {
-                const pos = child.position
-                    ? new BABYLON.Vector3(child.position[0], child.position[1], child.position[2])
-                    : new BABYLON.Vector3((Math.random() - 0.5) * 2, 0.5, (Math.random() - 0.5) * 2);
-                om.createGeometry(
-                    child.geometry || 'BoxGeometry',
-                    `Create${(child.geometry || 'BoxGeometry').replace('Geometry', '')}`,
-                    child, null, child.color, pos
-                );
-                updateChildrenList();
-            });
-
-            setStatus(`📂 ${data.name}`);
-        } catch (err) {
-            console.error('Ошибка загрузки:', err);
-            setStatus('⚠️ Не загружен');
+        if (!positionVec) {
+          // Случайная позиция, если не задана
+          positionVec = new BABYLON.Vector3(
+            (Math.random() - 0.5) * 2,
+            0.5,
+            (Math.random() - 0.5) * 2,
+          );
         }
-    }
 
-    return { scheduleSave, save, load };
+        // Создаём объект
+        const mesh = om.createGeometry(
+          geometry,
+          method,
+          params,
+          null,
+          child.color,
+          positionVec,
+        );
+
+        // Применяем поворот и масштаб (если есть)
+        if (mesh && child.rotation) {
+          if (Array.isArray(child.rotation)) {
+            mesh.rotation.set(
+              child.rotation[0] || 0,
+              child.rotation[1] || 0,
+              child.rotation[2] || 0,
+            );
+          } else {
+            mesh.rotation.set(
+              child.rotation.x || 0,
+              child.rotation.y || 0,
+              child.rotation.z || 0,
+            );
+          }
+        }
+
+        if (mesh && child.scale) {
+          if (Array.isArray(child.scale)) {
+            mesh.scaling.set(
+              child.scale[0] || 1,
+              child.scale[1] || 1,
+              child.scale[2] || 1,
+            );
+          } else {
+            mesh.scaling.set(
+              child.scale.x || 1,
+              child.scale.y || 1,
+              child.scale.z || 1,
+            );
+          }
+        }
+
+        if (mesh && updateChildrenList) {
+          updateChildrenList();
+        }
+      });
+
+      setStatus(`📂 ${data.name}`);
+    } catch (err) {
+      console.error("❌ Ошибка загрузки:", err);
+      setStatus("⚠️ Не загружен");
+    }
+  }
+
+  return { scheduleSave, save, load };
 }
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor.js
+📍 ПУТЬ: static/js/editor.js
 📄 ФАЙЛ: editor.js
 📊 РАЗМЕР: 7.7 KB | СТРОК: 215
 ================================================================================
@@ -7715,7 +8147,7 @@ console.log(`🚀 COR Editor запущен (mode: ${MODE})`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\monitoring.js
+📍 ПУТЬ: static/js/monitoring.js
 📄 ФАЙЛ: monitoring.js
 📊 РАЗМЕР: 8.2 KB | СТРОК: 229
 ================================================================================
@@ -7952,7 +8384,7 @@ function esc(str) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\objects\BabylonMeshFactory.js
+📍 ПУТЬ: static/js/objects/BabylonMeshFactory.js
 📄 ФАЙЛ: BabylonMeshFactory.js
 📊 РАЗМЕР: 7.7 KB | СТРОК: 248
 ================================================================================
@@ -8208,7 +8640,7 @@ export { GEOMETRY_MAP };
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\portal.js
+📍 ПУТЬ: static/js/portal.js
 📄 ФАЙЛ: portal.js
 📊 РАЗМЕР: 1.8 KB | СТРОК: 64
 ================================================================================
@@ -8280,7 +8712,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\base_site.html
+📍 ПУТЬ: templates/admin/base_site.html
 📄 ФАЙЛ: base_site.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 22
 ================================================================================
@@ -8310,7 +8742,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\footer.html
+📍 ПУТЬ: templates/admin/includes/footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -8321,7 +8753,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\head.html
+📍 ПУТЬ: templates/admin/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.3 KB | СТРОК: 10
 ================================================================================
@@ -8339,7 +8771,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\scripts.html
+📍 ПУТЬ: templates/admin/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 4
 ================================================================================
@@ -8351,7 +8783,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\sidebar.html
+📍 ПУТЬ: templates/admin/includes/sidebar.html
 📄 ФАЙЛ: sidebar.html
 📊 РАЗМЕР: 1.7 KB | СТРОК: 28
 ================================================================================
@@ -8387,7 +8819,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\topbar.html
+📍 ПУТЬ: templates/admin/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.0 KB | СТРОК: 15
 ================================================================================
@@ -8410,7 +8842,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\index.html
+📍 ПУТЬ: templates/admin/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 3.9 KB | СТРОК: 87
 ================================================================================
@@ -8505,7 +8937,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\head.html
+📍 ПУТЬ: templates/editor/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -8518,9 +8950,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\inspector.html
+📍 ПУТЬ: templates/editor/includes/inspector.html
 📄 ФАЙЛ: inspector.html
-📊 РАЗМЕР: 1.7 KB | СТРОК: 32
+📊 РАЗМЕР: 1.6 KB | СТРОК: 32
 ================================================================================
 
 <div class="side-panel right" id="inspector" style="display:flex;">
@@ -8558,9 +8990,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\left_panel.html
+📍 ПУТЬ: templates/editor/includes/left_panel.html
 📄 ФАЙЛ: left_panel.html
-📊 РАЗМЕР: 1.9 KB | СТРОК: 40
+📊 РАЗМЕР: 1.8 KB | СТРОК: 40
 ================================================================================
 
 {% if mode == 'world' %}
@@ -8606,7 +9038,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\scripts.html
+📍 ПУТЬ: templates/editor/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 8
 ================================================================================
@@ -8622,7 +9054,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\topbar.html
+📍 ПУТЬ: templates/editor/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.5 KB | СТРОК: 37
 ================================================================================
@@ -8667,9 +9099,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\viewport.html
+📍 ПУТЬ: templates/editor/includes/viewport.html
 📄 ФАЙЛ: viewport.html
-📊 РАЗМЕР: 1.2 KB | СТРОК: 31
+📊 РАЗМЕР: 1.1 KB | СТРОК: 31
 ================================================================================
 
 <div id="viewport" class="editor-viewport">
@@ -8706,7 +9138,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\index.html
+📍 ПУТЬ: templates/editor/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 17
 ================================================================================
@@ -8731,7 +9163,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\footer.html
+📍 ПУТЬ: templates/monitoring/includes/footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -8742,7 +9174,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\head.html
+📍 ПУТЬ: templates/monitoring/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -8755,7 +9187,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\scripts.html
+📍 ПУТЬ: templates/monitoring/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 2
 ================================================================================
@@ -8765,7 +9197,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_chunks.html
+📍 ПУТЬ: templates/monitoring/includes/tab_chunks.html
 📄 ФАЙЛ: tab_chunks.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 23
 ================================================================================
@@ -8796,7 +9228,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_database.html
+📍 ПУТЬ: templates/monitoring/includes/tab_database.html
 📄 ФАЙЛ: tab_database.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 53
 ================================================================================
@@ -8857,9 +9289,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_errors.html
+📍 ПУТЬ: templates/monitoring/includes/tab_errors.html
 📄 ФАЙЛ: tab_errors.html
-📊 РАЗМЕР: 0.9 KB | СТРОК: 17
+📊 РАЗМЕР: 0.8 KB | СТРОК: 17
 ================================================================================
 
 <div id="tab-errors" class="monitoring-tab" style="display:none;">
@@ -8882,9 +9314,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_overview.html
+📍 ПУТЬ: templates/monitoring/includes/tab_overview.html
 📄 ФАЙЛ: tab_overview.html
-📊 РАЗМЕР: 3.0 KB | СТРОК: 88
+📊 РАЗМЕР: 2.9 KB | СТРОК: 88
 ================================================================================
 
 <div id="tab-overview" class="monitoring-tab">
@@ -8978,7 +9410,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_users.html
+📍 ПУТЬ: templates/monitoring/includes/tab_users.html
 📄 ФАЙЛ: tab_users.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 18
 ================================================================================
@@ -9004,7 +9436,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\topbar.html
+📍 ПУТЬ: templates/monitoring/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 19
 ================================================================================
@@ -9031,7 +9463,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\index.html
+📍 ПУТЬ: templates/monitoring/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 19
 ================================================================================
@@ -9058,7 +9490,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\portal\index.html
+📍 ПУТЬ: templates/portal/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 38
 ================================================================================
@@ -9104,7 +9536,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools\admin.py
+📍 ПУТЬ: tools/admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 8.1 KB | СТРОК: 228
 ================================================================================
@@ -9340,7 +9772,7 @@ class ToolkitAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools\apps.py
+📍 ПУТЬ: tools/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 7
 ================================================================================
@@ -9355,7 +9787,7 @@ class ToolsConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools\models.py
+📍 ПУТЬ: tools/models.py
 📄 ФАЙЛ: models.py
 📊 РАЗМЕР: 12.6 KB | СТРОК: 326
 ================================================================================
@@ -9689,7 +10121,7 @@ class Toolkit(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools\tests.py
+📍 ПУТЬ: tools/tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -9700,7 +10132,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools\urls.py
+📍 ПУТЬ: tools/urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 11
 ================================================================================
@@ -9719,7 +10151,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools\views.py
+📍 ПУТЬ: tools/views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 4.6 KB | СТРОК: 128
 ================================================================================
@@ -9855,7 +10287,7 @@ def tool_detail(request, tool_id):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users\admin.py
+📍 ПУТЬ: users/admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 2.1 KB | СТРОК: 80
 ================================================================================
@@ -9943,7 +10375,7 @@ class ProjectPermissionAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users\apps.py
+📍 ПУТЬ: users/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 6
 ================================================================================
@@ -9957,7 +10389,7 @@ class UsersConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users\models.py
+📍 ПУТЬ: users/models.py
 📄 ФАЙЛ: models.py
 📊 РАЗМЕР: 4.0 KB | СТРОК: 121
 ================================================================================
@@ -10086,7 +10518,7 @@ class ProjectPermission(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users\tests.py
+📍 ПУТЬ: users/tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -10097,7 +10529,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users\urls.py
+📍 ПУТЬ: users/urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 10
 ================================================================================
@@ -10115,7 +10547,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users\views.py
+📍 ПУТЬ: users/views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
