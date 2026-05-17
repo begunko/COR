@@ -9,6 +9,11 @@
   <div class="cor-toolbar__divider"></div>
 
   {% if mode == 'world' %}
+    <div class="cor-toolbar__group">
+      <button id="undo-btn" class="cor-btn cor-btn--toolbar" title="Отменить (Ctrl+Z)">↩️</button>
+      <button id="redo-btn" class="cor-btn cor-btn--toolbar" title="Повторить (Ctrl+Y)">↪️</button>
+    </div>
+    <div class="cor-toolbar__divider"></div>
     <button class="cor-btn cor-btn--toolbar" id="play-btn">▶</button>
     <button class="cor-btn cor-btn--toolbar" id="pause-btn" style="display:none;">⏸</button>
     <button class="cor-btn cor-btn--toolbar" id="stop-btn" style="display:none;">■</button>

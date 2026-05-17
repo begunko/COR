@@ -11,15 +11,15 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument(
             "--daphne-port",
-            default=3000,
+            default=8000,
             type=int,
-            help="Порт для Daphne (по умолчанию 3000)",
+            help="Порт для Daphne (по умолчанию 8000)",
         )
         parser.add_argument(
             "--django-port",
-            default=3001,
+            default=8001,
             type=int,
-            help="Порт для Django runserver (по умолчанию 3001)",
+            help="Порт для Django runserver (по умолчанию 8001)",
         )
 
     def handle(self, *args, **options):

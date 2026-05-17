@@ -8,6 +8,10 @@ import { BabylonToolbar } from './editor/BabylonToolbar.js';
 import { createSaveManager } from './editor/SaveManager.js';
 import { createInspectorPanel } from './editor/InspectorPanel.js';
 import { initKeyboard } from './editor/Keyboard.js';
+// Создаём Undo/Redo менеджер
+import { CommandManager } from './editor/CommandManager.js';
+import { CreateCommand } from './commands/CreateCommand.js';
+import { DeleteCommand } from './commands/DeleteCommand.js';
 
 // ========== РЕЖИМ ==========
 const MODE = Config.entityType;   // 'chunk' | 'asset' | 'tool' | ...

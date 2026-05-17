@@ -141,22 +141,37 @@ def load_chunk(request, chunk_id):
     for obj in objects_qs:
         obj_id = str(obj.id)
         props = obj.properties or {}
-        geometry = props.get("geometry", {})
-        material = props.get("material", {})
+
+        # Получаем geometry (может быть строкой или словарём)
+        geometry_data = props.get("geometry", {})
+        if isinstance(geometry_data, str):
+            geom_type = geometry_data
+            children = []
+        else:
+            geom_type = geometry_data.get("type", "BoxGeometry")
+            children = geometry_data.get("children", [])
+
+        # Получаем material (может быть строкой или словарём)
+        material_data = props.get("material", {})
+        if isinstance(material_data, str):
+            color = material_data
+            material_params = {}
+        else:
+            color = material_data.get("color", "#ff6600")
+            material_params = {k: v for k, v in material_data.items() if k != "color"}
 
         result[obj_id] = {
             "client_id": obj.client_id,
-            "type": geometry.get("type", "BoxGeometry"),
+            "type": geom_type,
             "position": {"x": obj.position_x, "y": obj.position_y, "z": obj.position_z},
             "rotation": {"x": obj.rotation_x, "y": obj.rotation_y, "z": obj.rotation_z},
             "scale": {"x": obj.scale_x, "y": obj.scale_y, "z": obj.scale_z},
-            "color": material.get("color", "#ff6600"),
+            "color": color,
             "params": {
-                "geometry": geometry.get("type", "BoxGeometry"),
-                "color": material.get("color", "#ff6600"),
-                # Передаём children для групп
-                "children": geometry.get("children", []),
-                **{k: v for k, v in material.items() if k != "color"},
+                "geometry": geom_type,
+                "color": color,
+                "children": children,
+                **material_params,
             },
             "tags": props.get("tags", []),
         }

@@ -1,18 +1,24 @@
 ================================================================================
 ПРОЕКТ: COR (Весь код: бэкенд + фронтенд)
-Дата создания отчёта: 2026-05-14 18:21:41
+Дата создания отчёта: 2026-05-16 23:24:29
 Режим сбора: all
 Исключено файлов: 13
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
+  ai_create_asset.py (5.7 KB)
+  ai_create_asset_fixed.py (9.7 KB)
+  ai_fill_chunk.py (5.8 KB)
+  ai_mass_asset_generator.py (11.0 KB)
+  ai_mass_asset_generator_advanced.py (10.8 KB)
   assets\admin.py (1.9 KB)
   assets\apps.py (0.2 KB)
   assets\models.py (3.1 KB)
   assets\tests.py (0.1 KB)
   assets\urls.py (0.3 KB)
   assets\views.py (2.2 KB)
+  check_chunk.py (2.8 KB)
   cor\asgi.py (0.5 KB)
   cor\consumers.py (9.4 KB)
   cor\routing.py (0.4 KB)
@@ -20,6 +26,7 @@
   cor\urls.py (0.9 KB)
   cor\wsgi.py (0.2 KB)
   devapp\apps.py (0.2 KB)
+  do.py (0.4 KB)
   editor\apps.py (0.2 KB)
   editor\urls.py (0.4 KB)
   editor\views.py (0.6 KB)
@@ -42,9 +49,11 @@
   scenes\models\world_object.py (5.8 KB)
   scenes\tests.py (0.1 KB)
   scenes\urls.py (0.3 KB)
-  scenes\views.py (6.2 KB)
+  scenes\views.py (6.7 KB)
   static\css\styles.css (34.1 KB)
   static\js\admin.js (0.7 KB)
+  static\js\commands\CreateCommand.js (1.2 KB)
+  static\js\commands\DeleteCommand.js (1.6 KB)
   static\js\core\BabylonBridge.js (1.0 KB)
   static\js\core\BabylonScene.js (6.9 KB)
   static\js\core\Config.js (2.1 KB)
@@ -54,10 +63,11 @@
   static\js\core\SyncManager.js (4.7 KB)
   static\js\core\WebSocketClient.js (1.2 KB)
   static\js\editor\BabylonToolbar.js (5.9 KB)
+  static\js\editor\CommandManager.js (2.0 KB)
   static\js\editor\InspectorPanel.js (2.8 KB)
   static\js\editor\Keyboard.js (1.6 KB)
   static\js\editor\SaveManager.js (4.7 KB)
-  static\js\editor.js (7.5 KB)
+  static\js\editor.js (7.7 KB)
   static\js\monitoring.js (8.2 KB)
   static\js\objects\BabylonMeshFactory.js (7.7 KB)
   static\js\portal.js (1.8 KB)
@@ -72,7 +82,7 @@
   templates\editor\includes\inspector.html (1.7 KB)
   templates\editor\includes\left_panel.html (1.9 KB)
   templates\editor\includes\scripts.html (0.5 KB)
-  templates\editor\includes\topbar.html (1.2 KB)
+  templates\editor\includes\topbar.html (1.5 KB)
   templates\editor\includes\viewport.html (1.2 KB)
   templates\editor\index.html (0.5 KB)
   templates\monitoring\includes\footer.html (0.1 KB)
@@ -102,6 +112,1225 @@
 ================================================================================
 📄 ИСХОДНЫЙ КОД
 ================================================================================
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_create_asset.py
+📄 ФАЙЛ: ai_create_asset.py
+📊 РАЗМЕР: 5.7 KB | СТРОК: 171
+================================================================================
+
+# ai_create_asset.py (исправленная версия)
+import os
+import django
+import json
+import uuid
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+django.setup()
+
+from assets.models import Asset
+from users.models import User  # ← исправлено: users.User вместо django User
+import ollama
+
+
+def generate_asset_with_ai(name, description, theme="gothic cemetery"):
+    """Генерирует ассет через AI"""
+
+    prompt = f"""
+Ты создаёшь 3D-ассет для игры в формате JSON.
+Название ассета: "{name}"
+Описание: "{description}"
+Тема: {theme}
+
+Создай JSON ассета в формате:
+{{
+    "name": "{name}",
+    "description": "{description}",
+    "tags": ["тег1", "тег2", "тег3"],
+    "data": {{
+        "children": [
+            {{
+                "name": "часть_1",
+                "geometry": "BoxGeometry|SphereGeometry|CylinderGeometry",
+                "color": "#HEX",
+                "position": [x, y, z],
+                "rotation": [rx, ry, rz],
+                "scale": [sx, sy, sz],
+                "roughness": 0.5,
+                "metalness": 0.1
+            }}
+        ]
+    }}
+}}
+
+Создай ассет из 5-15 примитивов, который выглядит как {theme}.
+Верни ТОЛЬКО JSON, без пояснений.
+"""
+
+    print(f"🤖 Генерирую ассет '{name}'...")
+
+    response = ollama.generate(
+        model="qwen2.5:14b", prompt=prompt, options={"temperature": 0.7}
+    )
+
+    text = response["response"].strip()
+
+    # Извлекаем JSON
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    return json.loads(text)
+
+
+def create_asset_from_ai(name, description, user_email=None, theme="gothic cemetery"):
+    """Создаёт ассет в базе данных"""
+
+    # Получаем пользователя
+    user = None
+    if user_email:
+        try:
+            user = User.objects.get(email=user_email)  # ← теперь работает
+        except User.DoesNotExist:
+            print(f"⚠️ Пользователь {user_email} не найден, создаём без владельца")
+
+    # Генерируем содержимое
+    asset_data = generate_asset_with_ai(name, description, theme)
+
+    # Создаём ассет
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", name),
+        description=asset_data.get("description", description),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", [theme]),
+        created_by=user,
+        is_active=True,
+    )
+
+    # Подсчитываем количество детей
+    children_count = len(asset.data.get("children", []))
+
+    print(f"\n✅ Ассет создан!")
+    print(f"   ID: {asset.id}")
+    print(f"   Имя: {asset.name}")
+    print(f"   Элементов: {children_count}")
+    print(f"   Ссылка: http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+# Простая функция для быстрого теста без ввода
+def quick_create_asset(theme="grave"):
+    """Быстрое создание ассета без вопросов"""
+    themes = {
+        "grave": (
+            "Кладбищенское надгробие",
+            "Старое надгробие с крестом и мхом",
+            "каменное надгробие с крестом",
+        ),
+        "tree": (
+            "Мёртвое дерево",
+            "Сухое дерево с кривыми ветвями",
+            "мёртвое дерево с корнями",
+        ),
+        "angel": (
+            "Статуя ангела",
+            "Мраморный ангел на постаменте",
+            "статуя ангела скорби",
+        ),
+        "candle": (
+            "Старинный подсвечник",
+            "Кованый подсвечник со свечой",
+            "подсвечник со свечой",
+        ),
+        "gate": (
+            "Кованые ворота",
+            "Готические кованые ворота с орнаментом",
+            "кованые ворота",
+        ),
+        "tomb": (
+            "Семейный склеп",
+            "Каменный склеп с колоннами и крестом",
+            "склеп с колоннами",
+        ),
+    }
+
+    name, description, theme_desc = themes.get(theme, themes["grave"])
+
+    return create_asset_from_ai(
+        name=name,
+        description=description,
+        user_email=None,  # создаём без владельца
+        theme=theme_desc,
+    )
+
+
+if __name__ == "__main__":
+    import sys
+
+    print("🎨 Создание ассета через AI")
+    print("1 - Быстрое создание (надгробие)")
+    print("2 - Ангел")
+    print("3 - Кованые ворота")
+    print("4 - Склеп")
+    print("5 - Своя тема")
+
+    choice = input("\nВыбери (1-5): ").strip()
+
+    if choice == "1":
+        quick_create_asset("grave")
+    elif choice == "2":
+        quick_create_asset("angel")
+    elif choice == "3":
+        quick_create_asset("gate")
+    elif choice == "4":
+        quick_create_asset("tomb")
+    else:
+        theme_key = input("Тема (grave/tree/angel/candle/gate/tomb): ").strip()
+        quick_create_asset(theme_key)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_create_asset_fixed.py
+📄 ФАЙЛ: ai_create_asset_fixed.py
+📊 РАЗМЕР: 9.7 KB | СТРОК: 287
+================================================================================
+
+#!/usr/bin/env python
+# ai_create_asset_fixed.py - Исправленная версия
+
+import os
+import sys
+import json
+import uuid
+import re
+
+sys.path.append("C:\\Dev\\COR")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+import django
+
+django.setup()
+
+from assets.models import Asset
+from users.models import User
+import ollama
+
+
+def extract_json(text):
+    """Надёжное извлечение JSON из текста"""
+    # Убираем markdown-обёртку
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    # Ищем полный JSON объект { ... } с учётом вложенности
+    brace_count = 0
+    start = -1
+
+    for i, char in enumerate(text):
+        if char == "{":
+            if brace_count == 0:
+                start = i
+            brace_count += 1
+        elif char == "}":
+            brace_count -= 1
+            if brace_count == 0 and start != -1:
+                return text[start : i + 1]
+
+    # Если не нашли объект, ищем массив
+    start = text.find("[")
+    if start != -1:
+        end = text.rfind("]")
+        if end != -1:
+            return text[start : end + 1]
+
+    return text.strip()
+
+
+def generate_asset_with_ai(name, description, theme="кладбище готика"):
+    """Генерирует ассет через AI"""
+
+    prompt = f"""
+Ты создаёшь 3D-ассет для игры в жанре тёмное фэнтези/готика.
+Название: "{name}"
+Описание: "{description}"
+Тема: {theme}
+
+Создай JSON в ТОЧНО таком формате (замени ... на свои значения, НО сохрани структуру):
+{{
+    "name": "{name}",
+    "description": "{description}",
+    "tags": ["готика", "кладбище"],
+    "data": {{
+        "children": [
+            {{
+                "name": "основание",
+                "geometry": "BoxGeometry",
+                "color": "#4a4a4a",
+                "position": [0, 0, 0],
+                "rotation": [0, 0, 0],
+                "scale": [0.8, 0.1, 0.8]
+            }},
+            {{
+                "name": "вертикаль",
+                "geometry": "BoxGeometry", 
+                "color": "#5a5a5a",
+                "position": [0, 0.5, 0],
+                "rotation": [0, 0, 0],
+                "scale": [0.2, 0.8, 0.2]
+            }},
+            {{
+                "name": "верхушка",
+                "geometry": "SphereGeometry",
+                "color": "#6a6a6a",
+                "position": [0, 0.95, 0],
+                "rotation": [0, 0, 0],
+                "scale": [0.25, 0.15, 0.25]
+            }}
+        ]
+    }}
+}}
+
+Верни ТОЛЬКО JSON объект, начинающийся с {{ и заканчивающийся }}. Никакого текста до или после JSON.
+"""
+
+    print(f"🤖 Генерирую ассет '{name}'...")
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={
+                "temperature": 0.5,  # уменьшаем креативность для стабильности
+                "num_predict": 1500,
+            },
+        )
+
+        text = response["response"].strip()
+        print(f"📝 Ответ AI (первые 300 символов):\n{text[:300]}...")
+
+        # Извлекаем JSON
+        json_text = extract_json(text)
+        print(f"🔍 Извлечён JSON (первые 200 символов):\n{json_text[:200]}...")
+
+        # Пробуем распарсить
+        data = json.loads(json_text)
+
+        # Проверяем структуру
+        if "data" not in data:
+            data["data"] = {"children": []}
+        if "children" not in data["data"]:
+            data["data"]["children"] = []
+
+        # Убеждаемся, что name правильный
+        if data.get("name") != name:
+            data["name"] = name
+
+        # Подсчитываем детей
+        children_count = len(data["data"]["children"])
+        print(f"📊 В ассете {children_count} элементов")
+
+        return data
+
+    except json.JSONDecodeError as e:
+        print(f"❌ Ошибка парсинга JSON: {e}")
+        print(f"📄 Проблемный текст:\n{text[:500]}")
+
+        # Возвращаем шаблонный ассет
+        return {
+            "name": name,
+            "description": description,
+            "tags": ["готика", "кладбище", "ai-fallback"],
+            "data": {
+                "children": [
+                    {
+                        "name": "надгробие",
+                        "geometry": "BoxGeometry",
+                        "color": "#5a5a5a",
+                        "position": [0, 0.5, 0],
+                        "rotation": [0, 0, 0],
+                        "scale": [0.6, 0.8, 0.15],
+                    },
+                    {
+                        "name": "крест",
+                        "geometry": "CylinderGeometry",
+                        "color": "#4a4a4a",
+                        "position": [0, 1.0, 0.05],
+                        "rotation": [0, 0, 0],
+                        "scale": [0.08, 0.8, 0.08],
+                    },
+                ]
+            },
+        }
+    except Exception as e:
+        print(f"❌ Другая ошибка: {e}")
+        raise
+
+
+def create_asset_from_ai(name, description, user_email=None, theme="кладбище готика"):
+    """Создаёт ассет в базе данных"""
+
+    # Получаем пользователя
+    user = None
+    if user_email:
+        try:
+            user = User.objects.get(email=user_email)
+        except User.DoesNotExist:
+            print(f"⚠️ Пользователь {user_email} не найден")
+
+    # Генерируем содержимое
+    asset_data = generate_asset_with_ai(name, description, theme)
+
+    # Создаём ассет
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", name),
+        description=asset_data.get("description", description),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", ["готика", "кладбище"]),
+        created_by=user,
+        is_active=True,
+    )
+
+    # Подсчитываем количество детей
+    children_count = len(asset.data.get("children", []))
+
+    print(f"\n✅ Ассет создан!")
+    print(f"   ID: {asset.id}")
+    print(f"   Имя: {asset.name}")
+    print(f"   Элементов: {children_count}")
+    print(f"   Ссылка: http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+# Готовые шаблоны
+GRAVEYARD_ASSETS = {
+    "tombstone": {
+        "name": "Старое надгробие",
+        "description": "Каменное надгробие с трещинами и мхом",
+        "theme": "готическое надгробие, камень",
+    },
+    "cross": {
+        "name": "Кованый крест",
+        "description": "Чёрный кованый крест с ржавчиной",
+        "theme": "кладбищенский кованый крест",
+    },
+    "angel": {
+        "name": "Скорбящий ангел",
+        "description": "Каменная статуя ангела на постаменте",
+        "theme": "ангел на могиле, каменная статуя",
+    },
+    "crypt": {
+        "name": "Семейный склеп",
+        "description": "Небольшой каменный склеп с крестом",
+        "theme": "каменный склеп, фамильная усыпальница",
+    },
+    "gate": {
+        "name": "Кованые ворота",
+        "description": "Чёрные кованые ворота с пиками",
+        "theme": "кованые ворота, кладбищенские ворота",
+    },
+    "lantern": {
+        "name": "Кладбищенский фонарь",
+        "description": "Старый чугунный фонарь с тусклым светом",
+        "theme": "чугунный фонарь, освещение кладбища",
+    },
+}
+
+
+def quick_create(asset_key):
+    """Быстрое создание ассета по ключу"""
+    if asset_key not in GRAVEYARD_ASSETS:
+        print(f"❌ Неизвестный тип: {asset_key}")
+        print(f"Доступно: {', '.join(GRAVEYARD_ASSETS.keys())}")
+        return
+
+    asset_info = GRAVEYARD_ASSETS[asset_key]
+    return create_asset_from_ai(
+        name=asset_info["name"],
+        description=asset_info["description"],
+        user_email=None,
+        theme=asset_info["theme"],
+    )
+
+
+if __name__ == "__main__":
+    print("🎨 Создание кладбищенских ассетов через AI")
+    print("\nДоступные типы:")
+    for key, info in GRAVEYARD_ASSETS.items():
+        print(f"   {key}: {info['name']}")
+
+    print("\n1 - Надгробие")
+    print("2 - Крест")
+    print("3 - Ангел")
+    print("4 - Склеп")
+    print("5 - Ворота")
+    print("6 - Фонарь")
+
+    choice = input("\nВыбери (1-6): ").strip()
+
+    mapping = {
+        "1": "tombstone",
+        "2": "cross",
+        "3": "angel",
+        "4": "crypt",
+        "5": "gate",
+        "6": "lantern",
+    }
+
+    asset_key = mapping.get(choice, "tombstone")
+    quick_create(asset_key)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_fill_chunk.py
+📄 ФАЙЛ: ai_fill_chunk.py
+📊 РАЗМЕР: 5.8 KB | СТРОК: 158
+================================================================================
+
+# ai_fill_chunk.py
+import os
+import django
+import json
+
+# Настройка Django
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+django.setup()
+
+from scenes.models import Chunk, WorldObject, World
+import ollama
+
+
+def generate_objects_for_chunk(chunk):
+    """Генерирует объекты для чанка через AI"""
+
+    # Формируем запрос к нейросети
+    prompt = f"""
+Ты генератор 3D-объектов для игры. Чанк имеет координаты: Q={chunk.grid_q}, R={chunk.grid_r}, Y={chunk.grid_y}.
+
+Создай 5-10 объектов для кладбищенского/готического чанка. Объекты должны быть подходящими для темы "кладбище, некрополь, готика".
+
+Верни ТОЛЬКО JSON массив объектов. Формат каждого объекта:
+{{
+    "name": "название_объекта",
+    "geometry": "BoxGeometry|SphereGeometry|CylinderGeometry",
+    "color": "#HEX",
+    "position": [x, y, z],
+    "scale": [sx, sy, sz]
+}}
+
+Позиции x и z должны быть в пределах от -15 до 15.
+y должен быть 0 (на земле).
+Разнообразь цвета и размеры.
+
+Примеры объектов:
+- Надгробие: {{"name": "tombstone", "geometry": "BoxGeometry", "color": "#808080", "position": [2,0,3], "scale": [0.6,0.8,0.15]}}
+- Крест: {{"name": "cross", "geometry": "CylinderGeometry", "color": "#4a4a4a", "position": [-3,0,1], "scale": [0.08,1.2,0.08]}}
+- Дерево: {{"name": "dead_tree", "geometry": "CylinderGeometry", "color": "#2a1a0a", "position": [5,0,-2], "scale": [0.2,1.5,0.2]}}
+
+Создай разнообразные объекты, подходящие для кладбища.
+"""
+
+    print(
+        f"🤖 Запрашиваю AI для чанка ({chunk.grid_q}, {chunk.grid_r}, {chunk.grid_y})..."
+    )
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={"temperature": 0.8},  # повышаем креативность
+        )
+
+        # Пробуем распарсить JSON
+        text = response["response"].strip()
+
+        # Ищем JSON в ответе (может быть обёрнут в ```json ... ```)
+        if "```json" in text:
+            text = text.split("```json")[1].split("```")[0]
+        elif "```" in text:
+            text = text.split("```")[1].split("```")[0]
+
+        objects = json.loads(text)
+
+        # Если вернулся не список, а объект с полем objects
+        if isinstance(objects, dict) and "objects" in objects:
+            objects = objects["objects"]
+
+        return objects
+    except Exception as e:
+        print(f"❌ Ошибка: {e}")
+        print(f"Ответ AI: {response['response'][:200]}...")
+        return []
+
+
+def fill_chunk(chunk_id):
+    """Заполняет чанк объектами"""
+
+    # Получаем чанк
+    try:
+        chunk = Chunk.objects.get(id=chunk_id)
+    except Chunk.DoesNotExist:
+        print(f"❌ Чанк {chunk_id} не найден")
+        return
+
+    print(f"📦 Чанк: ({chunk.grid_q}, {chunk.grid_r}, {chunk.grid_y})")
+    print(f"🌍 Мир: {chunk.world.name if chunk.world else 'Нет мира'}")
+
+    # Генерируем объекты
+    objects = generate_objects_for_chunk(chunk)
+
+    if not objects:
+        print("❌ Не удалось сгенерировать объекты")
+        return
+
+    print(f"✅ Сгенерировано {len(objects)} объектов")
+
+    # Сохраняем объекты
+    created = 0
+    for obj_data in objects:
+        try:
+            # Проверяем обязательные поля
+            name = obj_data.get("name", "ai_object")
+            geometry = obj_data.get("geometry", "BoxGeometry")
+            color = obj_data.get("color", "#808080")
+            pos = obj_data.get("position", [0, 0, 0])
+            scale = obj_data.get("scale", [1, 1, 1])
+
+            # Создаём объект
+            world_obj = WorldObject.objects.create(
+                world=chunk.world,
+                chunk_q=chunk.grid_q,
+                chunk_r=chunk.grid_r,
+                chunk_y=chunk.grid_y,
+                name=name,
+                object_type="mesh",
+                position_x=float(pos[0]),
+                position_y=float(pos[1]),
+                position_z=float(pos[2]),
+                scale_x=float(scale[0]),
+                scale_y=float(scale[1]),
+                scale_z=float(scale[2]),
+                properties={
+                    "geometry": geometry,
+                    "color": color,
+                    "ai_generated": True,
+                    "chunk_coords": {
+                        "q": chunk.grid_q,
+                        "r": chunk.grid_r,
+                        "y": chunk.grid_y,
+                    },
+                },
+            )
+            created += 1
+            print(f"   ✅ {name} на ({pos[0]}, {pos[1]}, {pos[2]})")
+        except Exception as e:
+            print(f"   ❌ Ошибка создания объекта: {e}")
+
+    # Обновляем статус чанка
+    chunk.chunk_type = "full"
+    chunk.save(update_fields=["chunk_type"])
+
+    print(f"\n🎉 Готово! Создано {created} объектов в чанке")
+    return created
+
+
+if __name__ == "__main__":
+    import sys
+
+    # ID чанка из ссылки
+    chunk_id = "a9603ca8-e393-4299-9633-77700b9fe424"
+
+    if len(sys.argv) > 1:
+        chunk_id = sys.argv[1]
+
+    print(f"🚀 Запуск заполнения чанка {chunk_id}...")
+    fill_chunk(chunk_id)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_mass_asset_generator.py
+📄 ФАЙЛ: ai_mass_asset_generator.py
+📊 РАЗМЕР: 11.0 KB | СТРОК: 260
+================================================================================
+
+#!/usr/bin/env python
+# ai_mass_asset_generator.py - Генератор сложных ассетов на всю ночь
+
+import os
+import sys
+import json
+import uuid
+import time
+import random
+from datetime import datetime
+
+sys.path.append("C:\\Dev\\COR")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+import django
+
+django.setup()
+
+from assets.models import Asset
+from users.models import User
+import ollama
+
+# Список эпичных тем для генерации
+EPIC_THEMES = [
+    # Кладбищенские
+    "Монументальный готический склеп с колоннами и витражами",
+    "Статуя архангела Михаила с мечом и щитом",
+    "Кельтский крест со спиральными узорами",
+    "Мавзолей семьи с мраморными львами",
+    "Чугунная часовня с остроконечным шпилем",
+    # Фэнтези
+    "Древний храм с рунами и статуями",
+    "Магический алтарь с кристаллами",
+    "Трон из костей дракона",
+    "Портал в другой мир с рунами",
+    "Лесной алтарь друидов",
+    # Средневековые
+    "Рыцарский доспех на постаменте",
+    "Средневековый колодец с цепью",
+    "Кузнечная наковальня с инструментами",
+    "Осадная катапульта",
+    "Королевский трон из тёмного дерева",
+    # Мрачные/Хоррор
+    "Виселица с петлёй",
+    "Алтарь жертвоприношений с черепами",
+    "Заточенный в цепях скелет",
+    "Гигантский паук из чёрного металла",
+    "Книга заклинаний на аналое",
+]
+
+# Список стилей
+STYLES = [
+    "готический",
+    "мрачный",
+    "величественный",
+    "жуткий",
+    "эпический",
+    "детализированный",
+    "реалистичный",
+    "фэнтезийный",
+]
+
+
+def extract_json(text):
+    """Надёжное извлечение JSON"""
+    # Убираем markdown
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    # Ищем полный JSON объект
+    brace_count = 0
+    start = -1
+    for i, char in enumerate(text):
+        if char == "{":
+            if brace_count == 0:
+                start = i
+            brace_count += 1
+        elif char == "}":
+            brace_count -= 1
+            if brace_count == 0 and start != -1:
+                return text[start : i + 1]
+    return text.strip()
+
+
+def generate_complex_asset(theme, style):
+    """Генерирует сложный ассет с 15-30 примитивами"""
+
+    prompt = f"""
+Ты мастер 3D-моделирования. Создай ОЧЕНЬ ДЕТАЛИЗИРОВАННЫЙ ассет для игры.
+Тема: {theme}
+Стиль: {style}
+
+ТРЕБОВАНИЯ:
+- Используй 15-30 примитивов (BoxGeometry, SphereGeometry, CylinderGeometry, TorusGeometry)
+- Создай сложную композицию с мелкими деталями
+- Добавь текстуры через roughness (0.2-0.9) и metalness (0-0.9)
+- Цвета должны быть мрачными: #1a1a1a, #2a2a2a, #3a3a3a, #4a4a4a, #8B4513, #5a3a2a
+- Добавь элементы: трещины, сколы, паутину, мох, ржавчину
+- Используй разные геометрии: колонны, арки, шипы, цепи, свечи, черепа, крылья
+
+Пример сложного ассета (часовня):
+{{
+    "name": "Готическая часовня",
+    "description": "Мрачная часовня с остроконечными башнями",
+    "tags": ["готика", "часовня", "детализированный"],
+    "data": {{
+        "children": [
+            {{"name": "фундамент", "geometry": "BoxGeometry", "color": "#3a3a3a", "position": [0,0,0], "scale": [3,0.2,2.5]}},
+            {{"name": "стены", "geometry": "BoxGeometry", "color": "#4a4a4a", "position": [0,1.5,0], "scale": [2.5,2.8,2]}},
+            {{"name": "крыша_левая", "geometry": "CylinderGeometry", "color": "#2a2a2a", "position": [-0.8,3,0.8], "rotation": [0,0,0.5], "scale": [0.6,1.2,0.6]}},
+            {{"name": "крыша_правая", "geometry": "CylinderGeometry", "color": "#2a2a2a", "position": [0.8,3,-0.8], "rotation": [0,0,-0.5], "scale": [0.6,1.2,0.6]}},
+            {{"name": "шпиль_центр", "geometry": "CylinderGeometry", "color": "#1a1a1a", "position": [0,3.5,0], "scale": [0.15,2,0.15]}},
+            {{"name": "крест", "geometry": "Group", "children": [
+                {{"name": "верт", "geometry": "BoxGeometry", "color": "#666", "scale": [0.05,0.4,0.05]}},
+                {{"name": "гориз", "geometry": "BoxGeometry", "color": "#666", "position": [0,0.2,0], "scale": [0.25,0.05,0.05]}}
+            ], "position": [0,4.5,0]}},
+            {{"name": "окно_витраж", "geometry": "BoxGeometry", "color": "#2a1a4a", "position": [0,2.5,1.1], "scale": [1,1.2,0.05], "material": {{"emissive": "#4a2a6a", "opacity": 0.5}}}},
+            {{"name": "колонна_левая", "geometry": "CylinderGeometry", "color": "#555", "position": [-1.1,1.5,1.1], "scale": [0.12,2.5,0.12]}},
+            {{"name": "колонна_правая", "geometry": "CylinderGeometry", "color": "#555", "position": [1.1,1.5,1.1], "scale": [0.12,2.5,0.12]}},
+            {{"name": "арка", "geometry": "TorusGeometry", "color": "#444", "position": [0,2.8,1.1], "rotation": [0,0,1.57], "scale": [0.6,0.08,0.6]}},
+            {{"name": "горгулья_левая", "geometry": "Group", "children": [
+                {{"name": "тело", "geometry": "SphereGeometry", "color": "#333", "scale": [0.08,0.06,0.1]}},
+                {{"name": "крыло", "geometry": "BoxGeometry", "color": "#333", "rotation": [0.3,0.5,0], "scale": [0.12,0.03,0.06]}}
+            ], "position": [-1.2,2.8,1.2]}},
+            {{"name": "свеча_левая", "geometry": "CylinderGeometry", "color": "#8B4513", "position": [-0.4,0.8,0.8], "scale": [0.05,0.2,0.05]}},
+            {{"name": "свеча_свет", "geometry": "PointLight", "color": "#ffaa44", "position": [-0.4,0.9,0.8], "intensity": 0.8}},
+            {{"name": "мох_угол", "geometry": "SphereGeometry", "color": "#2a4a1a", "position": [1,0.2,1], "scale": [0.15,0.05,0.1], "material": {{"roughness": 0.9}}}}
+        ]
+    }}
+}}
+
+Теперь создай свой уникальный ассет для "{theme}" в {style} стиле. Верни ТОЛЬКО JSON.
+"""
+
+    print(f"🎨 Генерирую: {theme}")
+    print(f"   Стиль: {style}")
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={
+                "temperature": 0.9,  # Высокая креативность!
+                "num_predict": 3000,
+            },
+        )
+
+        text = response["response"].strip()
+        json_text = extract_json(text)
+        data = json.loads(json_text)
+
+        children_count = len(data.get("data", {}).get("children", []))
+        print(f"   ✅ Создано {children_count} примитивов")
+
+        return data
+
+    except Exception as e:
+        print(f"   ❌ Ошибка: {e}")
+        return None
+
+
+def create_asset_from_ai(theme, style, index):
+    """Создаёт один ассет"""
+
+    name = f"{theme[:40]}"
+    description = f"{style.capitalize()} {theme} созданный AI для некрополя COR"
+
+    asset_data = generate_complex_asset(theme, style)
+
+    if not asset_data:
+        return None
+
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", name[:50]),
+        description=asset_data.get("description", description),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", [style, "ai-generated", "complex"]),
+        created_by=None,
+        is_active=True,
+    )
+
+    children_count = len(asset.data.get("children", []))
+    print(f"   💾 Сохранён: {asset.name} ({children_count} элементов)")
+    print(f"   🔗 http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+def mass_generate_assets(count=50, delay=30):
+    """Массовая генерация ассетов"""
+
+    print("=" * 60)
+    print("🪦 MASSIVE AI ASSET GENERATOR")
+    print(f"   Время запуска: {datetime.now().strftime('%H:%M:%S')}")
+    print(f"   Будет создано: {count} ассетов")
+    print(f"   Пауза между: {delay} секунд")
+    print("=" * 60)
+
+    created = 0
+    failed = 0
+
+    for i in range(count):
+        print(f"\n[{i+1}/{count}] " + "=" * 50)
+
+        # Выбираем случайную тему и стиль
+        theme = random.choice(EPIC_THEMES)
+        style = random.choice(STYLES)
+
+        start_time = time.time()
+        asset = create_asset_from_ai(theme, style, i + 1)
+
+        elapsed = time.time() - start_time
+        print(f"   ⏱️ Время генерации: {elapsed:.1f} сек")
+
+        if asset:
+            created += 1
+        else:
+            failed += 1
+
+        # Статистика
+        print(f"\n📊 Прогресс: {created} создано, {failed} ошибок")
+
+        # Пауза перед следующим (чтобы не перегружать)
+        if i < count - 1:
+            print(f"💤 Пауза {delay} секунд...")
+            time.sleep(delay)
+
+    print("\n" + "=" * 60)
+    print("🎉 ГЕНЕРАЦИЯ ЗАВЕРШЕНА!")
+    print(f"   ✅ Создано: {created}")
+    print(f"   ❌ Ошибок: {failed}")
+    print(f"   ⏰ Время окончания: {datetime.now().strftime('%H:%M:%S')}")
+    print("=" * 60)
+
+
+if __name__ == "__main__":
+    import sys
+
+    # По умолчанию 20 ассетов на ночь (20 * 30 сек = 10 минут)
+    # Можно увеличить до 100 (50 минут)
+    count = 20
+
+    if len(sys.argv) > 1:
+        try:
+            count = int(sys.argv[1])
+        except:
+            pass
+
+    print(f"🚀 Запуск массовой генерации {count} ассетов")
+    confirm = input(
+        f"Создать {count} сложных ассетов? Это займёт ~{count * 35 // 60} минут (y/n): "
+    )
+
+    if confirm.lower() == "y":
+        mass_generate_assets(count=count, delay=30)
+    else:
+        print("Отменено. Спокойной ночи!")
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_mass_asset_generator_advanced.py
+📄 ФАЙЛ: ai_mass_asset_generator_advanced.py
+📊 РАЗМЕР: 10.8 KB | СТРОК: 303
+================================================================================
+
+#!/usr/bin/env python
+# ai_mass_asset_generator_advanced.py
+
+import os
+import sys
+import json
+import uuid
+import time
+import random
+from datetime import datetime
+
+sys.path.append("C:\\Dev\\COR")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+import django
+
+django.setup()
+
+from assets.models import Asset
+from users.models import User
+import ollama
+
+# ===== НАСТРОЙКИ СЛОЖНОСТИ =====
+COMPLEXITY_SETTINGS = {
+    "low": {
+        "name": "Простой",
+        "min_primitives": 5,
+        "max_primitives": 12,
+        "temperature": 0.6,
+        "time_minutes": 2,
+    },
+    "medium": {
+        "name": "Средний",
+        "min_primitives": 12,
+        "max_primitives": 25,
+        "temperature": 0.7,
+        "time_minutes": 3,
+    },
+    "high": {
+        "name": "Сложный",
+        "min_primitives": 25,
+        "max_primitives": 50,
+        "temperature": 0.8,
+        "time_minutes": 5,
+    },
+    "epic": {
+        "name": "Эпический",
+        "min_primitives": 50,
+        "max_primitives": 100,
+        "temperature": 0.9,
+        "time_minutes": 8,
+    },
+    "insane": {
+        "name": "Безумный",
+        "min_primitives": 100,
+        "max_primitives": 200,
+        "temperature": 1.0,
+        "time_minutes": 15,
+    },
+}
+
+# Эпичные темы
+EPIC_THEMES = [
+    "Готический собор с горгульями и шпилями",
+    "Королевская усыпальница с мраморными саркофагами",
+    "Алтарь древних богов с жертвенным камнем",
+    "Портал в измерение мёртвых",
+    "Лабиринт с черепами и светильниками",
+    "Тронный зал короля-лича",
+    "Башня некроманта с книгами и зельями",
+    "Катакомбы с нишами и костницами",
+    "Висячий сад с плакучими ивами",
+    "Мавзолей семьи с витражами",
+]
+
+
+def extract_json(text):
+    """Надёжное извлечение JSON"""
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    brace_count = 0
+    start = -1
+    for i, char in enumerate(text):
+        if char == "{":
+            if brace_count == 0:
+                start = i
+            brace_count += 1
+        elif char == "}":
+            brace_count -= 1
+            if brace_count == 0 and start != -1:
+                return text[start : i + 1]
+    return text.strip()
+
+
+def generate_epic_asset(theme, complexity):
+    """Генерирует эпический ассет с кучей примитивов"""
+
+    settings = COMPLEXITY_SETTINGS[complexity]
+    target_min = settings["min_primitives"]
+    target_max = settings["max_primitives"]
+
+    print(f"🎨 Генерирую {settings['name']} ассет")
+    print(f"   Цель: {target_min}-{target_max} примитивов")
+
+    prompt = f"""
+Ты мастер 3D-моделирования экстра-класса. Создай ОЧЕНЬ ДЕТАЛИЗИРОВАННЫЙ ассет.
+
+Тема: {theme}
+Сложность: {settings['name'].upper()} УРОВЕНЬ
+Цель: создать {target_min}-{target_max} примитивов (ОЧЕНЬ ВАЖНО!)
+
+ТРЕБОВАНИЯ К КАЧЕСТВУ:
+- МНОГО мелких деталей (шипы, цепи, свечи, черепа, статуэтки)
+- Разные материалы: камень (roughness 0.7, metalness 0.1), металл (0.3, 0.8), дерево (0.8, 0)
+- Эффекты: паутина (opacity 0.3), туман, свечение (emissive)
+- Сложные формы: арки, колонны, своды, лестницы
+- Добавь 5-10 декоративных элементов
+
+ИСПОЛЬЗУЙ ЭТИ ГЕОМЕТРИИ:
+- BoxGeometry — стены, блоки
+- CylinderGeometry — колонны, башни
+- SphereGeometry — купола, украшения
+- TorusGeometry — арки, кольца
+- TorusKnotGeometry — сложные узоры
+- ConeGeometry — шпили, пирамиды
+
+ЧЕМ БОЛЬШЕ ПРИМИТИВОВ, ТЕМ ЛУЧШЕ! Стремись к максимальной детализации.
+
+Пример структуры ответа (НО СОЗДАЙ СВОЙ УНИКАЛЬНЫЙ!):
+{{
+    "name": "{theme[:40]}",
+    "description": "Эпический {settings['name'].lower()} ассет в готическом стиле",
+    "tags": ["эпический", "готика", "детализированный"],
+    "data": {{
+        "children": [
+            {{"name": "основание_1", "geometry": "BoxGeometry", "color": "#3a3a3a", "position": [0,0,0], "scale": [3,0.2,3]}},
+            {{"name": "колонна_1", "geometry": "CylinderGeometry", "color": "#555", "position": [-1.2,1.5,-1.2], "scale": [0.15,2.5,0.15]}},
+            {{"name": "арка_1", "geometry": "TorusGeometry", "color": "#444", "position": [0,2,0], "rotation": [1.57,0,0], "scale": [1.2,0.08,0.5]}},
+            ... (и так далее до {target_max} элементов)
+        ]
+    }}
+}}
+
+Верни ТОЛЬКО JSON. НЕ ЭКОНОМЬ НА ДЕТАЛЯХ!
+"""
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={
+                "temperature": settings["temperature"],
+                "num_predict": 8000,  # Больше токенов для сложных ассетов
+                "num_ctx": 8192,
+            },
+        )
+
+        text = response["response"].strip()
+        json_text = extract_json(text)
+        data = json.loads(json_text)
+
+        children_count = len(data.get("data", {}).get("children", []))
+        print(f"   ✅ Создано {children_count} примитивов из {target_max} целевых")
+
+        # Оценка качества
+        if children_count >= target_min:
+            print(f"   🌟 Достигнут целевой уровень!")
+        else:
+            print(f"   ⚠️ Маловато, но принято")
+
+        return data
+
+    except Exception as e:
+        print(f"   ❌ Ошибка: {e}")
+        return None
+
+
+def create_asset_from_ai(theme, complexity, index):
+    """Создаёт ассет"""
+
+    settings = COMPLEXITY_SETTINGS[complexity]
+
+    asset_data = generate_epic_asset(theme, complexity)
+
+    if not asset_data:
+        return None
+
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", theme[:50]),
+        description=asset_data.get(
+            "description", f'{settings["name"]} ассет темы {theme}'
+        ),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", [settings["name"], "ai-generated", "complex"]),
+        created_by=None,
+        is_active=True,
+    )
+
+    children_count = len(asset.data.get("children", []))
+    print(f"   💾 Сохранён: {asset.name[:50]}... ({children_count} элементов)")
+    print(f"   🔗 http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+def mass_generate_assets(count=10, complexity="high", delay=60):
+    """Массовая генерация"""
+
+    settings = COMPLEXITY_SETTINGS[complexity]
+    estimated_time = count * settings["time_minutes"]
+
+    print("=" * 70)
+    print("🏰 MASSIVE AI EPIC ASSET GENERATOR")
+    print(f"   ⏰ Время запуска: {datetime.now().strftime('%H:%M:%S')}")
+    print(f"   📦 Сложность: {settings['name']}")
+    print(
+        f"   🎯 Примитивов: {settings['min_primitives']}-{settings['max_primitives']}"
+    )
+    print(f"   🔢 Количество: {count} ассетов")
+    print(f"   ⏱️ Примерное время: {estimated_time} минут")
+    print(f"   ⏸️ Пауза между: {delay} секунд")
+    print("=" * 70)
+
+    created = 0
+    failed = 0
+
+    for i in range(count):
+        print(f"\n[{i+1}/{count}] " + "=" * 60)
+
+        theme = random.choice(EPIC_THEMES)
+
+        start_time = time.time()
+        asset = create_asset_from_ai(theme, complexity, i + 1)
+
+        elapsed = time.time() - start_time
+        print(f"   ⏱️ Время: {elapsed:.1f} сек")
+
+        if asset:
+            created += 1
+        else:
+            failed += 1
+
+        # Прогресс
+        print(f"\n📊 Прогресс: ✅{created} ❌{failed}")
+
+        # Пауза
+        if i < count - 1:
+            mins = delay // 60
+            secs = delay % 60
+            print(f"💤 Пауза {mins}м {secs}с...")
+            time.sleep(delay)
+
+    print("\n" + "=" * 70)
+    print("🎉 ГЕНЕРАЦИЯ ЗАВЕРШЕНА!")
+    print(f"   ✅ Создано: {created}")
+    print(f"   ❌ Ошибок: {failed}")
+    print(f"   ⏰ Время окончания: {datetime.now().strftime('%H:%M:%S')}")
+    print("=" * 70)
+
+
+if __name__ == "__main__":
+    print("🏰 ВЫБОР СЛОЖНОСТИ:")
+    print("1 - Простой (5-12 элементов)")
+    print("2 - Средний (12-25 элементов)")
+    print("3 - Сложный (25-50 элементов)")
+    print("4 - Эпический (50-100 элементов)")
+    print("5 - БЕЗУМНЫЙ (100-200 элементов) — ОСТОРОЖНО!")
+
+    choice = input("\nВыбери (1-5): ").strip()
+
+    complexity_map = {
+        "1": "low",
+        "2": "medium",
+        "3": "high",
+        "4": "epic",
+        "5": "insane",
+    }
+
+    complexity = complexity_map.get(choice, "high")
+    settings = COMPLEXITY_SETTINGS[complexity]
+
+    if complexity == "insane":
+        print("\n⚠️ ВНИМАНИЕ! Безумный уровень:")
+        print("   - Каждый ассет будет создаваться 10-15 минут")
+        print("   - Может сильно нагрузить систему")
+        confirm = input("   Продолжить? (y/n): ")
+        if confirm.lower() != "y":
+            print("Отменено")
+            exit()
+
+    count = input(f"\nСколько ассетов создать? (рекомендуется 5-20): ").strip()
+    count = int(count) if count.isdigit() else 10
+
+    delay = input(
+        f"Пауза между ассетами (сек, по умолч. {60 if complexity == 'insane' else 30}): "
+    ).strip()
+    delay = int(delay) if delay.isdigit() else (60 if complexity == "insane" else 30)
+
+    mass_generate_assets(count=count, complexity=complexity, delay=delay)
 
 
 🟢 ============================================================================
@@ -404,6 +1633,93 @@ def asset_detail(request, asset_id):
         )
 
     return JsonResponse({"error": "Method not allowed"}, status=405)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: check_chunk.py
+📄 ФАЙЛ: check_chunk.py
+📊 РАЗМЕР: 2.8 KB | СТРОК: 79
+================================================================================
+
+#!/usr/bin/env python
+# check_chunk.py - Просмотр объектов в чанке
+
+import os
+import sys
+
+# Добавляем путь к проекту
+sys.path.append("C:\\Dev\\COR")
+
+# Настройка Django
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+# Инициализируем Django
+import django
+
+django.setup()
+
+# Теперь можно импортировать модели
+from scenes.models import WorldObject
+
+
+def check_chunk_objects(chunk_id=None):
+    """Проверяет объекты в чанке"""
+
+    # Если ID не указан, используем твой
+    if not chunk_id:
+        chunk_id = "a9603ca8-e393-4299-9633-77700b9fe424"
+
+    print(f"🔍 Проверка объектов в чанке: {chunk_id}")
+    print("=" * 50)
+
+    # Получаем все объекты с chunk_q=0, chunk_r=0, chunk_y=0
+    objects = WorldObject.objects.filter(chunk_q=0, chunk_r=0, chunk_y=0)
+
+    print(f"📊 Всего объектов в чанке: {objects.count()}")
+    print()
+
+    if objects.count() == 0:
+        print("❌ Нет объектов! Нужно запустить ai_fill_chunk.py")
+        return
+
+    # Показываем каждый объект
+    for i, obj in enumerate(objects, 1):
+        print(f"{i}. {obj.name}")
+        print(f"   ID: {obj.id}")
+        print(f"   Тип: {obj.object_type}")
+        print(f"   Позиция: ({obj.position_x}, {obj.position_y}, {obj.position_z})")
+        print(f"   Масштаб: ({obj.scale_x}, {obj.scale_y}, {obj.scale_z})")
+
+        # Показываем properties (важно для отладки)
+        props = obj.properties
+        if props:
+            # Определяем geometry (может быть строкой или словарём)
+            geometry = props.get("geometry", {})
+            if isinstance(geometry, str):
+                geom_type = geometry
+            else:
+                geom_type = geometry.get("type", "unknown")
+
+            # Определяем material (может быть строкой или словарём)
+            material = props.get("material", {})
+            if isinstance(material, str):
+                color = material
+            else:
+                color = material.get("color", "unknown")
+
+            print(f"   Геометрия: {geom_type}")
+            print(f"   Цвет: {color}")
+            print(f"   AI сгенерирован: {props.get('ai_generated', False)}")
+        print("-" * 40)
+
+
+if __name__ == "__main__":
+    # Можно передать ID чанка как аргумент
+    chunk_id = None
+    if len(sys.argv) > 1:
+        chunk_id = sys.argv[1]
+
+    check_chunk_objects(chunk_id)
 
 
 🟢 ============================================================================
@@ -924,6 +2240,25 @@ class DevappConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "devapp"
     verbose_name = "Утилиты разработки"
+
+
+🟢 ============================================================================
+📍 ПУТЬ: do.py
+📄 ФАЙЛ: do.py
+📊 РАЗМЕР: 0.4 KB | СТРОК: 11
+================================================================================
+
+from scenes.models import WorldObject
+
+objects = WorldObject.objects.filter(chunk_q=0, chunk_r=0, chunk_y=0)
+
+for obj in objects:
+    print(f"ID: {obj.id}")
+    print(f"  name: {obj.name}")
+    print(f"  position: ({obj.position_x}, {obj.position_y}, {obj.position_z})")
+    print(f"  properties: {obj.properties}")
+    print(f"  object_type: {obj.object_type}")
+    print("---")
 
 
 🟢 ============================================================================
@@ -2508,7 +3843,7 @@ urlpatterns = [
 🟢 ============================================================================
 📍 ПУТЬ: scenes\views.py
 📄 ФАЙЛ: views.py
-📊 РАЗМЕР: 6.2 KB | СТРОК: 193
+📊 РАЗМЕР: 6.7 KB | СТРОК: 208
 ================================================================================
 
 # scenes/views.py
@@ -2654,22 +3989,37 @@ def load_chunk(request, chunk_id):
     for obj in objects_qs:
         obj_id = str(obj.id)
         props = obj.properties or {}
-        geometry = props.get("geometry", {})
-        material = props.get("material", {})
+
+        # Получаем geometry (может быть строкой или словарём)
+        geometry_data = props.get("geometry", {})
+        if isinstance(geometry_data, str):
+            geom_type = geometry_data
+            children = []
+        else:
+            geom_type = geometry_data.get("type", "BoxGeometry")
+            children = geometry_data.get("children", [])
+
+        # Получаем material (может быть строкой или словарём)
+        material_data = props.get("material", {})
+        if isinstance(material_data, str):
+            color = material_data
+            material_params = {}
+        else:
+            color = material_data.get("color", "#ff6600")
+            material_params = {k: v for k, v in material_data.items() if k != "color"}
 
         result[obj_id] = {
             "client_id": obj.client_id,
-            "type": geometry.get("type", "BoxGeometry"),
+            "type": geom_type,
             "position": {"x": obj.position_x, "y": obj.position_y, "z": obj.position_z},
             "rotation": {"x": obj.rotation_x, "y": obj.rotation_y, "z": obj.rotation_z},
             "scale": {"x": obj.scale_x, "y": obj.scale_y, "z": obj.scale_z},
-            "color": material.get("color", "#ff6600"),
+            "color": color,
             "params": {
-                "geometry": geometry.get("type", "BoxGeometry"),
-                "color": material.get("color", "#ff6600"),
-                # Передаём children для групп
-                "children": geometry.get("children", []),
-                **{k: v for k, v in material.items() if k != "color"},
+                "geometry": geom_type,
+                "color": color,
+                "children": children,
+                **material_params,
             },
             "tags": props.get("tags", []),
         }
@@ -4472,6 +5822,113 @@ function highlightActiveSidebar() {
 
 
 🟢 ============================================================================
+📍 ПУТЬ: static\js\commands\CreateCommand.js
+📄 ФАЙЛ: CreateCommand.js
+📊 РАЗМЕР: 1.2 KB | СТРОК: 41
+================================================================================
+
+// static/js/commands/CreateCommand.js
+// ==============================================================================
+// КОМАНДА СОЗДАНИЯ ОБЪЕКТА
+// ==============================================================================
+
+import * as BABYLON from '../core/BabylonBridge.js';
+
+export class CreateCommand {
+    constructor(om, geometry, method, params, color, position, sync) {
+        this.om = om;
+        this.geometry = geometry;
+        this.method = method;
+        this.params = params;
+        this.color = color;
+        this.position = position;
+        this.sync = sync;
+        this.createdMesh = null;
+        this.createdId = null;
+    }
+
+    execute() {
+        this.createdMesh = this.om.createGeometry(
+            this.geometry, this.method, this.params,
+            null, this.color, this.position
+        );
+        this.createdId = this.createdMesh?.metadata?.id;
+
+        if (this.sync && this.createdMesh) {
+            this.sync.sendCreate(this.createdMesh);
+        }
+    }
+
+    undo() {
+        if (this.createdId) {
+            this.om.removeObject(this.createdId);
+            if (this.sync) {
+                this.sync.sendDelete(this.createdId);
+            }
+        }
+    }
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\commands\DeleteCommand.js
+📄 ФАЙЛ: DeleteCommand.js
+📊 РАЗМЕР: 1.6 KB | СТРОК: 50
+================================================================================
+
+// static/js/commands/DeleteCommand.js
+// ==============================================================================
+// КОМАНДА УДАЛЕНИЯ ОБЪЕКТА
+// ==============================================================================
+
+import * as BABYLON from '../core/BabylonBridge.js';
+
+export class DeleteCommand {
+    constructor(om, mesh, sync) {
+        this.om = om;
+        this.mesh = mesh;
+        this.meshId = mesh?.metadata?.id;
+        this.sync = sync;
+        this.savedData = null;
+    }
+
+    execute() {
+        // Сохраняем данные перед удалением
+        if (this.mesh && !this.savedData) {
+            this.savedData = {
+                geometry: this.mesh.metadata?.geometry,
+                method: this.mesh.metadata?.method,
+                params: this.mesh.metadata?.params,
+                color: this.mesh.metadata?.color,
+                position: this.mesh.position.clone(),
+            };
+        }
+
+        this.om.removeObject(this.meshId);
+        if (this.sync) {
+            this.sync.sendDelete(this.meshId);
+        }
+    }
+
+    undo() {
+        if (this.savedData) {
+            const newMesh = this.om.createGeometry(
+                this.savedData.geometry,
+                this.savedData.method,
+                this.savedData.params,
+                this.meshId,
+                this.savedData.color,
+                this.savedData.position
+            );
+            if (this.sync && newMesh) {
+                this.sync.sendCreate(newMesh);
+            }
+        }
+    }
+}
+
+
+🟢 ============================================================================
 📍 ПУТЬ: static\js\core\BabylonBridge.js
 📄 ФАЙЛ: BabylonBridge.js
 📊 РАЗМЕР: 1.0 KB | СТРОК: 27
@@ -5713,6 +7170,86 @@ export class BabylonToolbar {
 
 
 🟢 ============================================================================
+📍 ПУТЬ: static\js\editor\CommandManager.js
+📄 ФАЙЛ: CommandManager.js
+📊 РАЗМЕР: 2.0 KB | СТРОК: 72
+================================================================================
+
+// static/js/editor/CommandManager.js
+// ==============================================================================
+// UNDO/REDO менеджер
+// ==============================================================================
+
+export class CommandManager {
+    constructor() {
+        this.history = [];
+        this.index = -1;
+    }
+
+    execute(command) {
+        // Обрезаем историю после текущей позиции
+        this.history = this.history.slice(0, this.index + 1);
+
+        // Выполняем команду
+        command.execute();
+
+        // Добавляем в историю
+        this.history.push(command);
+        this.index++;
+
+        this._updateUI();
+        console.log(`✅ Выполнено: ${command.constructor.name}, история: ${this.index + 1}/${this.history.length}`);
+    }
+
+    undo() {
+        if (this.index < 0) return false;
+
+        const command = this.history[this.index];
+        command.undo();
+        this.index--;
+
+        this._updateUI();
+        console.log(`↩️ Отменено: ${command.constructor.name}`);
+        return true;
+    }
+
+    redo() {
+        if (this.index + 1 >= this.history.length) return false;
+
+        this.index++;
+        const command = this.history[this.index];
+        command.execute();
+
+        this._updateUI();
+        console.log(`↪️ Повторено: ${command.constructor.name}`);
+        return true;
+    }
+
+    canUndo() {
+        return this.index >= 0;
+    }
+
+    canRedo() {
+        return this.index + 1 < this.history.length;
+    }
+
+    _updateUI() {
+        const undoBtn = document.getElementById('undo-btn');
+        const redoBtn = document.getElementById('redo-btn');
+
+        if (undoBtn) {
+            undoBtn.disabled = !this.canUndo();
+            undoBtn.style.opacity = this.canUndo() ? '1' : '0.5';
+        }
+        if (redoBtn) {
+            redoBtn.disabled = !this.canRedo();
+            redoBtn.style.opacity = this.canRedo() ? '1' : '0.5';
+        }
+    }
+}
+
+
+🟢 ============================================================================
 📍 ПУТЬ: static\js\editor\InspectorPanel.js
 📄 ФАЙЛ: InspectorPanel.js
 📊 РАЗМЕР: 2.8 KB | СТРОК: 58
@@ -5957,7 +7494,7 @@ export function createSaveManager({ om, mode, entityId, setStatus, updateChildre
 🟢 ============================================================================
 📍 ПУТЬ: static\js\editor.js
 📄 ФАЙЛ: editor.js
-📊 РАЗМЕР: 7.5 KB | СТРОК: 211
+📊 РАЗМЕР: 7.7 KB | СТРОК: 215
 ================================================================================
 
 // static/js/editor.js — ЕДИНЫЙ РЕДАКТОР ДЛЯ ВСЕХ РЕЖИМОВ
@@ -5970,6 +7507,10 @@ import { BabylonToolbar } from './editor/BabylonToolbar.js';
 import { createSaveManager } from './editor/SaveManager.js';
 import { createInspectorPanel } from './editor/InspectorPanel.js';
 import { initKeyboard } from './editor/Keyboard.js';
+// Создаём Undo/Redo менеджер
+import { CommandManager } from './editor/CommandManager.js';
+import { CreateCommand } from './commands/CreateCommand.js';
+import { DeleteCommand } from './commands/DeleteCommand.js';
 
 // ========== РЕЖИМ ==========
 const MODE = Config.entityType;   // 'chunk' | 'asset' | 'tool' | ...
@@ -7083,7 +8624,7 @@ if (localStorage.getItem('cor_token')) {
 🟢 ============================================================================
 📍 ПУТЬ: templates\editor\includes\topbar.html
 📄 ФАЙЛ: topbar.html
-📊 РАЗМЕР: 1.2 KB | СТРОК: 32
+📊 РАЗМЕР: 1.5 KB | СТРОК: 37
 ================================================================================
 
 <!-- TOP TOOLBAR -->
@@ -7097,6 +8638,11 @@ if (localStorage.getItem('cor_token')) {
   <div class="cor-toolbar__divider"></div>
 
   {% if mode == 'world' %}
+    <div class="cor-toolbar__group">
+      <button id="undo-btn" class="cor-btn cor-btn--toolbar" title="Отменить (Ctrl+Z)">↩️</button>
+      <button id="redo-btn" class="cor-btn cor-btn--toolbar" title="Повторить (Ctrl+Y)">↪️</button>
+    </div>
+    <div class="cor-toolbar__divider"></div>
     <button class="cor-btn cor-btn--toolbar" id="play-btn">▶</button>
     <button class="cor-btn cor-btn--toolbar" id="pause-btn" style="display:none;">⏸</button>
     <button class="cor-btn cor-btn--toolbar" id="stop-btn" style="display:none;">■</button>

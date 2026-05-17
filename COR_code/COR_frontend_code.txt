@@ -1,6 +1,6 @@
 ================================================================================
 ПРОЕКТ: COR (Frontend)
-Дата создания отчёта: 2026-05-14 18:21:41
+Дата создания отчёта: 2026-05-16 23:24:30
 Режим сбора: frontend
 Исключено файлов: 0
 ================================================================================
@@ -9,6 +9,8 @@
 --------------------------------------------------------------------------------
   static\css\styles.css (34.1 KB)
   static\js\admin.js (0.7 KB)
+  static\js\commands\CreateCommand.js (1.2 KB)
+  static\js\commands\DeleteCommand.js (1.6 KB)
   static\js\core\BabylonBridge.js (1.0 KB)
   static\js\core\BabylonScene.js (6.9 KB)
   static\js\core\Config.js (2.1 KB)
@@ -18,10 +20,11 @@
   static\js\core\SyncManager.js (4.7 KB)
   static\js\core\WebSocketClient.js (1.2 KB)
   static\js\editor\BabylonToolbar.js (5.9 KB)
+  static\js\editor\CommandManager.js (2.0 KB)
   static\js\editor\InspectorPanel.js (2.8 KB)
   static\js\editor\Keyboard.js (1.6 KB)
   static\js\editor\SaveManager.js (4.7 KB)
-  static\js\editor.js (7.5 KB)
+  static\js\editor.js (7.7 KB)
   static\js\monitoring.js (8.2 KB)
   static\js\objects\BabylonMeshFactory.js (7.7 KB)
   static\js\portal.js (1.8 KB)
@@ -36,7 +39,7 @@
   templates\editor\includes\inspector.html (1.7 KB)
   templates\editor\includes\left_panel.html (1.9 KB)
   templates\editor\includes\scripts.html (0.5 KB)
-  templates\editor\includes\topbar.html (1.2 KB)
+  templates\editor\includes\topbar.html (1.5 KB)
   templates\editor\includes\viewport.html (1.2 KB)
   templates\editor\index.html (0.5 KB)
   templates\monitoring\includes\footer.html (0.1 KB)
@@ -1822,6 +1825,113 @@ function highlightActiveSidebar() {
 
 
 🟢 ============================================================================
+📍 ПУТЬ: static\js\commands\CreateCommand.js
+📄 ФАЙЛ: CreateCommand.js
+📊 РАЗМЕР: 1.2 KB | СТРОК: 41
+================================================================================
+
+// static/js/commands/CreateCommand.js
+// ==============================================================================
+// КОМАНДА СОЗДАНИЯ ОБЪЕКТА
+// ==============================================================================
+
+import * as BABYLON from '../core/BabylonBridge.js';
+
+export class CreateCommand {
+    constructor(om, geometry, method, params, color, position, sync) {
+        this.om = om;
+        this.geometry = geometry;
+        this.method = method;
+        this.params = params;
+        this.color = color;
+        this.position = position;
+        this.sync = sync;
+        this.createdMesh = null;
+        this.createdId = null;
+    }
+
+    execute() {
+        this.createdMesh = this.om.createGeometry(
+            this.geometry, this.method, this.params,
+            null, this.color, this.position
+        );
+        this.createdId = this.createdMesh?.metadata?.id;
+
+        if (this.sync && this.createdMesh) {
+            this.sync.sendCreate(this.createdMesh);
+        }
+    }
+
+    undo() {
+        if (this.createdId) {
+            this.om.removeObject(this.createdId);
+            if (this.sync) {
+                this.sync.sendDelete(this.createdId);
+            }
+        }
+    }
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\commands\DeleteCommand.js
+📄 ФАЙЛ: DeleteCommand.js
+📊 РАЗМЕР: 1.6 KB | СТРОК: 50
+================================================================================
+
+// static/js/commands/DeleteCommand.js
+// ==============================================================================
+// КОМАНДА УДАЛЕНИЯ ОБЪЕКТА
+// ==============================================================================
+
+import * as BABYLON from '../core/BabylonBridge.js';
+
+export class DeleteCommand {
+    constructor(om, mesh, sync) {
+        this.om = om;
+        this.mesh = mesh;
+        this.meshId = mesh?.metadata?.id;
+        this.sync = sync;
+        this.savedData = null;
+    }
+
+    execute() {
+        // Сохраняем данные перед удалением
+        if (this.mesh && !this.savedData) {
+            this.savedData = {
+                geometry: this.mesh.metadata?.geometry,
+                method: this.mesh.metadata?.method,
+                params: this.mesh.metadata?.params,
+                color: this.mesh.metadata?.color,
+                position: this.mesh.position.clone(),
+            };
+        }
+
+        this.om.removeObject(this.meshId);
+        if (this.sync) {
+            this.sync.sendDelete(this.meshId);
+        }
+    }
+
+    undo() {
+        if (this.savedData) {
+            const newMesh = this.om.createGeometry(
+                this.savedData.geometry,
+                this.savedData.method,
+                this.savedData.params,
+                this.meshId,
+                this.savedData.color,
+                this.savedData.position
+            );
+            if (this.sync && newMesh) {
+                this.sync.sendCreate(newMesh);
+            }
+        }
+    }
+}
+
+
+🟢 ============================================================================
 📍 ПУТЬ: static\js\core\BabylonBridge.js
 📄 ФАЙЛ: BabylonBridge.js
 📊 РАЗМЕР: 1.0 KB | СТРОК: 27
@@ -3063,6 +3173,86 @@ export class BabylonToolbar {
 
 
 🟢 ============================================================================
+📍 ПУТЬ: static\js\editor\CommandManager.js
+📄 ФАЙЛ: CommandManager.js
+📊 РАЗМЕР: 2.0 KB | СТРОК: 72
+================================================================================
+
+// static/js/editor/CommandManager.js
+// ==============================================================================
+// UNDO/REDO менеджер
+// ==============================================================================
+
+export class CommandManager {
+    constructor() {
+        this.history = [];
+        this.index = -1;
+    }
+
+    execute(command) {
+        // Обрезаем историю после текущей позиции
+        this.history = this.history.slice(0, this.index + 1);
+
+        // Выполняем команду
+        command.execute();
+
+        // Добавляем в историю
+        this.history.push(command);
+        this.index++;
+
+        this._updateUI();
+        console.log(`✅ Выполнено: ${command.constructor.name}, история: ${this.index + 1}/${this.history.length}`);
+    }
+
+    undo() {
+        if (this.index < 0) return false;
+
+        const command = this.history[this.index];
+        command.undo();
+        this.index--;
+
+        this._updateUI();
+        console.log(`↩️ Отменено: ${command.constructor.name}`);
+        return true;
+    }
+
+    redo() {
+        if (this.index + 1 >= this.history.length) return false;
+
+        this.index++;
+        const command = this.history[this.index];
+        command.execute();
+
+        this._updateUI();
+        console.log(`↪️ Повторено: ${command.constructor.name}`);
+        return true;
+    }
+
+    canUndo() {
+        return this.index >= 0;
+    }
+
+    canRedo() {
+        return this.index + 1 < this.history.length;
+    }
+
+    _updateUI() {
+        const undoBtn = document.getElementById('undo-btn');
+        const redoBtn = document.getElementById('redo-btn');
+
+        if (undoBtn) {
+            undoBtn.disabled = !this.canUndo();
+            undoBtn.style.opacity = this.canUndo() ? '1' : '0.5';
+        }
+        if (redoBtn) {
+            redoBtn.disabled = !this.canRedo();
+            redoBtn.style.opacity = this.canRedo() ? '1' : '0.5';
+        }
+    }
+}
+
+
+🟢 ============================================================================
 📍 ПУТЬ: static\js\editor\InspectorPanel.js
 📄 ФАЙЛ: InspectorPanel.js
 📊 РАЗМЕР: 2.8 KB | СТРОК: 58
@@ -3307,7 +3497,7 @@ export function createSaveManager({ om, mode, entityId, setStatus, updateChildre
 🟢 ============================================================================
 📍 ПУТЬ: static\js\editor.js
 📄 ФАЙЛ: editor.js
-📊 РАЗМЕР: 7.5 KB | СТРОК: 211
+📊 РАЗМЕР: 7.7 KB | СТРОК: 215
 ================================================================================
 
 // static/js/editor.js — ЕДИНЫЙ РЕДАКТОР ДЛЯ ВСЕХ РЕЖИМОВ
@@ -3320,6 +3510,10 @@ import { BabylonToolbar } from './editor/BabylonToolbar.js';
 import { createSaveManager } from './editor/SaveManager.js';
 import { createInspectorPanel } from './editor/InspectorPanel.js';
 import { initKeyboard } from './editor/Keyboard.js';
+// Создаём Undo/Redo менеджер
+import { CommandManager } from './editor/CommandManager.js';
+import { CreateCommand } from './commands/CreateCommand.js';
+import { DeleteCommand } from './commands/DeleteCommand.js';
 
 // ========== РЕЖИМ ==========
 const MODE = Config.entityType;   // 'chunk' | 'asset' | 'tool' | ...
@@ -4433,7 +4627,7 @@ if (localStorage.getItem('cor_token')) {
 🟢 ============================================================================
 📍 ПУТЬ: templates\editor\includes\topbar.html
 📄 ФАЙЛ: topbar.html
-📊 РАЗМЕР: 1.2 KB | СТРОК: 32
+📊 РАЗМЕР: 1.5 KB | СТРОК: 37
 ================================================================================
 
 <!-- TOP TOOLBAR -->
@@ -4447,6 +4641,11 @@ if (localStorage.getItem('cor_token')) {
   <div class="cor-toolbar__divider"></div>
 
   {% if mode == 'world' %}
+    <div class="cor-toolbar__group">
+      <button id="undo-btn" class="cor-btn cor-btn--toolbar" title="Отменить (Ctrl+Z)">↩️</button>
+      <button id="redo-btn" class="cor-btn cor-btn--toolbar" title="Повторить (Ctrl+Y)">↪️</button>
+    </div>
+    <div class="cor-toolbar__divider"></div>
     <button class="cor-btn cor-btn--toolbar" id="play-btn">▶</button>
     <button class="cor-btn cor-btn--toolbar" id="pause-btn" style="display:none;">⏸</button>
     <button class="cor-btn cor-btn--toolbar" id="stop-btn" style="display:none;">■</button>
