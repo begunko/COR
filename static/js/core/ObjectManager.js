@@ -27,6 +27,26 @@ export class ObjectManager {
     rotation = null,
     scale = null,
   ) {
+
+    // 🟢🟢🟢 ОТЛАДКА — ВСТАВИТЬ СЮДА 🟢🟢🟢
+    console.log('🔧🔧🔧 createGeometry ВЫЗВАН 🔧🔧🔧');
+    console.log('  📐 geometryName:', geometryName);
+    console.log('  🏷️ methodName:', methodName);
+    console.log('  📦 params (первые 500 символов):', JSON.stringify(params, null, 2).slice(0, 500));
+    if (position) {
+      console.log('  📍 position:', `x=${position.x}, y=${position.y}, z=${position.z}`);
+    }
+    if (rotation) {
+      console.log('  🔄 rotation:', `x=${rotation.x}, y=${rotation.y}, z=${rotation.z}`);
+    }
+    if (scale) {
+      console.log('  📏 scale:', `x=${scale.x}, y=${scale.y}, z=${scale.z}`);
+    }
+    console.log('  🆔 id:', id);
+    console.log('  🎨 color:', color);
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    // 🟢🟢🟢 КОНЕЦ ОТЛАДКИ 🟢🟢🟢
+
     const meshId = id || `${geometryName}-${Date.now()}`;
 
     // ===== СПЕЦИАЛЬНЫЙ СЛУЧАЙ: Empty (пустой контейнер) =====
@@ -57,8 +77,6 @@ export class ObjectManager {
         color,
       );
     }
-
-    // В createGeometry, после обработки Empty и Group, ДО проверки метода
 
     // ===== МАППИНГ ГЕОМЕТРИЙ НА ПРАВИЛЬНЫЕ МЕТОДЫ BABYLON =====
     const geometryMapping = {

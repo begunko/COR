@@ -1,212 +1,118 @@
-// static/js/editor/SaveManager.js
-// Автосохранение для всех режимов
-import * as BABYLON from "../core/BabylonBridge.js";
 /**
- * @param {Object} opts
- * @param {Object} opts.om - ObjectManager
- * @param {string} opts.mode - 'world' | 'asset' | 'tool'
- * @param {string} opts.entityId - UUID сущности
- * @param {Function} opts.setStatus - вывод в info-строку
- * @param {Function} opts.updateChildrenList - обновление списка children
+ * ============================================================================
+ * ФАЙЛ: static/js/editor/SaveManager.js
+ * ============================================================================
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. НЕ ЗНАЕТ про типы сущностей
+ * 2. Получает функции extractChildren и buildPayload извне
+ * 3. Только загрузка, сохранение, debounce
+ * ============================================================================
  */
-export function createSaveManager({
-  om,
-  mode,
-  entityId,
-  setStatus,
-  updateChildrenList,
-}) {
-  let saveTimer = null;
 
-  /** Запланировать автосохранение с debounce 2 сек */
+import { loadEntity, saveEntity } from '../api/entityApi.js';
+
+export function createSaveManager({ om, loadUrl, saveUrl, extractChildren, buildPayload, setStatus, updateChildrenList }) {
+  let saveTimer = null;
+  let isLoading = false;
+
   function scheduleSave() {
+    if (isLoading || !saveUrl) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => save(), 2000);
   }
 
-  /** Сохранить все объекты */
   async function save() {
-    // Мир сохраняется через WebSocket (RealtimeSync), здесь не трогаем
-    if (mode === "world") return;
-    if (!entityId) return;
+    if (isLoading) return;
 
-    const children = Object.values(om.allObjects).map((entry) => ({
-      name: entry.params?.name || "object",
-      geometry: entry.params?.geometry || "BoxGeometry",
-      color: entry.params?.color || "#ff6600",
-      position: [
-        +entry.mesh.position.x.toFixed(3),
-        +entry.mesh.position.y.toFixed(3),
-        +entry.mesh.position.z.toFixed(3),
-      ],
-      rotation: [
-        +entry.mesh.rotation.x.toFixed(3),
-        +entry.mesh.rotation.y.toFixed(3),
-        +entry.mesh.rotation.z.toFixed(3),
-      ],
-      scale: [
-        +entry.mesh.scaling.x.toFixed(3),
-        +entry.mesh.scaling.y.toFixed(3),
-        +entry.mesh.scaling.z.toFixed(3),
-      ],
-      roughness: entry.params?.roughness ?? 0.3,
-      metalness: entry.params?.metalness ?? 0.1,
+    const data = om.getAllObjectsData();
+    const children = Object.values(data).map(obj => ({
+      name: obj.params?.name || 'object',
+      geometry: obj.type || 'BoxGeometry',
+      color: obj.color,
+      position: [obj.position.x, obj.position.y, obj.position.z],
+      rotation: [obj.rotation.x, obj.rotation.y, obj.rotation.z],
+      scale: [obj.scale.x, obj.scale.y, obj.scale.z],
+      roughness: obj.params?.roughness ?? 0.3,
+      metalness: obj.params?.metalness ?? 0.1,
     }));
 
-    const payload = {
-      name: document.getElementById("entity-name")?.value || "Без имени",
-      description: document.getElementById("entity-desc")?.value || "",
-    };
+    const name = document.getElementById('entity-name')?.value || 'Без имени';
+    const description = document.getElementById('entity-desc')?.value || '';
+    const payload = buildPayload(name, description, children);
 
-    if (mode === "asset") payload.data = { children };
-    else if (mode === "tool")
-      payload.default_params = { geometry: "Group", children };
+    const result = await saveEntity(saveUrl, payload);
 
-    const API_URL =
-      mode === "asset"
-        ? `/api/v1/assets/${entityId}/`
-        : `/api/v1/tools/${entityId}/`;
-
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      setStatus(
-        data.status === "ok"
-          ? "💾 Сохранено"
-          : `❌ ${data.error || res.status}`,
-        data.status === "ok" ? "rgba(0,150,0,0.75)" : "rgba(200,0,0,0.75)",
-      );
-    } catch (err) {
-      console.error("Ошибка сохранения:", err);
+    if (result.status === 'ok') {
+      setStatus('💾 Сохранено');
+      setTimeout(() => setStatus('🟢 Готово'), 1500);
+    } else {
+      setStatus(`❌ ${result.error || 'Ошибка'}`);
     }
   }
 
-  /** Загрузить сущность */
   async function load() {
-    if (!entityId || mode === "world") return;
+    if (!loadUrl) return;
 
-    const API_URL =
-      mode === "asset"
-        ? `/api/v1/assets/${entityId}/`
-        : `/api/v1/tools/${entityId}/`;
+    isLoading = true;
+    setStatus('📂 Загрузка...');
 
     try {
-      const res = await fetch(API_URL);
-      const data = await res.json();
+      const entityData = await loadEntity(loadUrl);
+      if (!entityData) throw new Error('Нет данных');
 
-      document.getElementById("entity-name").value = data.name || "";
-      document.getElementById("entity-desc").value = data.description || "";
+      const nameInput = document.getElementById('entity-name');
+      const descInput = document.getElementById('entity-desc');
+      if (nameInput) nameInput.value = entityData.name || '';
+      if (descInput) descInput.value = entityData.description || '';
 
-      // Получаем список детей из правильного места
-      let childrenSource = [];
-      if (mode === "asset") {
-        childrenSource = data.data?.children || [];
-      } else {
-        const params = data.default_params || {};
-        if (params.geometry === "Group" && params.children) {
-          childrenSource = params.children;
-        } else if (params.geometry) {
-          childrenSource = [params];
-        }
+      for (const id of Object.keys(om.allObjects)) {
+        om.removeObject(id);
       }
 
-      // === ИСПРАВЛЕННЫЙ ЦИКЛ — СОХРАНЯЕМ ОРИГИНАЛЬНЫЕ КООРДИНАТЫ ===
-      childrenSource.forEach((child) => {
-        const geometry = child.geometry || "BoxGeometry";
-        const method = `Create${geometry.replace("Geometry", "")}`;
-
-        // Собираем параметры
-        const params = {
-          geometry: geometry,
-          color: child.color || "#ff6600",
-          ...child,
-          position: undefined,
-          rotation: undefined,
-          scale: undefined,
-        };
-
-        // ===== ВАЖНО: ТОЧНО СОХРАНЯЕМ ПОЗИЦИЮ ИЗ JSON =====
-        let positionVec = null;
-        if (child.position) {
-          if (Array.isArray(child.position)) {
-            // Сохраняем ВСЕ координаты как есть, без подмены Y!
-            positionVec = new BABYLON.Vector3(
-              child.position[0] || 0,
-              child.position[1] || 0, // ← Теперь НЕ затираем 0.5!
-              child.position[2] || 0,
-            );
-          } else if (child.position.x !== undefined) {
-            positionVec = new BABYLON.Vector3(
-              child.position.x,
-              child.position.y || 0,
-              child.position.z,
-            );
-          }
-        }
-
-        // Если позиция НЕ задана в JSON — ставим в (0,0,0), а НЕ рандом!
-        if (!positionVec) {
-          positionVec = new BABYLON.Vector3(0, 0, 0);
-        }
-
-        // Создаём объект
-        const mesh = om.createGeometry(
-          geometry,
-          method,
-          params,
-          null,
-          child.color,
-          positionVec, // ← Передаём правильную позицию!
-        );
-
-        // Применяем поворот (если есть)
-        if (mesh && child.rotation) {
-          if (Array.isArray(child.rotation)) {
-            mesh.rotation.set(
-              child.rotation[0] || 0,
-              child.rotation[1] || 0,
-              child.rotation[2] || 0,
-            );
-          } else {
-            mesh.rotation.set(
-              child.rotation.x || 0,
-              child.rotation.y || 0,
-              child.rotation.z || 0,
-            );
-          }
-        }
-
-        // Применяем масштаб (если есть)
-        if (mesh && child.scale) {
-          if (Array.isArray(child.scale)) {
-            mesh.scaling.set(
-              child.scale[0] || 1,
-              child.scale[1] || 1,
-              child.scale[2] || 1,
-            );
-          } else {
-            mesh.scaling.set(
-              child.scale.x || 1,
-              child.scale.y || 1,
-              child.scale.z || 1,
-            );
-          }
-        }
-
-        if (mesh && updateChildrenList) {
-          updateChildrenList();
-        }
+      const children = extractChildren(entityData);
+      children.forEach((child, index) => {
+        const objData = childToObjectData(child, index);
+        om.createFromData(`obj_${index}`, objData);
       });
 
-      setStatus(`📂 ${data.name}`);
+      setStatus(`📂 ${entityData.name || 'Загружено'}`);
+      if (updateChildrenList) updateChildrenList();
     } catch (err) {
-      console.error("❌ Ошибка загрузки:", err);
-      setStatus("⚠️ Не загружен");
+      console.error(err);
+      setStatus('⚠️ Не загружен');
+    } finally {
+      isLoading = false;
     }
+  }
+
+  function childToObjectData(child, index) {
+    const getPos = (p) => {
+      if (!p) return { x: 0, y: 0, z: 0 };
+      if (Array.isArray(p)) return { x: p[0] || 0, y: p[1] || 0, z: p[2] || 0 };
+      return { x: p.x || 0, y: p.y || 0, z: p.z || 0 };
+    };
+
+    const getRot = (r) => {
+      if (!r) return { x: 0, y: 0, z: 0 };
+      if (Array.isArray(r)) return { x: r[0] || 0, y: r[1] || 0, z: r[2] || 0 };
+      return { x: r.x || 0, y: r.y || 0, z: r.z || 0 };
+    };
+
+    const getScale = (s) => {
+      if (!s) return { x: 1, y: 1, z: 1 };
+      if (Array.isArray(s)) return { x: s[0] || 1, y: s[1] || 1, z: s[2] || 1 };
+      return { x: s.x || 1, y: s.y || 1, z: s.z || 1 };
+    };
+
+    return {
+      position: getPos(child.position),
+      rotation: getRot(child.rotation),
+      scale: getScale(child.scale),
+      params: child,
+      color: child.color || '#ff6600',
+      type: child.geometry || 'BoxGeometry',
+    };
   }
 
   return { scheduleSave, save, load };

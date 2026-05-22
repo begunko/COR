@@ -1,72 +1,2687 @@
 ================================================================================
 ПРОЕКТ: COR (Бэкенд)
-Дата создания отчёта: 2026-05-18 00:32:17
+Дата создания отчёта: 2026-05-20 06:04:34
 Режим сбора: backend
 Исключено файлов: 13
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
-  README.md (11.7 KB)
-  ROADMAP.md (10.6 KB)
-  ai_create_asset.py (5.5 KB)
-  ai_create_asset_fixed.py (9.4 KB)
-  ai_fill_chunk.py (5.7 KB)
-  ai_mass_asset_generator.py (10.7 KB)
-  ai_mass_asset_generator_advanced.py (10.5 KB)
-  assets/admin.py (1.9 KB)
-  assets/apps.py (0.2 KB)
-  assets/models.py (3.1 KB)
-  assets/tests.py (0.1 KB)
-  assets/urls.py (0.3 KB)
-  assets/views.py (2.2 KB)
-  check_chunk.py (2.7 KB)
-  cor/asgi.py (0.5 KB)
-  cor/consumers.py (9.4 KB)
-  cor/routing.py (0.4 KB)
-  cor/settings.py (3.0 KB)
-  cor/urls.py (0.9 KB)
-  cor/wsgi.py (0.2 KB)
-  devapp/apps.py (0.2 KB)
+  ai_create_asset.py (5.7 KB)
+  ai_create_asset_fixed.py (9.7 KB)
+  ai_fill_chunk.py (5.8 KB)
+  ai_mass_asset_generator.py (11.0 KB)
+  ai_mass_asset_generator_advanced.py (10.8 KB)
+  assets\admin.py (1.9 KB)
+  assets\apps.py (0.2 KB)
+  assets\models.py (3.1 KB)
+  assets\tests.py (0.1 KB)
+  assets\urls.py (0.3 KB)
+  assets\views.py (2.2 KB)
+  check_chunk.py (2.8 KB)
+  cor\asgi.py (0.5 KB)
+  cor\consumers.py (9.4 KB)
+  cor\routing.py (0.4 KB)
+  cor\settings.py (3.1 KB)
+  cor\urls.py (0.9 KB)
+  cor\wsgi.py (0.2 KB)
+  devapp\apps.py (0.2 KB)
   do.py (0.4 KB)
-  editor/apps.py (0.2 KB)
-  editor/urls.py (0.3 KB)
-  editor/views.py (0.6 KB)
+  editor\apps.py (0.2 KB)
+  editor\urls.py (0.4 KB)
+  editor\views.py (0.6 KB)
   manage.py (0.6 KB)
-  monitoring/apps.py (0.2 KB)
-  monitoring/urls.py (0.2 KB)
-  monitoring/views.py (5.9 KB)
-  projects/admin.py (1.2 KB)
-  projects/apps.py (0.1 KB)
-  projects/models.py (1.9 KB)
-  projects/tests.py (0.1 KB)
-  projects/views.py (0.1 KB)
+  monitoring\apps.py (0.2 KB)
+  monitoring\urls.py (0.2 KB)
+  monitoring\views.py (5.9 KB)
+  projects\admin.py (1.2 KB)
+  projects\apps.py (0.1 KB)
+  projects\models.py (1.9 KB)
+  projects\tests.py (0.1 KB)
+  projects\views.py (0.1 KB)
+  README.md (11.7 KB)
   requirements.txt (0.4 KB)
-  scenes/admin.py (8.1 KB)
-  scenes/apps.py (0.1 KB)
-  scenes/models/__init__.py (1.1 KB)
-  scenes/models/chunk.py (10.0 KB)
-  scenes/models/world.py (4.8 KB)
-  scenes/models/world_object.py (5.8 KB)
-  scenes/tests.py (0.1 KB)
-  scenes/urls.py (0.3 KB)
-  scenes/views.py (6.7 KB)
-  tools/admin.py (8.1 KB)
-  tools/apps.py (0.2 KB)
-  tools/models.py (12.6 KB)
-  tools/tests.py (0.1 KB)
-  tools/urls.py (0.3 KB)
-  tools/views.py (4.6 KB)
-  users/admin.py (2.1 KB)
-  users/apps.py (0.1 KB)
-  users/models.py (4.0 KB)
-  users/tests.py (0.1 KB)
-  users/urls.py (0.3 KB)
-  users/views.py (0.1 KB)
+  ROADMAP.md (10.6 KB)
+  scenes\admin.py (8.1 KB)
+  scenes\apps.py (0.1 KB)
+  scenes\models\__init__.py (1.1 KB)
+  scenes\models\chunk.py (10.0 KB)
+  scenes\models\world.py (4.8 KB)
+  scenes\models\world_object.py (5.8 KB)
+  scenes\tests.py (0.1 KB)
+  scenes\urls.py (0.3 KB)
+  scenes\views.py (6.7 KB)
+  tools\admin.py (8.1 KB)
+  tools\apps.py (0.2 KB)
+  tools\models.py (12.6 KB)
+  tools\tests.py (0.1 KB)
+  tools\urls.py (0.3 KB)
+  tools\views.py (4.6 KB)
+  users\admin.py (2.1 KB)
+  users\apps.py (0.1 KB)
+  users\models.py (4.0 KB)
+  users\tests.py (0.1 KB)
+  users\urls.py (0.3 KB)
+  users\views.py (0.1 KB)
 
 ================================================================================
 📄 ИСХОДНЫЙ КОД
 ================================================================================
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_create_asset.py
+📄 ФАЙЛ: ai_create_asset.py
+📊 РАЗМЕР: 5.7 KB | СТРОК: 171
+================================================================================
+
+# ai_create_asset.py (исправленная версия)
+import os
+import django
+import json
+import uuid
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+django.setup()
+
+from assets.models import Asset
+from users.models import User  # ← исправлено: users.User вместо django User
+import ollama
+
+
+def generate_asset_with_ai(name, description, theme="gothic cemetery"):
+    """Генерирует ассет через AI"""
+
+    prompt = f"""
+Ты создаёшь 3D-ассет для игры в формате JSON.
+Название ассета: "{name}"
+Описание: "{description}"
+Тема: {theme}
+
+Создай JSON ассета в формате:
+{{
+    "name": "{name}",
+    "description": "{description}",
+    "tags": ["тег1", "тег2", "тег3"],
+    "data": {{
+        "children": [
+            {{
+                "name": "часть_1",
+                "geometry": "BoxGeometry|SphereGeometry|CylinderGeometry",
+                "color": "#HEX",
+                "position": [x, y, z],
+                "rotation": [rx, ry, rz],
+                "scale": [sx, sy, sz],
+                "roughness": 0.5,
+                "metalness": 0.1
+            }}
+        ]
+    }}
+}}
+
+Создай ассет из 5-15 примитивов, который выглядит как {theme}.
+Верни ТОЛЬКО JSON, без пояснений.
+"""
+
+    print(f"🤖 Генерирую ассет '{name}'...")
+
+    response = ollama.generate(
+        model="qwen2.5:14b", prompt=prompt, options={"temperature": 0.7}
+    )
+
+    text = response["response"].strip()
+
+    # Извлекаем JSON
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    return json.loads(text)
+
+
+def create_asset_from_ai(name, description, user_email=None, theme="gothic cemetery"):
+    """Создаёт ассет в базе данных"""
+
+    # Получаем пользователя
+    user = None
+    if user_email:
+        try:
+            user = User.objects.get(email=user_email)  # ← теперь работает
+        except User.DoesNotExist:
+            print(f"⚠️ Пользователь {user_email} не найден, создаём без владельца")
+
+    # Генерируем содержимое
+    asset_data = generate_asset_with_ai(name, description, theme)
+
+    # Создаём ассет
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", name),
+        description=asset_data.get("description", description),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", [theme]),
+        created_by=user,
+        is_active=True,
+    )
+
+    # Подсчитываем количество детей
+    children_count = len(asset.data.get("children", []))
+
+    print(f"\n✅ Ассет создан!")
+    print(f"   ID: {asset.id}")
+    print(f"   Имя: {asset.name}")
+    print(f"   Элементов: {children_count}")
+    print(f"   Ссылка: http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+# Простая функция для быстрого теста без ввода
+def quick_create_asset(theme="grave"):
+    """Быстрое создание ассета без вопросов"""
+    themes = {
+        "grave": (
+            "Кладбищенское надгробие",
+            "Старое надгробие с крестом и мхом",
+            "каменное надгробие с крестом",
+        ),
+        "tree": (
+            "Мёртвое дерево",
+            "Сухое дерево с кривыми ветвями",
+            "мёртвое дерево с корнями",
+        ),
+        "angel": (
+            "Статуя ангела",
+            "Мраморный ангел на постаменте",
+            "статуя ангела скорби",
+        ),
+        "candle": (
+            "Старинный подсвечник",
+            "Кованый подсвечник со свечой",
+            "подсвечник со свечой",
+        ),
+        "gate": (
+            "Кованые ворота",
+            "Готические кованые ворота с орнаментом",
+            "кованые ворота",
+        ),
+        "tomb": (
+            "Семейный склеп",
+            "Каменный склеп с колоннами и крестом",
+            "склеп с колоннами",
+        ),
+    }
+
+    name, description, theme_desc = themes.get(theme, themes["grave"])
+
+    return create_asset_from_ai(
+        name=name,
+        description=description,
+        user_email=None,  # создаём без владельца
+        theme=theme_desc,
+    )
+
+
+if __name__ == "__main__":
+    import sys
+
+    print("🎨 Создание ассета через AI")
+    print("1 - Быстрое создание (надгробие)")
+    print("2 - Ангел")
+    print("3 - Кованые ворота")
+    print("4 - Склеп")
+    print("5 - Своя тема")
+
+    choice = input("\nВыбери (1-5): ").strip()
+
+    if choice == "1":
+        quick_create_asset("grave")
+    elif choice == "2":
+        quick_create_asset("angel")
+    elif choice == "3":
+        quick_create_asset("gate")
+    elif choice == "4":
+        quick_create_asset("tomb")
+    else:
+        theme_key = input("Тема (grave/tree/angel/candle/gate/tomb): ").strip()
+        quick_create_asset(theme_key)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_create_asset_fixed.py
+📄 ФАЙЛ: ai_create_asset_fixed.py
+📊 РАЗМЕР: 9.7 KB | СТРОК: 287
+================================================================================
+
+#!/usr/bin/env python
+# ai_create_asset_fixed.py - Исправленная версия
+
+import os
+import sys
+import json
+import uuid
+import re
+
+sys.path.append("C:\\Dev\\COR")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+import django
+
+django.setup()
+
+from assets.models import Asset
+from users.models import User
+import ollama
+
+
+def extract_json(text):
+    """Надёжное извлечение JSON из текста"""
+    # Убираем markdown-обёртку
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    # Ищем полный JSON объект { ... } с учётом вложенности
+    brace_count = 0
+    start = -1
+
+    for i, char in enumerate(text):
+        if char == "{":
+            if brace_count == 0:
+                start = i
+            brace_count += 1
+        elif char == "}":
+            brace_count -= 1
+            if brace_count == 0 and start != -1:
+                return text[start : i + 1]
+
+    # Если не нашли объект, ищем массив
+    start = text.find("[")
+    if start != -1:
+        end = text.rfind("]")
+        if end != -1:
+            return text[start : end + 1]
+
+    return text.strip()
+
+
+def generate_asset_with_ai(name, description, theme="кладбище готика"):
+    """Генерирует ассет через AI"""
+
+    prompt = f"""
+Ты создаёшь 3D-ассет для игры в жанре тёмное фэнтези/готика.
+Название: "{name}"
+Описание: "{description}"
+Тема: {theme}
+
+Создай JSON в ТОЧНО таком формате (замени ... на свои значения, НО сохрани структуру):
+{{
+    "name": "{name}",
+    "description": "{description}",
+    "tags": ["готика", "кладбище"],
+    "data": {{
+        "children": [
+            {{
+                "name": "основание",
+                "geometry": "BoxGeometry",
+                "color": "#4a4a4a",
+                "position": [0, 0, 0],
+                "rotation": [0, 0, 0],
+                "scale": [0.8, 0.1, 0.8]
+            }},
+            {{
+                "name": "вертикаль",
+                "geometry": "BoxGeometry", 
+                "color": "#5a5a5a",
+                "position": [0, 0.5, 0],
+                "rotation": [0, 0, 0],
+                "scale": [0.2, 0.8, 0.2]
+            }},
+            {{
+                "name": "верхушка",
+                "geometry": "SphereGeometry",
+                "color": "#6a6a6a",
+                "position": [0, 0.95, 0],
+                "rotation": [0, 0, 0],
+                "scale": [0.25, 0.15, 0.25]
+            }}
+        ]
+    }}
+}}
+
+Верни ТОЛЬКО JSON объект, начинающийся с {{ и заканчивающийся }}. Никакого текста до или после JSON.
+"""
+
+    print(f"🤖 Генерирую ассет '{name}'...")
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={
+                "temperature": 0.5,  # уменьшаем креативность для стабильности
+                "num_predict": 1500,
+            },
+        )
+
+        text = response["response"].strip()
+        print(f"📝 Ответ AI (первые 300 символов):\n{text[:300]}...")
+
+        # Извлекаем JSON
+        json_text = extract_json(text)
+        print(f"🔍 Извлечён JSON (первые 200 символов):\n{json_text[:200]}...")
+
+        # Пробуем распарсить
+        data = json.loads(json_text)
+
+        # Проверяем структуру
+        if "data" not in data:
+            data["data"] = {"children": []}
+        if "children" not in data["data"]:
+            data["data"]["children"] = []
+
+        # Убеждаемся, что name правильный
+        if data.get("name") != name:
+            data["name"] = name
+
+        # Подсчитываем детей
+        children_count = len(data["data"]["children"])
+        print(f"📊 В ассете {children_count} элементов")
+
+        return data
+
+    except json.JSONDecodeError as e:
+        print(f"❌ Ошибка парсинга JSON: {e}")
+        print(f"📄 Проблемный текст:\n{text[:500]}")
+
+        # Возвращаем шаблонный ассет
+        return {
+            "name": name,
+            "description": description,
+            "tags": ["готика", "кладбище", "ai-fallback"],
+            "data": {
+                "children": [
+                    {
+                        "name": "надгробие",
+                        "geometry": "BoxGeometry",
+                        "color": "#5a5a5a",
+                        "position": [0, 0.5, 0],
+                        "rotation": [0, 0, 0],
+                        "scale": [0.6, 0.8, 0.15],
+                    },
+                    {
+                        "name": "крест",
+                        "geometry": "CylinderGeometry",
+                        "color": "#4a4a4a",
+                        "position": [0, 1.0, 0.05],
+                        "rotation": [0, 0, 0],
+                        "scale": [0.08, 0.8, 0.08],
+                    },
+                ]
+            },
+        }
+    except Exception as e:
+        print(f"❌ Другая ошибка: {e}")
+        raise
+
+
+def create_asset_from_ai(name, description, user_email=None, theme="кладбище готика"):
+    """Создаёт ассет в базе данных"""
+
+    # Получаем пользователя
+    user = None
+    if user_email:
+        try:
+            user = User.objects.get(email=user_email)
+        except User.DoesNotExist:
+            print(f"⚠️ Пользователь {user_email} не найден")
+
+    # Генерируем содержимое
+    asset_data = generate_asset_with_ai(name, description, theme)
+
+    # Создаём ассет
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", name),
+        description=asset_data.get("description", description),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", ["готика", "кладбище"]),
+        created_by=user,
+        is_active=True,
+    )
+
+    # Подсчитываем количество детей
+    children_count = len(asset.data.get("children", []))
+
+    print(f"\n✅ Ассет создан!")
+    print(f"   ID: {asset.id}")
+    print(f"   Имя: {asset.name}")
+    print(f"   Элементов: {children_count}")
+    print(f"   Ссылка: http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+# Готовые шаблоны
+GRAVEYARD_ASSETS = {
+    "tombstone": {
+        "name": "Старое надгробие",
+        "description": "Каменное надгробие с трещинами и мхом",
+        "theme": "готическое надгробие, камень",
+    },
+    "cross": {
+        "name": "Кованый крест",
+        "description": "Чёрный кованый крест с ржавчиной",
+        "theme": "кладбищенский кованый крест",
+    },
+    "angel": {
+        "name": "Скорбящий ангел",
+        "description": "Каменная статуя ангела на постаменте",
+        "theme": "ангел на могиле, каменная статуя",
+    },
+    "crypt": {
+        "name": "Семейный склеп",
+        "description": "Небольшой каменный склеп с крестом",
+        "theme": "каменный склеп, фамильная усыпальница",
+    },
+    "gate": {
+        "name": "Кованые ворота",
+        "description": "Чёрные кованые ворота с пиками",
+        "theme": "кованые ворота, кладбищенские ворота",
+    },
+    "lantern": {
+        "name": "Кладбищенский фонарь",
+        "description": "Старый чугунный фонарь с тусклым светом",
+        "theme": "чугунный фонарь, освещение кладбища",
+    },
+}
+
+
+def quick_create(asset_key):
+    """Быстрое создание ассета по ключу"""
+    if asset_key not in GRAVEYARD_ASSETS:
+        print(f"❌ Неизвестный тип: {asset_key}")
+        print(f"Доступно: {', '.join(GRAVEYARD_ASSETS.keys())}")
+        return
+
+    asset_info = GRAVEYARD_ASSETS[asset_key]
+    return create_asset_from_ai(
+        name=asset_info["name"],
+        description=asset_info["description"],
+        user_email=None,
+        theme=asset_info["theme"],
+    )
+
+
+if __name__ == "__main__":
+    print("🎨 Создание кладбищенских ассетов через AI")
+    print("\nДоступные типы:")
+    for key, info in GRAVEYARD_ASSETS.items():
+        print(f"   {key}: {info['name']}")
+
+    print("\n1 - Надгробие")
+    print("2 - Крест")
+    print("3 - Ангел")
+    print("4 - Склеп")
+    print("5 - Ворота")
+    print("6 - Фонарь")
+
+    choice = input("\nВыбери (1-6): ").strip()
+
+    mapping = {
+        "1": "tombstone",
+        "2": "cross",
+        "3": "angel",
+        "4": "crypt",
+        "5": "gate",
+        "6": "lantern",
+    }
+
+    asset_key = mapping.get(choice, "tombstone")
+    quick_create(asset_key)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_fill_chunk.py
+📄 ФАЙЛ: ai_fill_chunk.py
+📊 РАЗМЕР: 5.8 KB | СТРОК: 158
+================================================================================
+
+# ai_fill_chunk.py
+import os
+import django
+import json
+
+# Настройка Django
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+django.setup()
+
+from scenes.models import Chunk, WorldObject, World
+import ollama
+
+
+def generate_objects_for_chunk(chunk):
+    """Генерирует объекты для чанка через AI"""
+
+    # Формируем запрос к нейросети
+    prompt = f"""
+Ты генератор 3D-объектов для игры. Чанк имеет координаты: Q={chunk.grid_q}, R={chunk.grid_r}, Y={chunk.grid_y}.
+
+Создай 5-10 объектов для кладбищенского/готического чанка. Объекты должны быть подходящими для темы "кладбище, некрополь, готика".
+
+Верни ТОЛЬКО JSON массив объектов. Формат каждого объекта:
+{{
+    "name": "название_объекта",
+    "geometry": "BoxGeometry|SphereGeometry|CylinderGeometry",
+    "color": "#HEX",
+    "position": [x, y, z],
+    "scale": [sx, sy, sz]
+}}
+
+Позиции x и z должны быть в пределах от -15 до 15.
+y должен быть 0 (на земле).
+Разнообразь цвета и размеры.
+
+Примеры объектов:
+- Надгробие: {{"name": "tombstone", "geometry": "BoxGeometry", "color": "#808080", "position": [2,0,3], "scale": [0.6,0.8,0.15]}}
+- Крест: {{"name": "cross", "geometry": "CylinderGeometry", "color": "#4a4a4a", "position": [-3,0,1], "scale": [0.08,1.2,0.08]}}
+- Дерево: {{"name": "dead_tree", "geometry": "CylinderGeometry", "color": "#2a1a0a", "position": [5,0,-2], "scale": [0.2,1.5,0.2]}}
+
+Создай разнообразные объекты, подходящие для кладбища.
+"""
+
+    print(
+        f"🤖 Запрашиваю AI для чанка ({chunk.grid_q}, {chunk.grid_r}, {chunk.grid_y})..."
+    )
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={"temperature": 0.8},  # повышаем креативность
+        )
+
+        # Пробуем распарсить JSON
+        text = response["response"].strip()
+
+        # Ищем JSON в ответе (может быть обёрнут в ```json ... ```)
+        if "```json" in text:
+            text = text.split("```json")[1].split("```")[0]
+        elif "```" in text:
+            text = text.split("```")[1].split("```")[0]
+
+        objects = json.loads(text)
+
+        # Если вернулся не список, а объект с полем objects
+        if isinstance(objects, dict) and "objects" in objects:
+            objects = objects["objects"]
+
+        return objects
+    except Exception as e:
+        print(f"❌ Ошибка: {e}")
+        print(f"Ответ AI: {response['response'][:200]}...")
+        return []
+
+
+def fill_chunk(chunk_id):
+    """Заполняет чанк объектами"""
+
+    # Получаем чанк
+    try:
+        chunk = Chunk.objects.get(id=chunk_id)
+    except Chunk.DoesNotExist:
+        print(f"❌ Чанк {chunk_id} не найден")
+        return
+
+    print(f"📦 Чанк: ({chunk.grid_q}, {chunk.grid_r}, {chunk.grid_y})")
+    print(f"🌍 Мир: {chunk.world.name if chunk.world else 'Нет мира'}")
+
+    # Генерируем объекты
+    objects = generate_objects_for_chunk(chunk)
+
+    if not objects:
+        print("❌ Не удалось сгенерировать объекты")
+        return
+
+    print(f"✅ Сгенерировано {len(objects)} объектов")
+
+    # Сохраняем объекты
+    created = 0
+    for obj_data in objects:
+        try:
+            # Проверяем обязательные поля
+            name = obj_data.get("name", "ai_object")
+            geometry = obj_data.get("geometry", "BoxGeometry")
+            color = obj_data.get("color", "#808080")
+            pos = obj_data.get("position", [0, 0, 0])
+            scale = obj_data.get("scale", [1, 1, 1])
+
+            # Создаём объект
+            world_obj = WorldObject.objects.create(
+                world=chunk.world,
+                chunk_q=chunk.grid_q,
+                chunk_r=chunk.grid_r,
+                chunk_y=chunk.grid_y,
+                name=name,
+                object_type="mesh",
+                position_x=float(pos[0]),
+                position_y=float(pos[1]),
+                position_z=float(pos[2]),
+                scale_x=float(scale[0]),
+                scale_y=float(scale[1]),
+                scale_z=float(scale[2]),
+                properties={
+                    "geometry": geometry,
+                    "color": color,
+                    "ai_generated": True,
+                    "chunk_coords": {
+                        "q": chunk.grid_q,
+                        "r": chunk.grid_r,
+                        "y": chunk.grid_y,
+                    },
+                },
+            )
+            created += 1
+            print(f"   ✅ {name} на ({pos[0]}, {pos[1]}, {pos[2]})")
+        except Exception as e:
+            print(f"   ❌ Ошибка создания объекта: {e}")
+
+    # Обновляем статус чанка
+    chunk.chunk_type = "full"
+    chunk.save(update_fields=["chunk_type"])
+
+    print(f"\n🎉 Готово! Создано {created} объектов в чанке")
+    return created
+
+
+if __name__ == "__main__":
+    import sys
+
+    # ID чанка из ссылки
+    chunk_id = "a9603ca8-e393-4299-9633-77700b9fe424"
+
+    if len(sys.argv) > 1:
+        chunk_id = sys.argv[1]
+
+    print(f"🚀 Запуск заполнения чанка {chunk_id}...")
+    fill_chunk(chunk_id)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_mass_asset_generator.py
+📄 ФАЙЛ: ai_mass_asset_generator.py
+📊 РАЗМЕР: 11.0 KB | СТРОК: 260
+================================================================================
+
+#!/usr/bin/env python
+# ai_mass_asset_generator.py - Генератор сложных ассетов на всю ночь
+
+import os
+import sys
+import json
+import uuid
+import time
+import random
+from datetime import datetime
+
+sys.path.append("C:\\Dev\\COR")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+import django
+
+django.setup()
+
+from assets.models import Asset
+from users.models import User
+import ollama
+
+# Список эпичных тем для генерации
+EPIC_THEMES = [
+    # Кладбищенские
+    "Монументальный готический склеп с колоннами и витражами",
+    "Статуя архангела Михаила с мечом и щитом",
+    "Кельтский крест со спиральными узорами",
+    "Мавзолей семьи с мраморными львами",
+    "Чугунная часовня с остроконечным шпилем",
+    # Фэнтези
+    "Древний храм с рунами и статуями",
+    "Магический алтарь с кристаллами",
+    "Трон из костей дракона",
+    "Портал в другой мир с рунами",
+    "Лесной алтарь друидов",
+    # Средневековые
+    "Рыцарский доспех на постаменте",
+    "Средневековый колодец с цепью",
+    "Кузнечная наковальня с инструментами",
+    "Осадная катапульта",
+    "Королевский трон из тёмного дерева",
+    # Мрачные/Хоррор
+    "Виселица с петлёй",
+    "Алтарь жертвоприношений с черепами",
+    "Заточенный в цепях скелет",
+    "Гигантский паук из чёрного металла",
+    "Книга заклинаний на аналое",
+]
+
+# Список стилей
+STYLES = [
+    "готический",
+    "мрачный",
+    "величественный",
+    "жуткий",
+    "эпический",
+    "детализированный",
+    "реалистичный",
+    "фэнтезийный",
+]
+
+
+def extract_json(text):
+    """Надёжное извлечение JSON"""
+    # Убираем markdown
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    # Ищем полный JSON объект
+    brace_count = 0
+    start = -1
+    for i, char in enumerate(text):
+        if char == "{":
+            if brace_count == 0:
+                start = i
+            brace_count += 1
+        elif char == "}":
+            brace_count -= 1
+            if brace_count == 0 and start != -1:
+                return text[start : i + 1]
+    return text.strip()
+
+
+def generate_complex_asset(theme, style):
+    """Генерирует сложный ассет с 15-30 примитивами"""
+
+    prompt = f"""
+Ты мастер 3D-моделирования. Создай ОЧЕНЬ ДЕТАЛИЗИРОВАННЫЙ ассет для игры.
+Тема: {theme}
+Стиль: {style}
+
+ТРЕБОВАНИЯ:
+- Используй 15-30 примитивов (BoxGeometry, SphereGeometry, CylinderGeometry, TorusGeometry)
+- Создай сложную композицию с мелкими деталями
+- Добавь текстуры через roughness (0.2-0.9) и metalness (0-0.9)
+- Цвета должны быть мрачными: #1a1a1a, #2a2a2a, #3a3a3a, #4a4a4a, #8B4513, #5a3a2a
+- Добавь элементы: трещины, сколы, паутину, мох, ржавчину
+- Используй разные геометрии: колонны, арки, шипы, цепи, свечи, черепа, крылья
+
+Пример сложного ассета (часовня):
+{{
+    "name": "Готическая часовня",
+    "description": "Мрачная часовня с остроконечными башнями",
+    "tags": ["готика", "часовня", "детализированный"],
+    "data": {{
+        "children": [
+            {{"name": "фундамент", "geometry": "BoxGeometry", "color": "#3a3a3a", "position": [0,0,0], "scale": [3,0.2,2.5]}},
+            {{"name": "стены", "geometry": "BoxGeometry", "color": "#4a4a4a", "position": [0,1.5,0], "scale": [2.5,2.8,2]}},
+            {{"name": "крыша_левая", "geometry": "CylinderGeometry", "color": "#2a2a2a", "position": [-0.8,3,0.8], "rotation": [0,0,0.5], "scale": [0.6,1.2,0.6]}},
+            {{"name": "крыша_правая", "geometry": "CylinderGeometry", "color": "#2a2a2a", "position": [0.8,3,-0.8], "rotation": [0,0,-0.5], "scale": [0.6,1.2,0.6]}},
+            {{"name": "шпиль_центр", "geometry": "CylinderGeometry", "color": "#1a1a1a", "position": [0,3.5,0], "scale": [0.15,2,0.15]}},
+            {{"name": "крест", "geometry": "Group", "children": [
+                {{"name": "верт", "geometry": "BoxGeometry", "color": "#666", "scale": [0.05,0.4,0.05]}},
+                {{"name": "гориз", "geometry": "BoxGeometry", "color": "#666", "position": [0,0.2,0], "scale": [0.25,0.05,0.05]}}
+            ], "position": [0,4.5,0]}},
+            {{"name": "окно_витраж", "geometry": "BoxGeometry", "color": "#2a1a4a", "position": [0,2.5,1.1], "scale": [1,1.2,0.05], "material": {{"emissive": "#4a2a6a", "opacity": 0.5}}}},
+            {{"name": "колонна_левая", "geometry": "CylinderGeometry", "color": "#555", "position": [-1.1,1.5,1.1], "scale": [0.12,2.5,0.12]}},
+            {{"name": "колонна_правая", "geometry": "CylinderGeometry", "color": "#555", "position": [1.1,1.5,1.1], "scale": [0.12,2.5,0.12]}},
+            {{"name": "арка", "geometry": "TorusGeometry", "color": "#444", "position": [0,2.8,1.1], "rotation": [0,0,1.57], "scale": [0.6,0.08,0.6]}},
+            {{"name": "горгулья_левая", "geometry": "Group", "children": [
+                {{"name": "тело", "geometry": "SphereGeometry", "color": "#333", "scale": [0.08,0.06,0.1]}},
+                {{"name": "крыло", "geometry": "BoxGeometry", "color": "#333", "rotation": [0.3,0.5,0], "scale": [0.12,0.03,0.06]}}
+            ], "position": [-1.2,2.8,1.2]}},
+            {{"name": "свеча_левая", "geometry": "CylinderGeometry", "color": "#8B4513", "position": [-0.4,0.8,0.8], "scale": [0.05,0.2,0.05]}},
+            {{"name": "свеча_свет", "geometry": "PointLight", "color": "#ffaa44", "position": [-0.4,0.9,0.8], "intensity": 0.8}},
+            {{"name": "мох_угол", "geometry": "SphereGeometry", "color": "#2a4a1a", "position": [1,0.2,1], "scale": [0.15,0.05,0.1], "material": {{"roughness": 0.9}}}}
+        ]
+    }}
+}}
+
+Теперь создай свой уникальный ассет для "{theme}" в {style} стиле. Верни ТОЛЬКО JSON.
+"""
+
+    print(f"🎨 Генерирую: {theme}")
+    print(f"   Стиль: {style}")
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={
+                "temperature": 0.9,  # Высокая креативность!
+                "num_predict": 3000,
+            },
+        )
+
+        text = response["response"].strip()
+        json_text = extract_json(text)
+        data = json.loads(json_text)
+
+        children_count = len(data.get("data", {}).get("children", []))
+        print(f"   ✅ Создано {children_count} примитивов")
+
+        return data
+
+    except Exception as e:
+        print(f"   ❌ Ошибка: {e}")
+        return None
+
+
+def create_asset_from_ai(theme, style, index):
+    """Создаёт один ассет"""
+
+    name = f"{theme[:40]}"
+    description = f"{style.capitalize()} {theme} созданный AI для некрополя COR"
+
+    asset_data = generate_complex_asset(theme, style)
+
+    if not asset_data:
+        return None
+
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", name[:50]),
+        description=asset_data.get("description", description),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", [style, "ai-generated", "complex"]),
+        created_by=None,
+        is_active=True,
+    )
+
+    children_count = len(asset.data.get("children", []))
+    print(f"   💾 Сохранён: {asset.name} ({children_count} элементов)")
+    print(f"   🔗 http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+def mass_generate_assets(count=50, delay=30):
+    """Массовая генерация ассетов"""
+
+    print("=" * 60)
+    print("🪦 MASSIVE AI ASSET GENERATOR")
+    print(f"   Время запуска: {datetime.now().strftime('%H:%M:%S')}")
+    print(f"   Будет создано: {count} ассетов")
+    print(f"   Пауза между: {delay} секунд")
+    print("=" * 60)
+
+    created = 0
+    failed = 0
+
+    for i in range(count):
+        print(f"\n[{i+1}/{count}] " + "=" * 50)
+
+        # Выбираем случайную тему и стиль
+        theme = random.choice(EPIC_THEMES)
+        style = random.choice(STYLES)
+
+        start_time = time.time()
+        asset = create_asset_from_ai(theme, style, i + 1)
+
+        elapsed = time.time() - start_time
+        print(f"   ⏱️ Время генерации: {elapsed:.1f} сек")
+
+        if asset:
+            created += 1
+        else:
+            failed += 1
+
+        # Статистика
+        print(f"\n📊 Прогресс: {created} создано, {failed} ошибок")
+
+        # Пауза перед следующим (чтобы не перегружать)
+        if i < count - 1:
+            print(f"💤 Пауза {delay} секунд...")
+            time.sleep(delay)
+
+    print("\n" + "=" * 60)
+    print("🎉 ГЕНЕРАЦИЯ ЗАВЕРШЕНА!")
+    print(f"   ✅ Создано: {created}")
+    print(f"   ❌ Ошибок: {failed}")
+    print(f"   ⏰ Время окончания: {datetime.now().strftime('%H:%M:%S')}")
+    print("=" * 60)
+
+
+if __name__ == "__main__":
+    import sys
+
+    # По умолчанию 20 ассетов на ночь (20 * 30 сек = 10 минут)
+    # Можно увеличить до 100 (50 минут)
+    count = 20
+
+    if len(sys.argv) > 1:
+        try:
+            count = int(sys.argv[1])
+        except:
+            pass
+
+    print(f"🚀 Запуск массовой генерации {count} ассетов")
+    confirm = input(
+        f"Создать {count} сложных ассетов? Это займёт ~{count * 35 // 60} минут (y/n): "
+    )
+
+    if confirm.lower() == "y":
+        mass_generate_assets(count=count, delay=30)
+    else:
+        print("Отменено. Спокойной ночи!")
+
+
+🟢 ============================================================================
+📍 ПУТЬ: ai_mass_asset_generator_advanced.py
+📄 ФАЙЛ: ai_mass_asset_generator_advanced.py
+📊 РАЗМЕР: 10.8 KB | СТРОК: 303
+================================================================================
+
+#!/usr/bin/env python
+# ai_mass_asset_generator_advanced.py
+
+import os
+import sys
+import json
+import uuid
+import time
+import random
+from datetime import datetime
+
+sys.path.append("C:\\Dev\\COR")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+import django
+
+django.setup()
+
+from assets.models import Asset
+from users.models import User
+import ollama
+
+# ===== НАСТРОЙКИ СЛОЖНОСТИ =====
+COMPLEXITY_SETTINGS = {
+    "low": {
+        "name": "Простой",
+        "min_primitives": 5,
+        "max_primitives": 12,
+        "temperature": 0.6,
+        "time_minutes": 2,
+    },
+    "medium": {
+        "name": "Средний",
+        "min_primitives": 12,
+        "max_primitives": 25,
+        "temperature": 0.7,
+        "time_minutes": 3,
+    },
+    "high": {
+        "name": "Сложный",
+        "min_primitives": 25,
+        "max_primitives": 50,
+        "temperature": 0.8,
+        "time_minutes": 5,
+    },
+    "epic": {
+        "name": "Эпический",
+        "min_primitives": 50,
+        "max_primitives": 100,
+        "temperature": 0.9,
+        "time_minutes": 8,
+    },
+    "insane": {
+        "name": "Безумный",
+        "min_primitives": 100,
+        "max_primitives": 200,
+        "temperature": 1.0,
+        "time_minutes": 15,
+    },
+}
+
+# Эпичные темы
+EPIC_THEMES = [
+    "Готический собор с горгульями и шпилями",
+    "Королевская усыпальница с мраморными саркофагами",
+    "Алтарь древних богов с жертвенным камнем",
+    "Портал в измерение мёртвых",
+    "Лабиринт с черепами и светильниками",
+    "Тронный зал короля-лича",
+    "Башня некроманта с книгами и зельями",
+    "Катакомбы с нишами и костницами",
+    "Висячий сад с плакучими ивами",
+    "Мавзолей семьи с витражами",
+]
+
+
+def extract_json(text):
+    """Надёжное извлечение JSON"""
+    if "```json" in text:
+        text = text.split("```json")[1].split("```")[0]
+    elif "```" in text:
+        text = text.split("```")[1].split("```")[0]
+
+    brace_count = 0
+    start = -1
+    for i, char in enumerate(text):
+        if char == "{":
+            if brace_count == 0:
+                start = i
+            brace_count += 1
+        elif char == "}":
+            brace_count -= 1
+            if brace_count == 0 and start != -1:
+                return text[start : i + 1]
+    return text.strip()
+
+
+def generate_epic_asset(theme, complexity):
+    """Генерирует эпический ассет с кучей примитивов"""
+
+    settings = COMPLEXITY_SETTINGS[complexity]
+    target_min = settings["min_primitives"]
+    target_max = settings["max_primitives"]
+
+    print(f"🎨 Генерирую {settings['name']} ассет")
+    print(f"   Цель: {target_min}-{target_max} примитивов")
+
+    prompt = f"""
+Ты мастер 3D-моделирования экстра-класса. Создай ОЧЕНЬ ДЕТАЛИЗИРОВАННЫЙ ассет.
+
+Тема: {theme}
+Сложность: {settings['name'].upper()} УРОВЕНЬ
+Цель: создать {target_min}-{target_max} примитивов (ОЧЕНЬ ВАЖНО!)
+
+ТРЕБОВАНИЯ К КАЧЕСТВУ:
+- МНОГО мелких деталей (шипы, цепи, свечи, черепа, статуэтки)
+- Разные материалы: камень (roughness 0.7, metalness 0.1), металл (0.3, 0.8), дерево (0.8, 0)
+- Эффекты: паутина (opacity 0.3), туман, свечение (emissive)
+- Сложные формы: арки, колонны, своды, лестницы
+- Добавь 5-10 декоративных элементов
+
+ИСПОЛЬЗУЙ ЭТИ ГЕОМЕТРИИ:
+- BoxGeometry — стены, блоки
+- CylinderGeometry — колонны, башни
+- SphereGeometry — купола, украшения
+- TorusGeometry — арки, кольца
+- TorusKnotGeometry — сложные узоры
+- ConeGeometry — шпили, пирамиды
+
+ЧЕМ БОЛЬШЕ ПРИМИТИВОВ, ТЕМ ЛУЧШЕ! Стремись к максимальной детализации.
+
+Пример структуры ответа (НО СОЗДАЙ СВОЙ УНИКАЛЬНЫЙ!):
+{{
+    "name": "{theme[:40]}",
+    "description": "Эпический {settings['name'].lower()} ассет в готическом стиле",
+    "tags": ["эпический", "готика", "детализированный"],
+    "data": {{
+        "children": [
+            {{"name": "основание_1", "geometry": "BoxGeometry", "color": "#3a3a3a", "position": [0,0,0], "scale": [3,0.2,3]}},
+            {{"name": "колонна_1", "geometry": "CylinderGeometry", "color": "#555", "position": [-1.2,1.5,-1.2], "scale": [0.15,2.5,0.15]}},
+            {{"name": "арка_1", "geometry": "TorusGeometry", "color": "#444", "position": [0,2,0], "rotation": [1.57,0,0], "scale": [1.2,0.08,0.5]}},
+            ... (и так далее до {target_max} элементов)
+        ]
+    }}
+}}
+
+Верни ТОЛЬКО JSON. НЕ ЭКОНОМЬ НА ДЕТАЛЯХ!
+"""
+
+    try:
+        response = ollama.generate(
+            model="qwen2.5:14b",
+            prompt=prompt,
+            options={
+                "temperature": settings["temperature"],
+                "num_predict": 8000,  # Больше токенов для сложных ассетов
+                "num_ctx": 8192,
+            },
+        )
+
+        text = response["response"].strip()
+        json_text = extract_json(text)
+        data = json.loads(json_text)
+
+        children_count = len(data.get("data", {}).get("children", []))
+        print(f"   ✅ Создано {children_count} примитивов из {target_max} целевых")
+
+        # Оценка качества
+        if children_count >= target_min:
+            print(f"   🌟 Достигнут целевой уровень!")
+        else:
+            print(f"   ⚠️ Маловато, но принято")
+
+        return data
+
+    except Exception as e:
+        print(f"   ❌ Ошибка: {e}")
+        return None
+
+
+def create_asset_from_ai(theme, complexity, index):
+    """Создаёт ассет"""
+
+    settings = COMPLEXITY_SETTINGS[complexity]
+
+    asset_data = generate_epic_asset(theme, complexity)
+
+    if not asset_data:
+        return None
+
+    asset = Asset.objects.create(
+        id=uuid.uuid4(),
+        name=asset_data.get("name", theme[:50]),
+        description=asset_data.get(
+            "description", f'{settings["name"]} ассет темы {theme}'
+        ),
+        data=asset_data.get("data", {"children": []}),
+        tags=asset_data.get("tags", [settings["name"], "ai-generated", "complex"]),
+        created_by=None,
+        is_active=True,
+    )
+
+    children_count = len(asset.data.get("children", []))
+    print(f"   💾 Сохранён: {asset.name[:50]}... ({children_count} элементов)")
+    print(f"   🔗 http://192.168.1.41:8001/editor/asset/{asset.id}/")
+
+    return asset
+
+
+def mass_generate_assets(count=10, complexity="high", delay=60):
+    """Массовая генерация"""
+
+    settings = COMPLEXITY_SETTINGS[complexity]
+    estimated_time = count * settings["time_minutes"]
+
+    print("=" * 70)
+    print("🏰 MASSIVE AI EPIC ASSET GENERATOR")
+    print(f"   ⏰ Время запуска: {datetime.now().strftime('%H:%M:%S')}")
+    print(f"   📦 Сложность: {settings['name']}")
+    print(
+        f"   🎯 Примитивов: {settings['min_primitives']}-{settings['max_primitives']}"
+    )
+    print(f"   🔢 Количество: {count} ассетов")
+    print(f"   ⏱️ Примерное время: {estimated_time} минут")
+    print(f"   ⏸️ Пауза между: {delay} секунд")
+    print("=" * 70)
+
+    created = 0
+    failed = 0
+
+    for i in range(count):
+        print(f"\n[{i+1}/{count}] " + "=" * 60)
+
+        theme = random.choice(EPIC_THEMES)
+
+        start_time = time.time()
+        asset = create_asset_from_ai(theme, complexity, i + 1)
+
+        elapsed = time.time() - start_time
+        print(f"   ⏱️ Время: {elapsed:.1f} сек")
+
+        if asset:
+            created += 1
+        else:
+            failed += 1
+
+        # Прогресс
+        print(f"\n📊 Прогресс: ✅{created} ❌{failed}")
+
+        # Пауза
+        if i < count - 1:
+            mins = delay // 60
+            secs = delay % 60
+            print(f"💤 Пауза {mins}м {secs}с...")
+            time.sleep(delay)
+
+    print("\n" + "=" * 70)
+    print("🎉 ГЕНЕРАЦИЯ ЗАВЕРШЕНА!")
+    print(f"   ✅ Создано: {created}")
+    print(f"   ❌ Ошибок: {failed}")
+    print(f"   ⏰ Время окончания: {datetime.now().strftime('%H:%M:%S')}")
+    print("=" * 70)
+
+
+if __name__ == "__main__":
+    print("🏰 ВЫБОР СЛОЖНОСТИ:")
+    print("1 - Простой (5-12 элементов)")
+    print("2 - Средний (12-25 элементов)")
+    print("3 - Сложный (25-50 элементов)")
+    print("4 - Эпический (50-100 элементов)")
+    print("5 - БЕЗУМНЫЙ (100-200 элементов) — ОСТОРОЖНО!")
+
+    choice = input("\nВыбери (1-5): ").strip()
+
+    complexity_map = {
+        "1": "low",
+        "2": "medium",
+        "3": "high",
+        "4": "epic",
+        "5": "insane",
+    }
+
+    complexity = complexity_map.get(choice, "high")
+    settings = COMPLEXITY_SETTINGS[complexity]
+
+    if complexity == "insane":
+        print("\n⚠️ ВНИМАНИЕ! Безумный уровень:")
+        print("   - Каждый ассет будет создаваться 10-15 минут")
+        print("   - Может сильно нагрузить систему")
+        confirm = input("   Продолжить? (y/n): ")
+        if confirm.lower() != "y":
+            print("Отменено")
+            exit()
+
+    count = input(f"\nСколько ассетов создать? (рекомендуется 5-20): ").strip()
+    count = int(count) if count.isdigit() else 10
+
+    delay = input(
+        f"Пауза между ассетами (сек, по умолч. {60 if complexity == 'insane' else 30}): "
+    ).strip()
+    delay = int(delay) if delay.isdigit() else (60 if complexity == "insane" else 30)
+
+    mass_generate_assets(count=count, complexity=complexity, delay=delay)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: assets\admin.py
+📄 ФАЙЛ: admin.py
+📊 РАЗМЕР: 1.9 KB | СТРОК: 65
+================================================================================
+
+# assets/admin.py
+from django.contrib import admin
+from django.utils.html import format_html
+from .models import Asset
+
+
+@admin.register(Asset)
+class AssetAdmin(admin.ModelAdmin):
+    list_display = [
+        "name",
+        "children_count",
+        "has_animation",
+        "tags_list",
+        "created_by",
+        "is_active",
+        "open_editor",
+    ]
+    list_filter = ["is_active", "created_at"]
+    search_fields = ["name", "description"]
+    readonly_fields = ["created_at", "updated_at"]
+
+    fieldsets = (
+        ("Основное", {"fields": ("name", "description", "created_by")}),
+        (
+            "Данные ассета",
+            {
+                "fields": ("data",),
+                "description": "JSON с описанием всех дочерних элементов",
+            },
+        ),
+        (
+            "Анимация",
+            {
+                "fields": ("animation",),
+                "description": "Типы: rotate, flicker, sway, blink, path",
+            },
+        ),
+        ("Метаданные", {"fields": ("tags", "thumbnail")}),
+        ("Статус", {"fields": ("is_active", "created_at", "updated_at")}),
+    )
+
+    def children_count(self, obj):
+        return obj.children_count
+
+    children_count.short_description = "Элементов"
+
+    def has_animation(self, obj):
+        return "✅" if obj.has_animation else "—"
+
+    has_animation.short_description = "Аним."
+
+    def tags_list(self, obj):
+        return ", ".join(obj.tags[:5]) if obj.tags else "—"
+
+    tags_list.short_description = "Теги"
+
+    def open_editor(self, obj):
+        url = f"/editor/asset/{obj.id}/"
+        return format_html(
+            '<a href="{}" target="_blank" style="background: #ff6600; color: white; '
+            'padding: 5px 15px; border-radius: 5px; text-decoration: none;">🎨 Редактировать</a>',
+            url,
+        )
+
+    open_editor.short_description = ""
+
+
+🟢 ============================================================================
+📍 ПУТЬ: assets\apps.py
+📄 ФАЙЛ: apps.py
+📊 РАЗМЕР: 0.2 KB | СТРОК: 8
+================================================================================
+
+# assets/apps.py
+from django.apps import AppConfig
+
+
+class AssetsConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "assets"
+    verbose_name = "Ассеты"
+
+
+🟢 ============================================================================
+📍 ПУТЬ: assets\models.py
+📄 ФАЙЛ: models.py
+📊 РАЗМЕР: 3.1 KB | СТРОК: 96
+================================================================================
+
+# assets/models.py
+# ==============================================================================
+# АССЕТ — составной объект из геометрических примитивов
+#
+# Хранит полное описание объекта в JSON (без FK на Tool).
+# Создаётся в микроредакторе, используется в сценах и мирах.
+# ==============================================================================
+
+import uuid
+from django.db import models
+from django.conf import settings
+
+
+class Asset(models.Model):
+    """
+    Составной объект, собранный из простых геометрий.
+    Все данные хранятся в JSON — независимо от Tool.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+
+    # ===== ОСНОВНОЕ =====
+    name = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+
+    # ===== ДАННЫЕ ОБЪЕКТА =====
+    # JSON с полным описанием:
+    # {
+    #   "children": [
+    #     {
+    #       "name": "ствол",
+    #       "geometry": "CylinderGeometry",
+    #       "params": {"radiusTop": 0.15, "radiusBottom": 0.25, "height": 2.5},
+    #       "color": "#5D4037",
+    #       "position": [0, 1.25, 0],
+    #       "rotation": [0, 0, 0],
+    #       "scale": [1, 1, 1],
+    #       "material": {"roughness": 0.9, "metalness": 0.0}
+    #     },
+    #     ...
+    #   ],
+    #   "animation": null или объект анимации
+    # }
+    data = models.JSONField(default=dict, blank=True)
+
+    # ===== АНИМАЦИЯ (опционально) =====
+    # {
+    #   "type": "rotate" | "flicker" | "sway" | "blink" | "path",
+    #   "target": "self" | "child:имя",
+    #   "params": {...}
+    # }
+    animation = models.JSONField(default=dict, blank=True)
+
+    # ===== МЕТАДАННЫЕ =====
+    tags = models.JSONField(default=list, blank=True, help_text="Теги для поиска")
+
+    thumbnail = models.ImageField(
+        upload_to="assets/thumbnails/",
+        blank=True,
+        null=True,
+        help_text="Превьюшка ассета",
+    )
+
+    # ===== ВЛАДЕЛЕЦ =====
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_assets",
+    )
+
+    # ===== СТАТУС =====
+    is_active = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Ассет"
+        verbose_name_plural = "Ассеты"
+        ordering = ["-updated_at"]
+
+    def __str__(self):
+        return f"📦 {self.name}"
+
+    @property
+    def children_count(self):
+        """Количество дочерних элементов в ассете"""
+        children = self.data.get("children", [])
+        return len(children)
+
+    @property
+    def has_animation(self):
+        """Есть ли анимация у ассета"""
+        return bool(self.animation and self.animation.get("type"))
+
+
+🟢 ============================================================================
+📍 ПУТЬ: assets\tests.py
+📄 ФАЙЛ: tests.py
+📊 РАЗМЕР: 0.1 KB | СТРОК: 3
+================================================================================
+
+from django.test import TestCase
+
+# Create your tests here.
+
+
+🟢 ============================================================================
+📍 ПУТЬ: assets\urls.py
+📄 ФАЙЛ: urls.py
+📊 РАЗМЕР: 0.3 KB | СТРОК: 8
+================================================================================
+
+# assets/urls.py — должно быть ТОЧНО так:
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("assets/", views.asset_list, name="asset_list"),
+    path("assets/<uuid:asset_id>/", views.asset_detail, name="asset_detail"),
+]
+
+
+🟢 ============================================================================
+📍 ПУТЬ: assets\views.py
+📄 ФАЙЛ: views.py
+📊 РАЗМЕР: 2.2 KB | СТРОК: 74
+================================================================================
+
+# assets/views.py
+import json
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from .models import Asset
+
+
+def asset_list(request):
+    """Список всех активных ассетов"""
+    assets = Asset.objects.filter(is_active=True).order_by("-updated_at")[:100]
+
+    return JsonResponse(
+        {
+            "assets": [
+                {
+                    "id": str(a.id),
+                    "name": a.name,
+                    "children_count": a.children_count,
+                    "has_animation": a.has_animation,
+                    "tags": a.tags,
+                    "data": a.data,
+                    "animation": a.animation,
+                }
+                for a in assets
+            ]
+        }
+    )
+
+
+@csrf_exempt
+def asset_detail(request, asset_id):
+    """Получить или обновить ассет"""
+    if request.method == "GET":
+        try:
+            asset = Asset.objects.get(id=asset_id)
+            return JsonResponse(
+                {
+                    "id": str(asset.id),
+                    "name": asset.name,
+                    "description": asset.description,
+                    "data": asset.data,
+                    "animation": asset.animation,
+                    "tags": asset.tags,
+                }
+            )
+        except Asset.DoesNotExist:
+            return JsonResponse({"error": "Asset not found"}, status=404)
+
+    elif request.method == "POST":
+        try:
+            data = json.loads(request.body)
+        except json.JSONDecodeError:
+            return JsonResponse({"error": "Invalid JSON"}, status=400)
+
+        try:
+            asset = Asset.objects.get(id=asset_id)
+        except Asset.DoesNotExist:
+            asset = Asset(id=asset_id)
+
+        asset.name = data.get("name", asset.name)
+        asset.description = data.get("description", asset.description)
+        asset.data = data.get("data", asset.data)
+        asset.animation = data.get("animation", asset.animation)
+        asset.tags = data.get("tags", asset.tags)
+        asset.save()
+
+        return JsonResponse(
+            {
+                "status": "ok",
+                "id": str(asset.id),
+            }
+        )
+
+    return JsonResponse({"error": "Method not allowed"}, status=405)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: check_chunk.py
+📄 ФАЙЛ: check_chunk.py
+📊 РАЗМЕР: 2.8 KB | СТРОК: 79
+================================================================================
+
+#!/usr/bin/env python
+# check_chunk.py - Просмотр объектов в чанке
+
+import os
+import sys
+
+# Добавляем путь к проекту
+sys.path.append("C:\\Dev\\COR")
+
+# Настройка Django
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+# Инициализируем Django
+import django
+
+django.setup()
+
+# Теперь можно импортировать модели
+from scenes.models import WorldObject
+
+
+def check_chunk_objects(chunk_id=None):
+    """Проверяет объекты в чанке"""
+
+    # Если ID не указан, используем твой
+    if not chunk_id:
+        chunk_id = "a9603ca8-e393-4299-9633-77700b9fe424"
+
+    print(f"🔍 Проверка объектов в чанке: {chunk_id}")
+    print("=" * 50)
+
+    # Получаем все объекты с chunk_q=0, chunk_r=0, chunk_y=0
+    objects = WorldObject.objects.filter(chunk_q=0, chunk_r=0, chunk_y=0)
+
+    print(f"📊 Всего объектов в чанке: {objects.count()}")
+    print()
+
+    if objects.count() == 0:
+        print("❌ Нет объектов! Нужно запустить ai_fill_chunk.py")
+        return
+
+    # Показываем каждый объект
+    for i, obj in enumerate(objects, 1):
+        print(f"{i}. {obj.name}")
+        print(f"   ID: {obj.id}")
+        print(f"   Тип: {obj.object_type}")
+        print(f"   Позиция: ({obj.position_x}, {obj.position_y}, {obj.position_z})")
+        print(f"   Масштаб: ({obj.scale_x}, {obj.scale_y}, {obj.scale_z})")
+
+        # Показываем properties (важно для отладки)
+        props = obj.properties
+        if props:
+            # Определяем geometry (может быть строкой или словарём)
+            geometry = props.get("geometry", {})
+            if isinstance(geometry, str):
+                geom_type = geometry
+            else:
+                geom_type = geometry.get("type", "unknown")
+
+            # Определяем material (может быть строкой или словарём)
+            material = props.get("material", {})
+            if isinstance(material, str):
+                color = material
+            else:
+                color = material.get("color", "unknown")
+
+            print(f"   Геометрия: {geom_type}")
+            print(f"   Цвет: {color}")
+            print(f"   AI сгенерирован: {props.get('ai_generated', False)}")
+        print("-" * 40)
+
+
+if __name__ == "__main__":
+    # Можно передать ID чанка как аргумент
+    chunk_id = None
+    if len(sys.argv) > 1:
+        chunk_id = sys.argv[1]
+
+    check_chunk_objects(chunk_id)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\asgi.py
+📄 ФАЙЛ: asgi.py
+📊 РАЗМЕР: 0.5 KB | СТРОК: 15
+================================================================================
+
+# cor/asgi.py
+import os
+from django.core.asgi import get_asgi_application
+from channels.routing import ProtocolTypeRouter, URLRouter
+from channels.auth import AuthMiddlewareStack
+from cor.routing import websocket_urlpatterns  # ← новый импорт
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
+
+application = ProtocolTypeRouter(
+    {
+        "http": get_asgi_application(),
+        "websocket": AuthMiddlewareStack(URLRouter(websocket_urlpatterns)),
+    }
+)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\consumers.py
+📄 ФАЙЛ: consumers.py
+📊 РАЗМЕР: 9.4 KB | СТРОК: 286
+================================================================================
+
+# cor/consumers.py
+import json
+import uuid
+from channels.generic.websocket import AsyncWebsocketConsumer
+
+USER_COLORS = [
+    "#ff6600",
+    "#00cc44",
+    "#3388ff",
+    "#ff3377",
+    "#ffcc00",
+    "#33cccc",
+    "#cc33ff",
+    "#ff8833",
+]
+
+
+class EntityConsumer(AsyncWebsocketConsumer):
+    """
+    Универсальная WebSocket-комната для любой сущности:
+    - чанк:   ws/chunk/<id>/
+    - ассет:  ws/asset/<id>/
+    - тул:    ws/tool/<id>/
+    - персонаж: ws/character/<id>/
+    """
+
+    rooms = {}  # Общий словарь комнат
+
+    async def connect(self):
+        # Определяем тип сущности из URL
+        self.entity_type = self.scope["url_route"]["kwargs"].get("entity_type", "chunk")
+        self.entity_id = self.scope["url_route"]["kwargs"]["entity_id"]
+        self.room_key = f"{self.entity_type}_{self.entity_id}"
+        self.room_group_name = f"entity_{self.room_key}"
+
+        # Инициализируем комнату
+        if self.room_key not in self.rooms:
+            self.rooms[self.room_key] = {
+                "users": {},
+                "objects": {},
+                "next_color": 0,
+                "next_user_num": 0,
+            }
+
+        room = self.rooms[self.room_key]
+        room["next_user_num"] += 1
+        self.user_id = f"user_{room['next_user_num']}"
+        color_index = room["next_color"] % len(USER_COLORS)
+        self.user_color = USER_COLORS[color_index]
+        room["next_color"] += 1
+
+        room["users"][self.user_id] = {
+            "color": self.user_color,
+            "position": {"x": 0, "y": 0, "z": 0},
+            "channel_name": self.channel_name,
+        }
+
+        await self.channel_layer.group_add(self.room_group_name, self.channel_name)
+        await self.accept()
+
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "welcome",
+                    "user_id": self.user_id,
+                    "color": self.user_color,
+                    "entity_type": self.entity_type,
+                    "entity_id": self.entity_id,
+                    "objects": room["objects"],
+                    "cursors": {
+                        uid: {"color": d["color"], "position": d["position"]}
+                        for uid, d in room["users"].items()
+                        if uid != self.user_id
+                    },
+                }
+            )
+        )
+
+        await self.channel_layer.group_send(
+            self.room_group_name,
+            {
+                "type": "user_joined",
+                "user_id": self.user_id,
+                "color": self.user_color,
+                "position": {"x": 0, "y": 0, "z": 0},
+            },
+        )
+
+    async def disconnect(self, close_code):
+        room = self.rooms.get(self.room_key)
+        if room and self.user_id in room["users"]:
+            del room["users"][self.user_id]
+
+        await self.channel_layer.group_send(
+            self.room_group_name,
+            {
+                "type": "user_left",
+                "user_id": self.user_id,
+            },
+        )
+        await self.channel_layer.group_discard(self.room_group_name, self.channel_name)
+
+    async def receive(self, text_data):
+        data = json.loads(text_data)
+        room = self.rooms.get(self.room_key)
+        if not room:
+            return
+
+        msg_type = data.get("type")
+
+        if msg_type == "object_create":
+            client_id = data.get("client_id")
+            server_id = str(uuid.uuid4())
+
+            obj_data = {
+                "client_id": client_id,
+                "server_id": server_id,
+                "object_type": data.get("object_type", "mesh"),
+                "color": data.get("color", "#ff6600"),
+                "position": data.get("position", {"x": 0, "y": 0, "z": 0}),
+                "rotation": data.get("rotation", {"x": 0, "y": 0, "z": 0}),
+                "scale": data.get("scale", {"x": 1, "y": 1, "z": 1}),
+                "params": data.get("params", {}),
+                "created_by": self.user_id,
+            }
+
+            room["objects"][server_id] = obj_data
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "object_created",
+                    "client_id": client_id,
+                    "server_id": server_id,
+                    "object_type": obj_data["object_type"],
+                    "color": obj_data["color"],
+                    "position": obj_data["position"],
+                    "rotation": obj_data["rotation"],
+                    "scale": obj_data["scale"],
+                    "params": obj_data["params"],
+                    "user_id": self.user_id,
+                },
+            )
+
+        elif msg_type == "object_updated":
+            server_id = data.get("server_id") or data.get("object_id")
+            if not server_id:
+                return
+
+            position = data.get("position")
+            rotation = data.get("rotation")
+            scale = data.get("scale")
+            params = data.get("params")
+
+            if server_id in room["objects"]:
+                obj = room["objects"][server_id]
+                if position:
+                    obj["position"] = position
+                if rotation:
+                    obj["rotation"] = rotation
+                if scale:
+                    obj["scale"] = scale
+                if params:
+                    obj["params"] = params
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "object_updated_broadcast",
+                    "server_id": server_id,
+                    "position": position,
+                    "rotation": rotation,
+                    "scale": scale,
+                    "params": params,
+                    "user_id": self.user_id,
+                },
+            )
+
+        elif msg_type == "object_delete":
+            server_id = data.get("server_id") or data.get("object_id")
+            if server_id and server_id in room["objects"]:
+                del room["objects"][server_id]
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "object_deleted",
+                    "server_id": server_id,
+                    "user_id": self.user_id,
+                },
+            )
+
+        elif msg_type == "cursor_move":
+            position = data.get("position", {"x": 0, "y": 0, "z": 0})
+            if self.user_id in room["users"]:
+                room["users"][self.user_id]["position"] = position
+
+            await self.channel_layer.group_send(
+                self.room_group_name,
+                {
+                    "type": "cursor_moved",
+                    "user_id": self.user_id,
+                    "color": self.user_color,
+                    "position": position,
+                },
+            )
+
+    async def object_created(self, event):
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "object_created",
+                    "client_id": event["client_id"],
+                    "server_id": event["server_id"],
+                    "object_type": event["object_type"],
+                    "color": event["color"],
+                    "position": event["position"],
+                    "rotation": event["rotation"],
+                    "scale": event["scale"],
+                    "params": event["params"],
+                    "user_id": event["user_id"],
+                }
+            )
+        )
+
+    async def object_updated_broadcast(self, event):
+        if event["user_id"] != self.user_id:
+            await self.send(
+                text_data=json.dumps(
+                    {
+                        "type": "object_updated",
+                        "server_id": event["server_id"],
+                        "position": event.get("position"),
+                        "rotation": event.get("rotation"),
+                        "scale": event.get("scale"),
+                        "params": event.get("params"),
+                        "user_id": event["user_id"],
+                    }
+                )
+            )
+
+    async def object_deleted(self, event):
+        if event["user_id"] != self.user_id:
+            await self.send(
+                text_data=json.dumps(
+                    {
+                        "type": "object_deleted",
+                        "server_id": event["server_id"],
+                    }
+                )
+            )
+
+    async def cursor_moved(self, event):
+        if event["user_id"] != self.user_id:
+            await self.send(
+                text_data=json.dumps(
+                    {
+                        "type": "cursor_moved",
+                        "user_id": event["user_id"],
+                        "color": event["color"],
+                        "position": event["position"],
+                    }
+                )
+            )
+
+    async def user_joined(self, event):
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "cursor_moved",
+                    "user_id": event["user_id"],
+                    "color": event["color"],
+                    "position": event["position"],
+                }
+            )
+        )
+
+    async def user_left(self, event):
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "type": "user_left",
+                    "user_id": event["user_id"],
+                }
+            )
+        )
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\routing.py
+📄 ФАЙЛ: routing.py
+📊 РАЗМЕР: 0.4 KB | СТРОК: 10
+================================================================================
+
+# cor/routing.py
+from django.urls import re_path
+from . import consumers
+
+websocket_urlpatterns = [
+    re_path(r"ws/chunk/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+    re_path(r"ws/asset/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+    re_path(r"ws/tool/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+    re_path(r"ws/character/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
+]
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\settings.py
+📄 ФАЙЛ: settings.py
+📊 РАЗМЕР: 3.1 KB | СТРОК: 119
+================================================================================
+
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Твой секретный ключ (для разработки любой, потом сменишь)
+SECRET_KEY = "django-insecure-dev-only-change-in-production-146555678923456"
+
+DEBUG = True
+ALLOWED_HOSTS = [
+    "192.168.1.41",
+    "192.168.1.48",
+    "91.77.168.17",
+    "127.0.0.1",
+    "localhost",
+]
+
+# Приложения
+INSTALLED_APPS = [
+    # Django core
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    # Third party
+    "rest_framework",
+    "corsheaders",
+    "channels",
+    # COR apps
+    "users",
+    "projects",
+    "scenes",
+    "tools",
+    "assets",
+    "monitoring",
+    "devapp",
+    "editor",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "cor.urls"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = "cor.wsgi.application"
+ASGI_APPLICATION = "cor.asgi.application"
+
+# База данных (пока SQLite для простоты, потом PostgreSQL)
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+}
+
+# Кастомная модель пользователя
+AUTH_USER_MODEL = "users.User"
+
+# Internationalization
+LANGUAGE_CODE = "ru-ru"
+TIME_ZONE = "Europe/Moscow"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "/static/"
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# CORS (в разработке разрешаем всё)
+CORS_ALLOW_ALL_ORIGINS = True
+
+# REST Framework
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.AllowAny",  # Пока открыто для разработки
+    ),
+}
+
+# Channels (пока в памяти, Redis добавим позже)
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    },
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\urls.py
+📄 ФАЙЛ: urls.py
+📊 РАЗМЕР: 0.9 KB | СТРОК: 26
+================================================================================
+
+# cor/urls.py
+from django.contrib import admin
+from django.urls import path, include
+from django.views.generic import TemplateView
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    # Портал (главная) — должен быть ПЕРВЫМ
+    path("", TemplateView.as_view(template_name="portal/index.html"), name="portal"),
+    # Мониторинг
+    path("monitoring/", include("monitoring.urls")),
+    # Админка Django
+    path("admin/", admin.site.urls),
+    # API
+    path("api/v1/", include("tools.urls")),
+    path("api/v1/", include("users.urls")),
+    path("api/v1/", include("assets.urls")),
+    path("api/", include("scenes.urls")),
+    # Редактор
+    # ЕДИНЫЙ РЕДАКТОР
+    path("editor/", include("editor.urls")),
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: cor\wsgi.py
+📄 ФАЙЛ: wsgi.py
+📊 РАЗМЕР: 0.2 KB | СТРОК: 7
+================================================================================
+
+import os
+
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cor.settings')
+
+application = get_wsgi_application()
+
+
+🟢 ============================================================================
+📍 ПУТЬ: devapp\apps.py
+📄 ФАЙЛ: apps.py
+📊 РАЗМЕР: 0.2 KB | СТРОК: 7
+================================================================================
+
+from django.apps import AppConfig
+
+
+class DevappConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "devapp"
+    verbose_name = "Утилиты разработки"
+
+
+🟢 ============================================================================
+📍 ПУТЬ: do.py
+📄 ФАЙЛ: do.py
+📊 РАЗМЕР: 0.4 KB | СТРОК: 11
+================================================================================
+
+from scenes.models import WorldObject
+
+objects = WorldObject.objects.filter(chunk_q=0, chunk_r=0, chunk_y=0)
+
+for obj in objects:
+    print(f"ID: {obj.id}")
+    print(f"  name: {obj.name}")
+    print(f"  position: ({obj.position_x}, {obj.position_y}, {obj.position_z})")
+    print(f"  properties: {obj.properties}")
+    print(f"  object_type: {obj.object_type}")
+    print("---")
+
+
+🟢 ============================================================================
+📍 ПУТЬ: editor\apps.py
+📄 ФАЙЛ: apps.py
+📊 РАЗМЕР: 0.2 KB | СТРОК: 7
+================================================================================
+
+from django.apps import AppConfig
+
+
+class EditorConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "editor"
+    verbose_name = "Редактор"
+
+
+🟢 ============================================================================
+📍 ПУТЬ: editor\urls.py
+📄 ФАЙЛ: urls.py
+📊 РАЗМЕР: 0.4 KB | СТРОК: 10
+================================================================================
+
+# editor/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # Без параметров — редактор мира
+    path("", views.editor_view, name="editor"),
+    # С параметрами — редактор сущности
+    path("<str:mode>/<uuid:entity_id>/", views.editor_view, name="editor_entity"),
+]
+
+
+🟢 ============================================================================
+📍 ПУТЬ: editor\views.py
+📄 ФАЙЛ: views.py
+📊 РАЗМЕР: 0.6 KB | СТРОК: 17
+================================================================================
+
+from django.shortcuts import render
+
+
+def editor_view(request, mode="world", entity_id=None):
+    """
+    Единый редактор для всех режимов.
+    Режимы:
+    - 'world'      — редактор мира (по умолчанию)
+    - 'asset'      — редактор ассета
+    - 'tool'       — редактор инструмента
+    - 'character'  — редактор персонажа (будет позже)
+    """
+    context = {
+        "mode": mode,
+        "entity_id": str(entity_id) if entity_id else "",
+    }
+    return render(request, "editor/index.html", context)
+
+
+🟢 ============================================================================
+📍 ПУТЬ: manage.py
+📄 ФАЙЛ: manage.py
+📊 РАЗМЕР: 0.6 KB | СТРОК: 22
+================================================================================
+
+#!/usr/bin/env python
+"""Django's command-line utility for administrative tasks."""
+import os
+import sys
+
+
+def main():
+    """Run administrative tasks."""
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cor.settings')
+    try:
+        from django.core.management import execute_from_command_line
+    except ImportError as exc:
+        raise ImportError(
+            "Couldn't import Django. Are you sure it's installed and "
+            "available on your PYTHONPATH environment variable? Did you "
+            "forget to activate a virtual environment?"
+        ) from exc
+    execute_from_command_line(sys.argv)
+
+
+if __name__ == '__main__':
+    main()
+
+
+🟢 ============================================================================
+📍 ПУТЬ: monitoring\apps.py
+📄 ФАЙЛ: apps.py
+📊 РАЗМЕР: 0.2 KB | СТРОК: 8
+================================================================================
+
+# monitoring/apps.py
+from django.apps import AppConfig
+
+
+class MonitoringConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "monitoring"
+    verbose_name = "Мониторинг"
+
+
+🟢 ============================================================================
+📍 ПУТЬ: monitoring\urls.py
+📄 ФАЙЛ: urls.py
+📊 РАЗМЕР: 0.2 KB | СТРОК: 8
+================================================================================
+
+# monitoring/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.monitoring_page, name="monitoring_page"),
+    path("api/monitoring/", views.monitoring_api, name="monitoring_api"),
+]
+
+
+🟢 ============================================================================
+📍 ПУТЬ: monitoring\views.py
+📄 ФАЙЛ: views.py
+📊 РАЗМЕР: 5.9 KB | СТРОК: 171
+================================================================================
+
+# monitoring/views.py
+# ==============================================================================
+# МОНИТОРИНГ СИСТЕМЫ COR ENGINE
+# ==============================================================================
+
+import time
+from django.http import JsonResponse
+from django.contrib.admin.views.decorators import staff_member_required
+from django.shortcuts import render
+from django.utils import timezone
+from datetime import timedelta
+
+# Импорт моделей для сбора статистики
+from users.models import User
+from projects.models import Project
+from scenes.models import World, Chunk, WorldObject
+from tools.models import Tool, Toolkit
+from assets.models import Asset
+
+
+@staff_member_required
+def monitoring_page(request):
+    """Страница мониторинга системы"""
+    return render(request, "monitoring/index.html", {"title": "Мониторинг"})
+
+
+def monitoring_api(request):
+    """API для получения данных мониторинга в реальном времени"""
+
+    # === СЧЁТЧИКИ ИЗ БД ===
+    chunks_total = Chunk.objects.count()
+    chunks_active = Chunk.objects.filter(is_active=True).count()
+    chunks_loaded = Chunk.objects.filter(is_loaded=True).count()
+
+    objects_total = WorldObject.objects.count()
+
+    assets_total = Asset.objects.count()
+    assets_active = Asset.objects.filter(is_active=True).count()
+
+    tools_total = Tool.objects.count()
+    tools_active = Tool.objects.filter(is_active=True).count()
+    toolkits_total = Toolkit.objects.filter(is_active=True).count()
+
+    projects_total = Project.objects.count()
+    worlds_total = World.objects.count()
+
+    users_total = User.objects.count()
+    users_online = User.objects.filter(is_online=True).count()
+    users_today = User.objects.filter(
+        last_seen__gte=timezone.now() - timedelta(hours=24)
+    ).count()
+
+    # === ОНЛАЙН ПОЛЬЗОВАТЕЛИ ===
+    online_users_qs = User.objects.filter(is_online=True).values(
+        "display_name", "email", "role", "last_seen"
+    )[:20]
+
+    online_users = []
+    role_names = dict(User.Role.choices)
+    for u in online_users_qs:
+        online_users.append(
+            {
+                "name": u.get("display_name") or u.get("email", "—"),
+                "email": u.get("email", "—"),
+                "role": role_names.get(u.get("role", ""), u.get("role", "—")),
+                "status": "🟢 Онлайн",
+                "last_seen": (
+                    u.get("last_seen").strftime("%H:%M") if u.get("last_seen") else "—"
+                ),
+            }
+        )
+
+    # === СИСТЕМНАЯ ИНФОРМАЦИЯ ===
+    cpu_percent = 0
+    ram_percent = 0
+    ram_used = "?"
+    ram_total = "?"
+    disk_percent = 0
+    disk_used = "?"
+    disk_total = "?"
+    uptime_str = "—"
+
+    try:
+        import psutil
+
+        cpu_percent = round(psutil.cpu_percent(interval=0.5), 1)
+
+        ram = psutil.virtual_memory()
+        ram_percent = ram.percent
+        ram_used = f"{ram.used // (1024**3)} GB"
+        ram_total = f"{ram.total // (1024**3)} GB"
+
+        disk = psutil.disk_usage("/")
+        disk_percent = disk.percent
+        disk_used = f"{disk.used // (1024**3)} GB"
+        disk_total = f"{disk.total // (1024**3)} GB"
+
+        boot_time = psutil.boot_time()
+        uptime_seconds = time.time() - boot_time
+        days = int(uptime_seconds // 86400)
+        hours = int((uptime_seconds % 86400) // 3600)
+        minutes = int((uptime_seconds % 3600) // 60)
+        if days > 0:
+            uptime_str = f"{days}д {hours}ч {minutes}м"
+        elif hours > 0:
+            uptime_str = f"{hours}ч {minutes}м"
+        else:
+            uptime_str = f"{minutes}м"
+
+    except ImportError:
+        uptime_str = "psutil не установлен"
+    except Exception as e:
+        uptime_str = f"Ошибка: {str(e)[:30]}"
+
+    # === ПОСЛЕДНИЕ ОШИБКИ ===
+    errors = []
+
+    if cpu_percent > 80:
+        errors.append(
+            {
+                "type": "server",
+                "type_label": "🔴 СЕРВЕР",
+                "time": timezone.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "message": f"[WARN] Высокая загрузка CPU: {cpu_percent}%",
+            }
+        )
+
+    if not errors:
+        errors.append(
+            {
+                "type": "system",  # Тип 'system' для зелёной линии
+                "type_label": "🟢 СИСТЕМА",  # Зелёная иконка
+                "time": timezone.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "message": "Ошибок не обнаружено, система работает нормально",
+            }
+        )
+
+    # === ОТВЕТ ===
+    return JsonResponse(
+        {
+            "server_online": True,
+            "uptime": uptime_str,
+            "cpu_percent": cpu_percent,
+            "ram_percent": ram_percent,
+            "ram_used": ram_used,
+            "ram_total": ram_total,
+            "disk_percent": disk_percent,
+            "disk_used": disk_used,
+            "disk_total": disk_total,
+            "chunks_total": chunks_total,
+            "chunks_active": chunks_active,
+            "chunks_loaded": chunks_loaded,
+            "objects_total": objects_total,
+            "assets_total": assets_total,
+            "assets_active": assets_active,
+            "tools_active": tools_active,
+            "toolkits_total": toolkits_total,
+            "projects_total": projects_total,
+            "worlds_total": worlds_total,
+            "users_total": users_total,
+            "users_online": users_online,
+            "users_today": users_today,
+            "online_users": online_users,
+            "db_worldobjects": objects_total,
+            "db_chunks": chunks_total,
+            "db_assets": assets_total,
+            "db_tools": tools_active,
+            "db_users": users_total,
+            "errors": errors,
+        }
+    )
+
+
+🟢 ============================================================================
+📍 ПУТЬ: projects\admin.py
+📄 ФАЙЛ: admin.py
+📊 РАЗМЕР: 1.2 KB | СТРОК: 49
+================================================================================
+
+# projects/admin.py
+# ==============================================================================
+# АДМИНКА ПРОЕКТОВ
+# ==============================================================================
+
+from django.contrib import admin
+from .models import Project
+
+
+@admin.register(Project)
+class ProjectAdmin(admin.ModelAdmin):
+    list_display = [
+        "name",
+        "owner",
+        "worlds_count",
+        "objects_count",
+        "is_public",
+        "created_at",
+        "updated_at",
+    ]
+    list_filter = ["is_public", "created_at"]
+    search_fields = ["name", "owner__email", "description"]
+    filter_horizontal = ["members"]
+
+    fieldsets = (
+        ("Основное", {"fields": ("name", "description", "owner")}),
+        (
+            "Команда",
+            {
+                "fields": ("members",),
+            },
+        ),
+        (
+            "Статус",
+            {
+                "fields": ("is_public",),
+            },
+        ),
+    )
+
+    def worlds_count(self, obj):
+        return obj.worlds.count()
+
+    worlds_count.short_description = "Миров"
+
+    def objects_count(self, obj):
+        return obj.objects_count
+
+    objects_count.short_description = "Объектов"
+
+
+🟢 ============================================================================
+📍 ПУТЬ: projects\apps.py
+📄 ФАЙЛ: apps.py
+📊 РАЗМЕР: 0.1 KB | СТРОК: 6
+================================================================================
+
+from django.apps import AppConfig
+
+
+class ProjectsConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "projects"
+
+
+🟢 ============================================================================
+📍 ПУТЬ: projects\models.py
+📄 ФАЙЛ: models.py
+📊 РАЗМЕР: 1.9 KB | СТРОК: 62
+================================================================================
+
+# projects/models.py
+# ==============================================================================
+# ПРОЕКТ — контейнер верхнего уровня
+# Один проект = одна игра. Содержит миры.
+# ==============================================================================
+
+import uuid
+from django.db import models
+from django.conf import settings
+
+
+class Project(models.Model):
+    """Контейнер верхнего уровня — проект объединяет миры и команду"""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+
+    # ===== ОСНОВНОЕ =====
+    name = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+
+    # ===== ВЛАДЕЛЕЦ =====
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="owned_projects",
+    )
+
+    # ===== УЧАСТНИКИ =====
+    members = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name="projects",
+        blank=True,
+    )
+
+    # ===== СТАТУС =====
+    is_public = models.BooleanField(
+        default=False,
+        help_text="Публичный проект виден всем",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Проект"
+        verbose_name_plural = "Проекты"
+        ordering = ["-updated_at"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def worlds_count(self):
+        """Количество миров в проекте"""
+        return self.worlds.count()
+
+    @property
+    def objects_count(self):
+        """Общее количество объектов во всех мирах проекта"""
+        from scenes.models import WorldObject
+
+        return WorldObject.objects.filter(world__project=self).count()
+
+
+🟢 ============================================================================
+📍 ПУТЬ: projects\tests.py
+📄 ФАЙЛ: tests.py
+📊 РАЗМЕР: 0.1 KB | СТРОК: 3
+================================================================================
+
+from django.test import TestCase
+
+# Create your tests here.
+
+
+🟢 ============================================================================
+📍 ПУТЬ: projects\views.py
+📄 ФАЙЛ: views.py
+📊 РАЗМЕР: 0.1 KB | СТРОК: 3
+================================================================================
+
+from django.shortcuts import render
+
+# Create your views here.
 
 
 🟢 ============================================================================
@@ -392,6 +3007,50 @@ GitHub: https://github.com/begunko/COR
 
 
 🟢 ============================================================================
+📍 ПУТЬ: requirements.txt
+📄 ФАЙЛ: requirements.txt
+📊 РАЗМЕР: 0.4 KB | СТРОК: 36
+================================================================================
+
+asgiref
+attrs
+autobahn
+Automat
+cbor2
+cffi
+channels
+constantly
+cryptography
+daphne
+Django
+django-cors-headers
+djangorestframework
+djangorestframework_simplejwt
+hyperlink
+idna
+Incremental
+msgpack
+packaging
+pillow
+psycopg2-binary
+py-ubjson
+pyasn1
+pyasn1_modules
+pycparser
+PyJWT
+pyOpenSSL
+python-decouple
+service-identity
+sqlparse
+Twisted
+txaio
+typing_extensions
+tzdata
+ujson
+zope.interface
+
+
+🟢 ============================================================================
 📍 ПУТЬ: ROADMAP.md
 📄 ФАЙЛ: ROADMAP.md
 📊 РАЗМЕР: 10.6 KB | СТРОК: 179
@@ -579,2666 +3238,7 @@ COR Engine — это браузерный 3D-движок для **совмес
 
 
 🟢 ============================================================================
-📍 ПУТЬ: ai_create_asset.py
-📄 ФАЙЛ: ai_create_asset.py
-📊 РАЗМЕР: 5.5 KB | СТРОК: 171
-================================================================================
-
-# ai_create_asset.py (исправленная версия)
-import os
-import django
-import json
-import uuid
-
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
-django.setup()
-
-from assets.models import Asset
-from users.models import User  # ← исправлено: users.User вместо django User
-import ollama
-
-
-def generate_asset_with_ai(name, description, theme="gothic cemetery"):
-    """Генерирует ассет через AI"""
-
-    prompt = f"""
-Ты создаёшь 3D-ассет для игры в формате JSON.
-Название ассета: "{name}"
-Описание: "{description}"
-Тема: {theme}
-
-Создай JSON ассета в формате:
-{{
-    "name": "{name}",
-    "description": "{description}",
-    "tags": ["тег1", "тег2", "тег3"],
-    "data": {{
-        "children": [
-            {{
-                "name": "часть_1",
-                "geometry": "BoxGeometry|SphereGeometry|CylinderGeometry",
-                "color": "#HEX",
-                "position": [x, y, z],
-                "rotation": [rx, ry, rz],
-                "scale": [sx, sy, sz],
-                "roughness": 0.5,
-                "metalness": 0.1
-            }}
-        ]
-    }}
-}}
-
-Создай ассет из 5-15 примитивов, который выглядит как {theme}.
-Верни ТОЛЬКО JSON, без пояснений.
-"""
-
-    print(f"🤖 Генерирую ассет '{name}'...")
-
-    response = ollama.generate(
-        model="qwen2.5:14b", prompt=prompt, options={"temperature": 0.7}
-    )
-
-    text = response["response"].strip()
-
-    # Извлекаем JSON
-    if "```json" in text:
-        text = text.split("```json")[1].split("```")[0]
-    elif "```" in text:
-        text = text.split("```")[1].split("```")[0]
-
-    return json.loads(text)
-
-
-def create_asset_from_ai(name, description, user_email=None, theme="gothic cemetery"):
-    """Создаёт ассет в базе данных"""
-
-    # Получаем пользователя
-    user = None
-    if user_email:
-        try:
-            user = User.objects.get(email=user_email)  # ← теперь работает
-        except User.DoesNotExist:
-            print(f"⚠️ Пользователь {user_email} не найден, создаём без владельца")
-
-    # Генерируем содержимое
-    asset_data = generate_asset_with_ai(name, description, theme)
-
-    # Создаём ассет
-    asset = Asset.objects.create(
-        id=uuid.uuid4(),
-        name=asset_data.get("name", name),
-        description=asset_data.get("description", description),
-        data=asset_data.get("data", {"children": []}),
-        tags=asset_data.get("tags", [theme]),
-        created_by=user,
-        is_active=True,
-    )
-
-    # Подсчитываем количество детей
-    children_count = len(asset.data.get("children", []))
-
-    print(f"\n✅ Ассет создан!")
-    print(f"   ID: {asset.id}")
-    print(f"   Имя: {asset.name}")
-    print(f"   Элементов: {children_count}")
-    print(f"   Ссылка: http://192.168.1.41:8001/editor/asset/{asset.id}/")
-
-    return asset
-
-
-# Простая функция для быстрого теста без ввода
-def quick_create_asset(theme="grave"):
-    """Быстрое создание ассета без вопросов"""
-    themes = {
-        "grave": (
-            "Кладбищенское надгробие",
-            "Старое надгробие с крестом и мхом",
-            "каменное надгробие с крестом",
-        ),
-        "tree": (
-            "Мёртвое дерево",
-            "Сухое дерево с кривыми ветвями",
-            "мёртвое дерево с корнями",
-        ),
-        "angel": (
-            "Статуя ангела",
-            "Мраморный ангел на постаменте",
-            "статуя ангела скорби",
-        ),
-        "candle": (
-            "Старинный подсвечник",
-            "Кованый подсвечник со свечой",
-            "подсвечник со свечой",
-        ),
-        "gate": (
-            "Кованые ворота",
-            "Готические кованые ворота с орнаментом",
-            "кованые ворота",
-        ),
-        "tomb": (
-            "Семейный склеп",
-            "Каменный склеп с колоннами и крестом",
-            "склеп с колоннами",
-        ),
-    }
-
-    name, description, theme_desc = themes.get(theme, themes["grave"])
-
-    return create_asset_from_ai(
-        name=name,
-        description=description,
-        user_email=None,  # создаём без владельца
-        theme=theme_desc,
-    )
-
-
-if __name__ == "__main__":
-    import sys
-
-    print("🎨 Создание ассета через AI")
-    print("1 - Быстрое создание (надгробие)")
-    print("2 - Ангел")
-    print("3 - Кованые ворота")
-    print("4 - Склеп")
-    print("5 - Своя тема")
-
-    choice = input("\nВыбери (1-5): ").strip()
-
-    if choice == "1":
-        quick_create_asset("grave")
-    elif choice == "2":
-        quick_create_asset("angel")
-    elif choice == "3":
-        quick_create_asset("gate")
-    elif choice == "4":
-        quick_create_asset("tomb")
-    else:
-        theme_key = input("Тема (grave/tree/angel/candle/gate/tomb): ").strip()
-        quick_create_asset(theme_key)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: ai_create_asset_fixed.py
-📄 ФАЙЛ: ai_create_asset_fixed.py
-📊 РАЗМЕР: 9.4 KB | СТРОК: 287
-================================================================================
-
-#!/usr/bin/env python
-# ai_create_asset_fixed.py - Исправленная версия
-
-import os
-import sys
-import json
-import uuid
-import re
-
-sys.path.append("C:\\Dev\\COR")
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
-
-import django
-
-django.setup()
-
-from assets.models import Asset
-from users.models import User
-import ollama
-
-
-def extract_json(text):
-    """Надёжное извлечение JSON из текста"""
-    # Убираем markdown-обёртку
-    if "```json" in text:
-        text = text.split("```json")[1].split("```")[0]
-    elif "```" in text:
-        text = text.split("```")[1].split("```")[0]
-
-    # Ищем полный JSON объект { ... } с учётом вложенности
-    brace_count = 0
-    start = -1
-
-    for i, char in enumerate(text):
-        if char == "{":
-            if brace_count == 0:
-                start = i
-            brace_count += 1
-        elif char == "}":
-            brace_count -= 1
-            if brace_count == 0 and start != -1:
-                return text[start : i + 1]
-
-    # Если не нашли объект, ищем массив
-    start = text.find("[")
-    if start != -1:
-        end = text.rfind("]")
-        if end != -1:
-            return text[start : end + 1]
-
-    return text.strip()
-
-
-def generate_asset_with_ai(name, description, theme="кладбище готика"):
-    """Генерирует ассет через AI"""
-
-    prompt = f"""
-Ты создаёшь 3D-ассет для игры в жанре тёмное фэнтези/готика.
-Название: "{name}"
-Описание: "{description}"
-Тема: {theme}
-
-Создай JSON в ТОЧНО таком формате (замени ... на свои значения, НО сохрани структуру):
-{{
-    "name": "{name}",
-    "description": "{description}",
-    "tags": ["готика", "кладбище"],
-    "data": {{
-        "children": [
-            {{
-                "name": "основание",
-                "geometry": "BoxGeometry",
-                "color": "#4a4a4a",
-                "position": [0, 0, 0],
-                "rotation": [0, 0, 0],
-                "scale": [0.8, 0.1, 0.8]
-            }},
-            {{
-                "name": "вертикаль",
-                "geometry": "BoxGeometry", 
-                "color": "#5a5a5a",
-                "position": [0, 0.5, 0],
-                "rotation": [0, 0, 0],
-                "scale": [0.2, 0.8, 0.2]
-            }},
-            {{
-                "name": "верхушка",
-                "geometry": "SphereGeometry",
-                "color": "#6a6a6a",
-                "position": [0, 0.95, 0],
-                "rotation": [0, 0, 0],
-                "scale": [0.25, 0.15, 0.25]
-            }}
-        ]
-    }}
-}}
-
-Верни ТОЛЬКО JSON объект, начинающийся с {{ и заканчивающийся }}. Никакого текста до или после JSON.
-"""
-
-    print(f"🤖 Генерирую ассет '{name}'...")
-
-    try:
-        response = ollama.generate(
-            model="qwen2.5:14b",
-            prompt=prompt,
-            options={
-                "temperature": 0.5,  # уменьшаем креативность для стабильности
-                "num_predict": 1500,
-            },
-        )
-
-        text = response["response"].strip()
-        print(f"📝 Ответ AI (первые 300 символов):\n{text[:300]}...")
-
-        # Извлекаем JSON
-        json_text = extract_json(text)
-        print(f"🔍 Извлечён JSON (первые 200 символов):\n{json_text[:200]}...")
-
-        # Пробуем распарсить
-        data = json.loads(json_text)
-
-        # Проверяем структуру
-        if "data" not in data:
-            data["data"] = {"children": []}
-        if "children" not in data["data"]:
-            data["data"]["children"] = []
-
-        # Убеждаемся, что name правильный
-        if data.get("name") != name:
-            data["name"] = name
-
-        # Подсчитываем детей
-        children_count = len(data["data"]["children"])
-        print(f"📊 В ассете {children_count} элементов")
-
-        return data
-
-    except json.JSONDecodeError as e:
-        print(f"❌ Ошибка парсинга JSON: {e}")
-        print(f"📄 Проблемный текст:\n{text[:500]}")
-
-        # Возвращаем шаблонный ассет
-        return {
-            "name": name,
-            "description": description,
-            "tags": ["готика", "кладбище", "ai-fallback"],
-            "data": {
-                "children": [
-                    {
-                        "name": "надгробие",
-                        "geometry": "BoxGeometry",
-                        "color": "#5a5a5a",
-                        "position": [0, 0.5, 0],
-                        "rotation": [0, 0, 0],
-                        "scale": [0.6, 0.8, 0.15],
-                    },
-                    {
-                        "name": "крест",
-                        "geometry": "CylinderGeometry",
-                        "color": "#4a4a4a",
-                        "position": [0, 1.0, 0.05],
-                        "rotation": [0, 0, 0],
-                        "scale": [0.08, 0.8, 0.08],
-                    },
-                ]
-            },
-        }
-    except Exception as e:
-        print(f"❌ Другая ошибка: {e}")
-        raise
-
-
-def create_asset_from_ai(name, description, user_email=None, theme="кладбище готика"):
-    """Создаёт ассет в базе данных"""
-
-    # Получаем пользователя
-    user = None
-    if user_email:
-        try:
-            user = User.objects.get(email=user_email)
-        except User.DoesNotExist:
-            print(f"⚠️ Пользователь {user_email} не найден")
-
-    # Генерируем содержимое
-    asset_data = generate_asset_with_ai(name, description, theme)
-
-    # Создаём ассет
-    asset = Asset.objects.create(
-        id=uuid.uuid4(),
-        name=asset_data.get("name", name),
-        description=asset_data.get("description", description),
-        data=asset_data.get("data", {"children": []}),
-        tags=asset_data.get("tags", ["готика", "кладбище"]),
-        created_by=user,
-        is_active=True,
-    )
-
-    # Подсчитываем количество детей
-    children_count = len(asset.data.get("children", []))
-
-    print(f"\n✅ Ассет создан!")
-    print(f"   ID: {asset.id}")
-    print(f"   Имя: {asset.name}")
-    print(f"   Элементов: {children_count}")
-    print(f"   Ссылка: http://192.168.1.41:8001/editor/asset/{asset.id}/")
-
-    return asset
-
-
-# Готовые шаблоны
-GRAVEYARD_ASSETS = {
-    "tombstone": {
-        "name": "Старое надгробие",
-        "description": "Каменное надгробие с трещинами и мхом",
-        "theme": "готическое надгробие, камень",
-    },
-    "cross": {
-        "name": "Кованый крест",
-        "description": "Чёрный кованый крест с ржавчиной",
-        "theme": "кладбищенский кованый крест",
-    },
-    "angel": {
-        "name": "Скорбящий ангел",
-        "description": "Каменная статуя ангела на постаменте",
-        "theme": "ангел на могиле, каменная статуя",
-    },
-    "crypt": {
-        "name": "Семейный склеп",
-        "description": "Небольшой каменный склеп с крестом",
-        "theme": "каменный склеп, фамильная усыпальница",
-    },
-    "gate": {
-        "name": "Кованые ворота",
-        "description": "Чёрные кованые ворота с пиками",
-        "theme": "кованые ворота, кладбищенские ворота",
-    },
-    "lantern": {
-        "name": "Кладбищенский фонарь",
-        "description": "Старый чугунный фонарь с тусклым светом",
-        "theme": "чугунный фонарь, освещение кладбища",
-    },
-}
-
-
-def quick_create(asset_key):
-    """Быстрое создание ассета по ключу"""
-    if asset_key not in GRAVEYARD_ASSETS:
-        print(f"❌ Неизвестный тип: {asset_key}")
-        print(f"Доступно: {', '.join(GRAVEYARD_ASSETS.keys())}")
-        return
-
-    asset_info = GRAVEYARD_ASSETS[asset_key]
-    return create_asset_from_ai(
-        name=asset_info["name"],
-        description=asset_info["description"],
-        user_email=None,
-        theme=asset_info["theme"],
-    )
-
-
-if __name__ == "__main__":
-    print("🎨 Создание кладбищенских ассетов через AI")
-    print("\nДоступные типы:")
-    for key, info in GRAVEYARD_ASSETS.items():
-        print(f"   {key}: {info['name']}")
-
-    print("\n1 - Надгробие")
-    print("2 - Крест")
-    print("3 - Ангел")
-    print("4 - Склеп")
-    print("5 - Ворота")
-    print("6 - Фонарь")
-
-    choice = input("\nВыбери (1-6): ").strip()
-
-    mapping = {
-        "1": "tombstone",
-        "2": "cross",
-        "3": "angel",
-        "4": "crypt",
-        "5": "gate",
-        "6": "lantern",
-    }
-
-    asset_key = mapping.get(choice, "tombstone")
-    quick_create(asset_key)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: ai_fill_chunk.py
-📄 ФАЙЛ: ai_fill_chunk.py
-📊 РАЗМЕР: 5.7 KB | СТРОК: 158
-================================================================================
-
-# ai_fill_chunk.py
-import os
-import django
-import json
-
-# Настройка Django
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
-django.setup()
-
-from scenes.models import Chunk, WorldObject, World
-import ollama
-
-
-def generate_objects_for_chunk(chunk):
-    """Генерирует объекты для чанка через AI"""
-
-    # Формируем запрос к нейросети
-    prompt = f"""
-Ты генератор 3D-объектов для игры. Чанк имеет координаты: Q={chunk.grid_q}, R={chunk.grid_r}, Y={chunk.grid_y}.
-
-Создай 5-10 объектов для кладбищенского/готического чанка. Объекты должны быть подходящими для темы "кладбище, некрополь, готика".
-
-Верни ТОЛЬКО JSON массив объектов. Формат каждого объекта:
-{{
-    "name": "название_объекта",
-    "geometry": "BoxGeometry|SphereGeometry|CylinderGeometry",
-    "color": "#HEX",
-    "position": [x, y, z],
-    "scale": [sx, sy, sz]
-}}
-
-Позиции x и z должны быть в пределах от -15 до 15.
-y должен быть 0 (на земле).
-Разнообразь цвета и размеры.
-
-Примеры объектов:
-- Надгробие: {{"name": "tombstone", "geometry": "BoxGeometry", "color": "#808080", "position": [2,0,3], "scale": [0.6,0.8,0.15]}}
-- Крест: {{"name": "cross", "geometry": "CylinderGeometry", "color": "#4a4a4a", "position": [-3,0,1], "scale": [0.08,1.2,0.08]}}
-- Дерево: {{"name": "dead_tree", "geometry": "CylinderGeometry", "color": "#2a1a0a", "position": [5,0,-2], "scale": [0.2,1.5,0.2]}}
-
-Создай разнообразные объекты, подходящие для кладбища.
-"""
-
-    print(
-        f"🤖 Запрашиваю AI для чанка ({chunk.grid_q}, {chunk.grid_r}, {chunk.grid_y})..."
-    )
-
-    try:
-        response = ollama.generate(
-            model="qwen2.5:14b",
-            prompt=prompt,
-            options={"temperature": 0.8},  # повышаем креативность
-        )
-
-        # Пробуем распарсить JSON
-        text = response["response"].strip()
-
-        # Ищем JSON в ответе (может быть обёрнут в ```json ... ```)
-        if "```json" in text:
-            text = text.split("```json")[1].split("```")[0]
-        elif "```" in text:
-            text = text.split("```")[1].split("```")[0]
-
-        objects = json.loads(text)
-
-        # Если вернулся не список, а объект с полем objects
-        if isinstance(objects, dict) and "objects" in objects:
-            objects = objects["objects"]
-
-        return objects
-    except Exception as e:
-        print(f"❌ Ошибка: {e}")
-        print(f"Ответ AI: {response['response'][:200]}...")
-        return []
-
-
-def fill_chunk(chunk_id):
-    """Заполняет чанк объектами"""
-
-    # Получаем чанк
-    try:
-        chunk = Chunk.objects.get(id=chunk_id)
-    except Chunk.DoesNotExist:
-        print(f"❌ Чанк {chunk_id} не найден")
-        return
-
-    print(f"📦 Чанк: ({chunk.grid_q}, {chunk.grid_r}, {chunk.grid_y})")
-    print(f"🌍 Мир: {chunk.world.name if chunk.world else 'Нет мира'}")
-
-    # Генерируем объекты
-    objects = generate_objects_for_chunk(chunk)
-
-    if not objects:
-        print("❌ Не удалось сгенерировать объекты")
-        return
-
-    print(f"✅ Сгенерировано {len(objects)} объектов")
-
-    # Сохраняем объекты
-    created = 0
-    for obj_data in objects:
-        try:
-            # Проверяем обязательные поля
-            name = obj_data.get("name", "ai_object")
-            geometry = obj_data.get("geometry", "BoxGeometry")
-            color = obj_data.get("color", "#808080")
-            pos = obj_data.get("position", [0, 0, 0])
-            scale = obj_data.get("scale", [1, 1, 1])
-
-            # Создаём объект
-            world_obj = WorldObject.objects.create(
-                world=chunk.world,
-                chunk_q=chunk.grid_q,
-                chunk_r=chunk.grid_r,
-                chunk_y=chunk.grid_y,
-                name=name,
-                object_type="mesh",
-                position_x=float(pos[0]),
-                position_y=float(pos[1]),
-                position_z=float(pos[2]),
-                scale_x=float(scale[0]),
-                scale_y=float(scale[1]),
-                scale_z=float(scale[2]),
-                properties={
-                    "geometry": geometry,
-                    "color": color,
-                    "ai_generated": True,
-                    "chunk_coords": {
-                        "q": chunk.grid_q,
-                        "r": chunk.grid_r,
-                        "y": chunk.grid_y,
-                    },
-                },
-            )
-            created += 1
-            print(f"   ✅ {name} на ({pos[0]}, {pos[1]}, {pos[2]})")
-        except Exception as e:
-            print(f"   ❌ Ошибка создания объекта: {e}")
-
-    # Обновляем статус чанка
-    chunk.chunk_type = "full"
-    chunk.save(update_fields=["chunk_type"])
-
-    print(f"\n🎉 Готово! Создано {created} объектов в чанке")
-    return created
-
-
-if __name__ == "__main__":
-    import sys
-
-    # ID чанка из ссылки
-    chunk_id = "a9603ca8-e393-4299-9633-77700b9fe424"
-
-    if len(sys.argv) > 1:
-        chunk_id = sys.argv[1]
-
-    print(f"🚀 Запуск заполнения чанка {chunk_id}...")
-    fill_chunk(chunk_id)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: ai_mass_asset_generator.py
-📄 ФАЙЛ: ai_mass_asset_generator.py
-📊 РАЗМЕР: 10.7 KB | СТРОК: 260
-================================================================================
-
-#!/usr/bin/env python
-# ai_mass_asset_generator.py - Генератор сложных ассетов на всю ночь
-
-import os
-import sys
-import json
-import uuid
-import time
-import random
-from datetime import datetime
-
-sys.path.append("C:\\Dev\\COR")
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
-
-import django
-
-django.setup()
-
-from assets.models import Asset
-from users.models import User
-import ollama
-
-# Список эпичных тем для генерации
-EPIC_THEMES = [
-    # Кладбищенские
-    "Монументальный готический склеп с колоннами и витражами",
-    "Статуя архангела Михаила с мечом и щитом",
-    "Кельтский крест со спиральными узорами",
-    "Мавзолей семьи с мраморными львами",
-    "Чугунная часовня с остроконечным шпилем",
-    # Фэнтези
-    "Древний храм с рунами и статуями",
-    "Магический алтарь с кристаллами",
-    "Трон из костей дракона",
-    "Портал в другой мир с рунами",
-    "Лесной алтарь друидов",
-    # Средневековые
-    "Рыцарский доспех на постаменте",
-    "Средневековый колодец с цепью",
-    "Кузнечная наковальня с инструментами",
-    "Осадная катапульта",
-    "Королевский трон из тёмного дерева",
-    # Мрачные/Хоррор
-    "Виселица с петлёй",
-    "Алтарь жертвоприношений с черепами",
-    "Заточенный в цепях скелет",
-    "Гигантский паук из чёрного металла",
-    "Книга заклинаний на аналое",
-]
-
-# Список стилей
-STYLES = [
-    "готический",
-    "мрачный",
-    "величественный",
-    "жуткий",
-    "эпический",
-    "детализированный",
-    "реалистичный",
-    "фэнтезийный",
-]
-
-
-def extract_json(text):
-    """Надёжное извлечение JSON"""
-    # Убираем markdown
-    if "```json" in text:
-        text = text.split("```json")[1].split("```")[0]
-    elif "```" in text:
-        text = text.split("```")[1].split("```")[0]
-
-    # Ищем полный JSON объект
-    brace_count = 0
-    start = -1
-    for i, char in enumerate(text):
-        if char == "{":
-            if brace_count == 0:
-                start = i
-            brace_count += 1
-        elif char == "}":
-            brace_count -= 1
-            if brace_count == 0 and start != -1:
-                return text[start : i + 1]
-    return text.strip()
-
-
-def generate_complex_asset(theme, style):
-    """Генерирует сложный ассет с 15-30 примитивами"""
-
-    prompt = f"""
-Ты мастер 3D-моделирования. Создай ОЧЕНЬ ДЕТАЛИЗИРОВАННЫЙ ассет для игры.
-Тема: {theme}
-Стиль: {style}
-
-ТРЕБОВАНИЯ:
-- Используй 15-30 примитивов (BoxGeometry, SphereGeometry, CylinderGeometry, TorusGeometry)
-- Создай сложную композицию с мелкими деталями
-- Добавь текстуры через roughness (0.2-0.9) и metalness (0-0.9)
-- Цвета должны быть мрачными: #1a1a1a, #2a2a2a, #3a3a3a, #4a4a4a, #8B4513, #5a3a2a
-- Добавь элементы: трещины, сколы, паутину, мох, ржавчину
-- Используй разные геометрии: колонны, арки, шипы, цепи, свечи, черепа, крылья
-
-Пример сложного ассета (часовня):
-{{
-    "name": "Готическая часовня",
-    "description": "Мрачная часовня с остроконечными башнями",
-    "tags": ["готика", "часовня", "детализированный"],
-    "data": {{
-        "children": [
-            {{"name": "фундамент", "geometry": "BoxGeometry", "color": "#3a3a3a", "position": [0,0,0], "scale": [3,0.2,2.5]}},
-            {{"name": "стены", "geometry": "BoxGeometry", "color": "#4a4a4a", "position": [0,1.5,0], "scale": [2.5,2.8,2]}},
-            {{"name": "крыша_левая", "geometry": "CylinderGeometry", "color": "#2a2a2a", "position": [-0.8,3,0.8], "rotation": [0,0,0.5], "scale": [0.6,1.2,0.6]}},
-            {{"name": "крыша_правая", "geometry": "CylinderGeometry", "color": "#2a2a2a", "position": [0.8,3,-0.8], "rotation": [0,0,-0.5], "scale": [0.6,1.2,0.6]}},
-            {{"name": "шпиль_центр", "geometry": "CylinderGeometry", "color": "#1a1a1a", "position": [0,3.5,0], "scale": [0.15,2,0.15]}},
-            {{"name": "крест", "geometry": "Group", "children": [
-                {{"name": "верт", "geometry": "BoxGeometry", "color": "#666", "scale": [0.05,0.4,0.05]}},
-                {{"name": "гориз", "geometry": "BoxGeometry", "color": "#666", "position": [0,0.2,0], "scale": [0.25,0.05,0.05]}}
-            ], "position": [0,4.5,0]}},
-            {{"name": "окно_витраж", "geometry": "BoxGeometry", "color": "#2a1a4a", "position": [0,2.5,1.1], "scale": [1,1.2,0.05], "material": {{"emissive": "#4a2a6a", "opacity": 0.5}}}},
-            {{"name": "колонна_левая", "geometry": "CylinderGeometry", "color": "#555", "position": [-1.1,1.5,1.1], "scale": [0.12,2.5,0.12]}},
-            {{"name": "колонна_правая", "geometry": "CylinderGeometry", "color": "#555", "position": [1.1,1.5,1.1], "scale": [0.12,2.5,0.12]}},
-            {{"name": "арка", "geometry": "TorusGeometry", "color": "#444", "position": [0,2.8,1.1], "rotation": [0,0,1.57], "scale": [0.6,0.08,0.6]}},
-            {{"name": "горгулья_левая", "geometry": "Group", "children": [
-                {{"name": "тело", "geometry": "SphereGeometry", "color": "#333", "scale": [0.08,0.06,0.1]}},
-                {{"name": "крыло", "geometry": "BoxGeometry", "color": "#333", "rotation": [0.3,0.5,0], "scale": [0.12,0.03,0.06]}}
-            ], "position": [-1.2,2.8,1.2]}},
-            {{"name": "свеча_левая", "geometry": "CylinderGeometry", "color": "#8B4513", "position": [-0.4,0.8,0.8], "scale": [0.05,0.2,0.05]}},
-            {{"name": "свеча_свет", "geometry": "PointLight", "color": "#ffaa44", "position": [-0.4,0.9,0.8], "intensity": 0.8}},
-            {{"name": "мох_угол", "geometry": "SphereGeometry", "color": "#2a4a1a", "position": [1,0.2,1], "scale": [0.15,0.05,0.1], "material": {{"roughness": 0.9}}}}
-        ]
-    }}
-}}
-
-Теперь создай свой уникальный ассет для "{theme}" в {style} стиле. Верни ТОЛЬКО JSON.
-"""
-
-    print(f"🎨 Генерирую: {theme}")
-    print(f"   Стиль: {style}")
-
-    try:
-        response = ollama.generate(
-            model="qwen2.5:14b",
-            prompt=prompt,
-            options={
-                "temperature": 0.9,  # Высокая креативность!
-                "num_predict": 3000,
-            },
-        )
-
-        text = response["response"].strip()
-        json_text = extract_json(text)
-        data = json.loads(json_text)
-
-        children_count = len(data.get("data", {}).get("children", []))
-        print(f"   ✅ Создано {children_count} примитивов")
-
-        return data
-
-    except Exception as e:
-        print(f"   ❌ Ошибка: {e}")
-        return None
-
-
-def create_asset_from_ai(theme, style, index):
-    """Создаёт один ассет"""
-
-    name = f"{theme[:40]}"
-    description = f"{style.capitalize()} {theme} созданный AI для некрополя COR"
-
-    asset_data = generate_complex_asset(theme, style)
-
-    if not asset_data:
-        return None
-
-    asset = Asset.objects.create(
-        id=uuid.uuid4(),
-        name=asset_data.get("name", name[:50]),
-        description=asset_data.get("description", description),
-        data=asset_data.get("data", {"children": []}),
-        tags=asset_data.get("tags", [style, "ai-generated", "complex"]),
-        created_by=None,
-        is_active=True,
-    )
-
-    children_count = len(asset.data.get("children", []))
-    print(f"   💾 Сохранён: {asset.name} ({children_count} элементов)")
-    print(f"   🔗 http://192.168.1.41:8001/editor/asset/{asset.id}/")
-
-    return asset
-
-
-def mass_generate_assets(count=50, delay=30):
-    """Массовая генерация ассетов"""
-
-    print("=" * 60)
-    print("🪦 MASSIVE AI ASSET GENERATOR")
-    print(f"   Время запуска: {datetime.now().strftime('%H:%M:%S')}")
-    print(f"   Будет создано: {count} ассетов")
-    print(f"   Пауза между: {delay} секунд")
-    print("=" * 60)
-
-    created = 0
-    failed = 0
-
-    for i in range(count):
-        print(f"\n[{i+1}/{count}] " + "=" * 50)
-
-        # Выбираем случайную тему и стиль
-        theme = random.choice(EPIC_THEMES)
-        style = random.choice(STYLES)
-
-        start_time = time.time()
-        asset = create_asset_from_ai(theme, style, i + 1)
-
-        elapsed = time.time() - start_time
-        print(f"   ⏱️ Время генерации: {elapsed:.1f} сек")
-
-        if asset:
-            created += 1
-        else:
-            failed += 1
-
-        # Статистика
-        print(f"\n📊 Прогресс: {created} создано, {failed} ошибок")
-
-        # Пауза перед следующим (чтобы не перегружать)
-        if i < count - 1:
-            print(f"💤 Пауза {delay} секунд...")
-            time.sleep(delay)
-
-    print("\n" + "=" * 60)
-    print("🎉 ГЕНЕРАЦИЯ ЗАВЕРШЕНА!")
-    print(f"   ✅ Создано: {created}")
-    print(f"   ❌ Ошибок: {failed}")
-    print(f"   ⏰ Время окончания: {datetime.now().strftime('%H:%M:%S')}")
-    print("=" * 60)
-
-
-if __name__ == "__main__":
-    import sys
-
-    # По умолчанию 20 ассетов на ночь (20 * 30 сек = 10 минут)
-    # Можно увеличить до 100 (50 минут)
-    count = 20
-
-    if len(sys.argv) > 1:
-        try:
-            count = int(sys.argv[1])
-        except:
-            pass
-
-    print(f"🚀 Запуск массовой генерации {count} ассетов")
-    confirm = input(
-        f"Создать {count} сложных ассетов? Это займёт ~{count * 35 // 60} минут (y/n): "
-    )
-
-    if confirm.lower() == "y":
-        mass_generate_assets(count=count, delay=30)
-    else:
-        print("Отменено. Спокойной ночи!")
-
-
-🟢 ============================================================================
-📍 ПУТЬ: ai_mass_asset_generator_advanced.py
-📄 ФАЙЛ: ai_mass_asset_generator_advanced.py
-📊 РАЗМЕР: 10.5 KB | СТРОК: 303
-================================================================================
-
-#!/usr/bin/env python
-# ai_mass_asset_generator_advanced.py
-
-import os
-import sys
-import json
-import uuid
-import time
-import random
-from datetime import datetime
-
-sys.path.append("C:\\Dev\\COR")
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
-
-import django
-
-django.setup()
-
-from assets.models import Asset
-from users.models import User
-import ollama
-
-# ===== НАСТРОЙКИ СЛОЖНОСТИ =====
-COMPLEXITY_SETTINGS = {
-    "low": {
-        "name": "Простой",
-        "min_primitives": 5,
-        "max_primitives": 12,
-        "temperature": 0.6,
-        "time_minutes": 2,
-    },
-    "medium": {
-        "name": "Средний",
-        "min_primitives": 12,
-        "max_primitives": 25,
-        "temperature": 0.7,
-        "time_minutes": 3,
-    },
-    "high": {
-        "name": "Сложный",
-        "min_primitives": 25,
-        "max_primitives": 50,
-        "temperature": 0.8,
-        "time_minutes": 5,
-    },
-    "epic": {
-        "name": "Эпический",
-        "min_primitives": 50,
-        "max_primitives": 100,
-        "temperature": 0.9,
-        "time_minutes": 8,
-    },
-    "insane": {
-        "name": "Безумный",
-        "min_primitives": 100,
-        "max_primitives": 200,
-        "temperature": 1.0,
-        "time_minutes": 15,
-    },
-}
-
-# Эпичные темы
-EPIC_THEMES = [
-    "Готический собор с горгульями и шпилями",
-    "Королевская усыпальница с мраморными саркофагами",
-    "Алтарь древних богов с жертвенным камнем",
-    "Портал в измерение мёртвых",
-    "Лабиринт с черепами и светильниками",
-    "Тронный зал короля-лича",
-    "Башня некроманта с книгами и зельями",
-    "Катакомбы с нишами и костницами",
-    "Висячий сад с плакучими ивами",
-    "Мавзолей семьи с витражами",
-]
-
-
-def extract_json(text):
-    """Надёжное извлечение JSON"""
-    if "```json" in text:
-        text = text.split("```json")[1].split("```")[0]
-    elif "```" in text:
-        text = text.split("```")[1].split("```")[0]
-
-    brace_count = 0
-    start = -1
-    for i, char in enumerate(text):
-        if char == "{":
-            if brace_count == 0:
-                start = i
-            brace_count += 1
-        elif char == "}":
-            brace_count -= 1
-            if brace_count == 0 and start != -1:
-                return text[start : i + 1]
-    return text.strip()
-
-
-def generate_epic_asset(theme, complexity):
-    """Генерирует эпический ассет с кучей примитивов"""
-
-    settings = COMPLEXITY_SETTINGS[complexity]
-    target_min = settings["min_primitives"]
-    target_max = settings["max_primitives"]
-
-    print(f"🎨 Генерирую {settings['name']} ассет")
-    print(f"   Цель: {target_min}-{target_max} примитивов")
-
-    prompt = f"""
-Ты мастер 3D-моделирования экстра-класса. Создай ОЧЕНЬ ДЕТАЛИЗИРОВАННЫЙ ассет.
-
-Тема: {theme}
-Сложность: {settings['name'].upper()} УРОВЕНЬ
-Цель: создать {target_min}-{target_max} примитивов (ОЧЕНЬ ВАЖНО!)
-
-ТРЕБОВАНИЯ К КАЧЕСТВУ:
-- МНОГО мелких деталей (шипы, цепи, свечи, черепа, статуэтки)
-- Разные материалы: камень (roughness 0.7, metalness 0.1), металл (0.3, 0.8), дерево (0.8, 0)
-- Эффекты: паутина (opacity 0.3), туман, свечение (emissive)
-- Сложные формы: арки, колонны, своды, лестницы
-- Добавь 5-10 декоративных элементов
-
-ИСПОЛЬЗУЙ ЭТИ ГЕОМЕТРИИ:
-- BoxGeometry — стены, блоки
-- CylinderGeometry — колонны, башни
-- SphereGeometry — купола, украшения
-- TorusGeometry — арки, кольца
-- TorusKnotGeometry — сложные узоры
-- ConeGeometry — шпили, пирамиды
-
-ЧЕМ БОЛЬШЕ ПРИМИТИВОВ, ТЕМ ЛУЧШЕ! Стремись к максимальной детализации.
-
-Пример структуры ответа (НО СОЗДАЙ СВОЙ УНИКАЛЬНЫЙ!):
-{{
-    "name": "{theme[:40]}",
-    "description": "Эпический {settings['name'].lower()} ассет в готическом стиле",
-    "tags": ["эпический", "готика", "детализированный"],
-    "data": {{
-        "children": [
-            {{"name": "основание_1", "geometry": "BoxGeometry", "color": "#3a3a3a", "position": [0,0,0], "scale": [3,0.2,3]}},
-            {{"name": "колонна_1", "geometry": "CylinderGeometry", "color": "#555", "position": [-1.2,1.5,-1.2], "scale": [0.15,2.5,0.15]}},
-            {{"name": "арка_1", "geometry": "TorusGeometry", "color": "#444", "position": [0,2,0], "rotation": [1.57,0,0], "scale": [1.2,0.08,0.5]}},
-            ... (и так далее до {target_max} элементов)
-        ]
-    }}
-}}
-
-Верни ТОЛЬКО JSON. НЕ ЭКОНОМЬ НА ДЕТАЛЯХ!
-"""
-
-    try:
-        response = ollama.generate(
-            model="qwen2.5:14b",
-            prompt=prompt,
-            options={
-                "temperature": settings["temperature"],
-                "num_predict": 8000,  # Больше токенов для сложных ассетов
-                "num_ctx": 8192,
-            },
-        )
-
-        text = response["response"].strip()
-        json_text = extract_json(text)
-        data = json.loads(json_text)
-
-        children_count = len(data.get("data", {}).get("children", []))
-        print(f"   ✅ Создано {children_count} примитивов из {target_max} целевых")
-
-        # Оценка качества
-        if children_count >= target_min:
-            print(f"   🌟 Достигнут целевой уровень!")
-        else:
-            print(f"   ⚠️ Маловато, но принято")
-
-        return data
-
-    except Exception as e:
-        print(f"   ❌ Ошибка: {e}")
-        return None
-
-
-def create_asset_from_ai(theme, complexity, index):
-    """Создаёт ассет"""
-
-    settings = COMPLEXITY_SETTINGS[complexity]
-
-    asset_data = generate_epic_asset(theme, complexity)
-
-    if not asset_data:
-        return None
-
-    asset = Asset.objects.create(
-        id=uuid.uuid4(),
-        name=asset_data.get("name", theme[:50]),
-        description=asset_data.get(
-            "description", f'{settings["name"]} ассет темы {theme}'
-        ),
-        data=asset_data.get("data", {"children": []}),
-        tags=asset_data.get("tags", [settings["name"], "ai-generated", "complex"]),
-        created_by=None,
-        is_active=True,
-    )
-
-    children_count = len(asset.data.get("children", []))
-    print(f"   💾 Сохранён: {asset.name[:50]}... ({children_count} элементов)")
-    print(f"   🔗 http://192.168.1.41:8001/editor/asset/{asset.id}/")
-
-    return asset
-
-
-def mass_generate_assets(count=10, complexity="high", delay=60):
-    """Массовая генерация"""
-
-    settings = COMPLEXITY_SETTINGS[complexity]
-    estimated_time = count * settings["time_minutes"]
-
-    print("=" * 70)
-    print("🏰 MASSIVE AI EPIC ASSET GENERATOR")
-    print(f"   ⏰ Время запуска: {datetime.now().strftime('%H:%M:%S')}")
-    print(f"   📦 Сложность: {settings['name']}")
-    print(
-        f"   🎯 Примитивов: {settings['min_primitives']}-{settings['max_primitives']}"
-    )
-    print(f"   🔢 Количество: {count} ассетов")
-    print(f"   ⏱️ Примерное время: {estimated_time} минут")
-    print(f"   ⏸️ Пауза между: {delay} секунд")
-    print("=" * 70)
-
-    created = 0
-    failed = 0
-
-    for i in range(count):
-        print(f"\n[{i+1}/{count}] " + "=" * 60)
-
-        theme = random.choice(EPIC_THEMES)
-
-        start_time = time.time()
-        asset = create_asset_from_ai(theme, complexity, i + 1)
-
-        elapsed = time.time() - start_time
-        print(f"   ⏱️ Время: {elapsed:.1f} сек")
-
-        if asset:
-            created += 1
-        else:
-            failed += 1
-
-        # Прогресс
-        print(f"\n📊 Прогресс: ✅{created} ❌{failed}")
-
-        # Пауза
-        if i < count - 1:
-            mins = delay // 60
-            secs = delay % 60
-            print(f"💤 Пауза {mins}м {secs}с...")
-            time.sleep(delay)
-
-    print("\n" + "=" * 70)
-    print("🎉 ГЕНЕРАЦИЯ ЗАВЕРШЕНА!")
-    print(f"   ✅ Создано: {created}")
-    print(f"   ❌ Ошибок: {failed}")
-    print(f"   ⏰ Время окончания: {datetime.now().strftime('%H:%M:%S')}")
-    print("=" * 70)
-
-
-if __name__ == "__main__":
-    print("🏰 ВЫБОР СЛОЖНОСТИ:")
-    print("1 - Простой (5-12 элементов)")
-    print("2 - Средний (12-25 элементов)")
-    print("3 - Сложный (25-50 элементов)")
-    print("4 - Эпический (50-100 элементов)")
-    print("5 - БЕЗУМНЫЙ (100-200 элементов) — ОСТОРОЖНО!")
-
-    choice = input("\nВыбери (1-5): ").strip()
-
-    complexity_map = {
-        "1": "low",
-        "2": "medium",
-        "3": "high",
-        "4": "epic",
-        "5": "insane",
-    }
-
-    complexity = complexity_map.get(choice, "high")
-    settings = COMPLEXITY_SETTINGS[complexity]
-
-    if complexity == "insane":
-        print("\n⚠️ ВНИМАНИЕ! Безумный уровень:")
-        print("   - Каждый ассет будет создаваться 10-15 минут")
-        print("   - Может сильно нагрузить систему")
-        confirm = input("   Продолжить? (y/n): ")
-        if confirm.lower() != "y":
-            print("Отменено")
-            exit()
-
-    count = input(f"\nСколько ассетов создать? (рекомендуется 5-20): ").strip()
-    count = int(count) if count.isdigit() else 10
-
-    delay = input(
-        f"Пауза между ассетами (сек, по умолч. {60 if complexity == 'insane' else 30}): "
-    ).strip()
-    delay = int(delay) if delay.isdigit() else (60 if complexity == "insane" else 30)
-
-    mass_generate_assets(count=count, complexity=complexity, delay=delay)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: assets/admin.py
-📄 ФАЙЛ: admin.py
-📊 РАЗМЕР: 1.9 KB | СТРОК: 65
-================================================================================
-
-# assets/admin.py
-from django.contrib import admin
-from django.utils.html import format_html
-from .models import Asset
-
-
-@admin.register(Asset)
-class AssetAdmin(admin.ModelAdmin):
-    list_display = [
-        "name",
-        "children_count",
-        "has_animation",
-        "tags_list",
-        "created_by",
-        "is_active",
-        "open_editor",
-    ]
-    list_filter = ["is_active", "created_at"]
-    search_fields = ["name", "description"]
-    readonly_fields = ["created_at", "updated_at"]
-
-    fieldsets = (
-        ("Основное", {"fields": ("name", "description", "created_by")}),
-        (
-            "Данные ассета",
-            {
-                "fields": ("data",),
-                "description": "JSON с описанием всех дочерних элементов",
-            },
-        ),
-        (
-            "Анимация",
-            {
-                "fields": ("animation",),
-                "description": "Типы: rotate, flicker, sway, blink, path",
-            },
-        ),
-        ("Метаданные", {"fields": ("tags", "thumbnail")}),
-        ("Статус", {"fields": ("is_active", "created_at", "updated_at")}),
-    )
-
-    def children_count(self, obj):
-        return obj.children_count
-
-    children_count.short_description = "Элементов"
-
-    def has_animation(self, obj):
-        return "✅" if obj.has_animation else "—"
-
-    has_animation.short_description = "Аним."
-
-    def tags_list(self, obj):
-        return ", ".join(obj.tags[:5]) if obj.tags else "—"
-
-    tags_list.short_description = "Теги"
-
-    def open_editor(self, obj):
-        url = f"/editor/asset/{obj.id}/"
-        return format_html(
-            '<a href="{}" target="_blank" style="background: #ff6600; color: white; '
-            'padding: 5px 15px; border-radius: 5px; text-decoration: none;">🎨 Редактировать</a>',
-            url,
-        )
-
-    open_editor.short_description = ""
-
-
-🟢 ============================================================================
-📍 ПУТЬ: assets/apps.py
-📄 ФАЙЛ: apps.py
-📊 РАЗМЕР: 0.2 KB | СТРОК: 8
-================================================================================
-
-# assets/apps.py
-from django.apps import AppConfig
-
-
-class AssetsConfig(AppConfig):
-    default_auto_field = "django.db.models.BigAutoField"
-    name = "assets"
-    verbose_name = "Ассеты"
-
-
-🟢 ============================================================================
-📍 ПУТЬ: assets/models.py
-📄 ФАЙЛ: models.py
-📊 РАЗМЕР: 3.1 KB | СТРОК: 96
-================================================================================
-
-# assets/models.py
-# ==============================================================================
-# АССЕТ — составной объект из геометрических примитивов
-#
-# Хранит полное описание объекта в JSON (без FK на Tool).
-# Создаётся в микроредакторе, используется в сценах и мирах.
-# ==============================================================================
-
-import uuid
-from django.db import models
-from django.conf import settings
-
-
-class Asset(models.Model):
-    """
-    Составной объект, собранный из простых геометрий.
-    Все данные хранятся в JSON — независимо от Tool.
-    """
-
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-
-    # ===== ОСНОВНОЕ =====
-    name = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
-
-    # ===== ДАННЫЕ ОБЪЕКТА =====
-    # JSON с полным описанием:
-    # {
-    #   "children": [
-    #     {
-    #       "name": "ствол",
-    #       "geometry": "CylinderGeometry",
-    #       "params": {"radiusTop": 0.15, "radiusBottom": 0.25, "height": 2.5},
-    #       "color": "#5D4037",
-    #       "position": [0, 1.25, 0],
-    #       "rotation": [0, 0, 0],
-    #       "scale": [1, 1, 1],
-    #       "material": {"roughness": 0.9, "metalness": 0.0}
-    #     },
-    #     ...
-    #   ],
-    #   "animation": null или объект анимации
-    # }
-    data = models.JSONField(default=dict, blank=True)
-
-    # ===== АНИМАЦИЯ (опционально) =====
-    # {
-    #   "type": "rotate" | "flicker" | "sway" | "blink" | "path",
-    #   "target": "self" | "child:имя",
-    #   "params": {...}
-    # }
-    animation = models.JSONField(default=dict, blank=True)
-
-    # ===== МЕТАДАННЫЕ =====
-    tags = models.JSONField(default=list, blank=True, help_text="Теги для поиска")
-
-    thumbnail = models.ImageField(
-        upload_to="assets/thumbnails/",
-        blank=True,
-        null=True,
-        help_text="Превьюшка ассета",
-    )
-
-    # ===== ВЛАДЕЛЕЦ =====
-    created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="created_assets",
-    )
-
-    # ===== СТАТУС =====
-    is_active = models.BooleanField(default=True)
-
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        verbose_name = "Ассет"
-        verbose_name_plural = "Ассеты"
-        ordering = ["-updated_at"]
-
-    def __str__(self):
-        return f"📦 {self.name}"
-
-    @property
-    def children_count(self):
-        """Количество дочерних элементов в ассете"""
-        children = self.data.get("children", [])
-        return len(children)
-
-    @property
-    def has_animation(self):
-        """Есть ли анимация у ассета"""
-        return bool(self.animation and self.animation.get("type"))
-
-
-🟢 ============================================================================
-📍 ПУТЬ: assets/tests.py
-📄 ФАЙЛ: tests.py
-📊 РАЗМЕР: 0.1 KB | СТРОК: 3
-================================================================================
-
-from django.test import TestCase
-
-# Create your tests here.
-
-
-🟢 ============================================================================
-📍 ПУТЬ: assets/urls.py
-📄 ФАЙЛ: urls.py
-📊 РАЗМЕР: 0.3 KB | СТРОК: 8
-================================================================================
-
-# assets/urls.py — должно быть ТОЧНО так:
-from django.urls import path
-from . import views
-
-urlpatterns = [
-    path("assets/", views.asset_list, name="asset_list"),
-    path("assets/<uuid:asset_id>/", views.asset_detail, name="asset_detail"),
-]
-
-
-🟢 ============================================================================
-📍 ПУТЬ: assets/views.py
-📄 ФАЙЛ: views.py
-📊 РАЗМЕР: 2.2 KB | СТРОК: 74
-================================================================================
-
-# assets/views.py
-import json
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from .models import Asset
-
-
-def asset_list(request):
-    """Список всех активных ассетов"""
-    assets = Asset.objects.filter(is_active=True).order_by("-updated_at")[:100]
-
-    return JsonResponse(
-        {
-            "assets": [
-                {
-                    "id": str(a.id),
-                    "name": a.name,
-                    "children_count": a.children_count,
-                    "has_animation": a.has_animation,
-                    "tags": a.tags,
-                    "data": a.data,
-                    "animation": a.animation,
-                }
-                for a in assets
-            ]
-        }
-    )
-
-
-@csrf_exempt
-def asset_detail(request, asset_id):
-    """Получить или обновить ассет"""
-    if request.method == "GET":
-        try:
-            asset = Asset.objects.get(id=asset_id)
-            return JsonResponse(
-                {
-                    "id": str(asset.id),
-                    "name": asset.name,
-                    "description": asset.description,
-                    "data": asset.data,
-                    "animation": asset.animation,
-                    "tags": asset.tags,
-                }
-            )
-        except Asset.DoesNotExist:
-            return JsonResponse({"error": "Asset not found"}, status=404)
-
-    elif request.method == "POST":
-        try:
-            data = json.loads(request.body)
-        except json.JSONDecodeError:
-            return JsonResponse({"error": "Invalid JSON"}, status=400)
-
-        try:
-            asset = Asset.objects.get(id=asset_id)
-        except Asset.DoesNotExist:
-            asset = Asset(id=asset_id)
-
-        asset.name = data.get("name", asset.name)
-        asset.description = data.get("description", asset.description)
-        asset.data = data.get("data", asset.data)
-        asset.animation = data.get("animation", asset.animation)
-        asset.tags = data.get("tags", asset.tags)
-        asset.save()
-
-        return JsonResponse(
-            {
-                "status": "ok",
-                "id": str(asset.id),
-            }
-        )
-
-    return JsonResponse({"error": "Method not allowed"}, status=405)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: check_chunk.py
-📄 ФАЙЛ: check_chunk.py
-📊 РАЗМЕР: 2.7 KB | СТРОК: 79
-================================================================================
-
-#!/usr/bin/env python
-# check_chunk.py - Просмотр объектов в чанке
-
-import os
-import sys
-
-# Добавляем путь к проекту
-sys.path.append("C:\\Dev\\COR")
-
-# Настройка Django
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
-
-# Инициализируем Django
-import django
-
-django.setup()
-
-# Теперь можно импортировать модели
-from scenes.models import WorldObject
-
-
-def check_chunk_objects(chunk_id=None):
-    """Проверяет объекты в чанке"""
-
-    # Если ID не указан, используем твой
-    if not chunk_id:
-        chunk_id = "a9603ca8-e393-4299-9633-77700b9fe424"
-
-    print(f"🔍 Проверка объектов в чанке: {chunk_id}")
-    print("=" * 50)
-
-    # Получаем все объекты с chunk_q=0, chunk_r=0, chunk_y=0
-    objects = WorldObject.objects.filter(chunk_q=0, chunk_r=0, chunk_y=0)
-
-    print(f"📊 Всего объектов в чанке: {objects.count()}")
-    print()
-
-    if objects.count() == 0:
-        print("❌ Нет объектов! Нужно запустить ai_fill_chunk.py")
-        return
-
-    # Показываем каждый объект
-    for i, obj in enumerate(objects, 1):
-        print(f"{i}. {obj.name}")
-        print(f"   ID: {obj.id}")
-        print(f"   Тип: {obj.object_type}")
-        print(f"   Позиция: ({obj.position_x}, {obj.position_y}, {obj.position_z})")
-        print(f"   Масштаб: ({obj.scale_x}, {obj.scale_y}, {obj.scale_z})")
-
-        # Показываем properties (важно для отладки)
-        props = obj.properties
-        if props:
-            # Определяем geometry (может быть строкой или словарём)
-            geometry = props.get("geometry", {})
-            if isinstance(geometry, str):
-                geom_type = geometry
-            else:
-                geom_type = geometry.get("type", "unknown")
-
-            # Определяем material (может быть строкой или словарём)
-            material = props.get("material", {})
-            if isinstance(material, str):
-                color = material
-            else:
-                color = material.get("color", "unknown")
-
-            print(f"   Геометрия: {geom_type}")
-            print(f"   Цвет: {color}")
-            print(f"   AI сгенерирован: {props.get('ai_generated', False)}")
-        print("-" * 40)
-
-
-if __name__ == "__main__":
-    # Можно передать ID чанка как аргумент
-    chunk_id = None
-    if len(sys.argv) > 1:
-        chunk_id = sys.argv[1]
-
-    check_chunk_objects(chunk_id)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: cor/asgi.py
-📄 ФАЙЛ: asgi.py
-📊 РАЗМЕР: 0.5 KB | СТРОК: 15
-================================================================================
-
-# cor/asgi.py
-import os
-from django.core.asgi import get_asgi_application
-from channels.routing import ProtocolTypeRouter, URLRouter
-from channels.auth import AuthMiddlewareStack
-from cor.routing import websocket_urlpatterns  # ← новый импорт
-
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "cor.settings")
-
-application = ProtocolTypeRouter(
-    {
-        "http": get_asgi_application(),
-        "websocket": AuthMiddlewareStack(URLRouter(websocket_urlpatterns)),
-    }
-)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: cor/consumers.py
-📄 ФАЙЛ: consumers.py
-📊 РАЗМЕР: 9.4 KB | СТРОК: 286
-================================================================================
-
-# cor/consumers.py
-import json
-import uuid
-from channels.generic.websocket import AsyncWebsocketConsumer
-
-USER_COLORS = [
-    "#ff6600",
-    "#00cc44",
-    "#3388ff",
-    "#ff3377",
-    "#ffcc00",
-    "#33cccc",
-    "#cc33ff",
-    "#ff8833",
-]
-
-
-class EntityConsumer(AsyncWebsocketConsumer):
-    """
-    Универсальная WebSocket-комната для любой сущности:
-    - чанк:   ws/chunk/<id>/
-    - ассет:  ws/asset/<id>/
-    - тул:    ws/tool/<id>/
-    - персонаж: ws/character/<id>/
-    """
-
-    rooms = {}  # Общий словарь комнат
-
-    async def connect(self):
-        # Определяем тип сущности из URL
-        self.entity_type = self.scope["url_route"]["kwargs"].get("entity_type", "chunk")
-        self.entity_id = self.scope["url_route"]["kwargs"]["entity_id"]
-        self.room_key = f"{self.entity_type}_{self.entity_id}"
-        self.room_group_name = f"entity_{self.room_key}"
-
-        # Инициализируем комнату
-        if self.room_key not in self.rooms:
-            self.rooms[self.room_key] = {
-                "users": {},
-                "objects": {},
-                "next_color": 0,
-                "next_user_num": 0,
-            }
-
-        room = self.rooms[self.room_key]
-        room["next_user_num"] += 1
-        self.user_id = f"user_{room['next_user_num']}"
-        color_index = room["next_color"] % len(USER_COLORS)
-        self.user_color = USER_COLORS[color_index]
-        room["next_color"] += 1
-
-        room["users"][self.user_id] = {
-            "color": self.user_color,
-            "position": {"x": 0, "y": 0, "z": 0},
-            "channel_name": self.channel_name,
-        }
-
-        await self.channel_layer.group_add(self.room_group_name, self.channel_name)
-        await self.accept()
-
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "welcome",
-                    "user_id": self.user_id,
-                    "color": self.user_color,
-                    "entity_type": self.entity_type,
-                    "entity_id": self.entity_id,
-                    "objects": room["objects"],
-                    "cursors": {
-                        uid: {"color": d["color"], "position": d["position"]}
-                        for uid, d in room["users"].items()
-                        if uid != self.user_id
-                    },
-                }
-            )
-        )
-
-        await self.channel_layer.group_send(
-            self.room_group_name,
-            {
-                "type": "user_joined",
-                "user_id": self.user_id,
-                "color": self.user_color,
-                "position": {"x": 0, "y": 0, "z": 0},
-            },
-        )
-
-    async def disconnect(self, close_code):
-        room = self.rooms.get(self.room_key)
-        if room and self.user_id in room["users"]:
-            del room["users"][self.user_id]
-
-        await self.channel_layer.group_send(
-            self.room_group_name,
-            {
-                "type": "user_left",
-                "user_id": self.user_id,
-            },
-        )
-        await self.channel_layer.group_discard(self.room_group_name, self.channel_name)
-
-    async def receive(self, text_data):
-        data = json.loads(text_data)
-        room = self.rooms.get(self.room_key)
-        if not room:
-            return
-
-        msg_type = data.get("type")
-
-        if msg_type == "object_create":
-            client_id = data.get("client_id")
-            server_id = str(uuid.uuid4())
-
-            obj_data = {
-                "client_id": client_id,
-                "server_id": server_id,
-                "object_type": data.get("object_type", "mesh"),
-                "color": data.get("color", "#ff6600"),
-                "position": data.get("position", {"x": 0, "y": 0, "z": 0}),
-                "rotation": data.get("rotation", {"x": 0, "y": 0, "z": 0}),
-                "scale": data.get("scale", {"x": 1, "y": 1, "z": 1}),
-                "params": data.get("params", {}),
-                "created_by": self.user_id,
-            }
-
-            room["objects"][server_id] = obj_data
-
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "object_created",
-                    "client_id": client_id,
-                    "server_id": server_id,
-                    "object_type": obj_data["object_type"],
-                    "color": obj_data["color"],
-                    "position": obj_data["position"],
-                    "rotation": obj_data["rotation"],
-                    "scale": obj_data["scale"],
-                    "params": obj_data["params"],
-                    "user_id": self.user_id,
-                },
-            )
-
-        elif msg_type == "object_updated":
-            server_id = data.get("server_id") or data.get("object_id")
-            if not server_id:
-                return
-
-            position = data.get("position")
-            rotation = data.get("rotation")
-            scale = data.get("scale")
-            params = data.get("params")
-
-            if server_id in room["objects"]:
-                obj = room["objects"][server_id]
-                if position:
-                    obj["position"] = position
-                if rotation:
-                    obj["rotation"] = rotation
-                if scale:
-                    obj["scale"] = scale
-                if params:
-                    obj["params"] = params
-
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "object_updated_broadcast",
-                    "server_id": server_id,
-                    "position": position,
-                    "rotation": rotation,
-                    "scale": scale,
-                    "params": params,
-                    "user_id": self.user_id,
-                },
-            )
-
-        elif msg_type == "object_delete":
-            server_id = data.get("server_id") or data.get("object_id")
-            if server_id and server_id in room["objects"]:
-                del room["objects"][server_id]
-
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "object_deleted",
-                    "server_id": server_id,
-                    "user_id": self.user_id,
-                },
-            )
-
-        elif msg_type == "cursor_move":
-            position = data.get("position", {"x": 0, "y": 0, "z": 0})
-            if self.user_id in room["users"]:
-                room["users"][self.user_id]["position"] = position
-
-            await self.channel_layer.group_send(
-                self.room_group_name,
-                {
-                    "type": "cursor_moved",
-                    "user_id": self.user_id,
-                    "color": self.user_color,
-                    "position": position,
-                },
-            )
-
-    async def object_created(self, event):
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "object_created",
-                    "client_id": event["client_id"],
-                    "server_id": event["server_id"],
-                    "object_type": event["object_type"],
-                    "color": event["color"],
-                    "position": event["position"],
-                    "rotation": event["rotation"],
-                    "scale": event["scale"],
-                    "params": event["params"],
-                    "user_id": event["user_id"],
-                }
-            )
-        )
-
-    async def object_updated_broadcast(self, event):
-        if event["user_id"] != self.user_id:
-            await self.send(
-                text_data=json.dumps(
-                    {
-                        "type": "object_updated",
-                        "server_id": event["server_id"],
-                        "position": event.get("position"),
-                        "rotation": event.get("rotation"),
-                        "scale": event.get("scale"),
-                        "params": event.get("params"),
-                        "user_id": event["user_id"],
-                    }
-                )
-            )
-
-    async def object_deleted(self, event):
-        if event["user_id"] != self.user_id:
-            await self.send(
-                text_data=json.dumps(
-                    {
-                        "type": "object_deleted",
-                        "server_id": event["server_id"],
-                    }
-                )
-            )
-
-    async def cursor_moved(self, event):
-        if event["user_id"] != self.user_id:
-            await self.send(
-                text_data=json.dumps(
-                    {
-                        "type": "cursor_moved",
-                        "user_id": event["user_id"],
-                        "color": event["color"],
-                        "position": event["position"],
-                    }
-                )
-            )
-
-    async def user_joined(self, event):
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "cursor_moved",
-                    "user_id": event["user_id"],
-                    "color": event["color"],
-                    "position": event["position"],
-                }
-            )
-        )
-
-    async def user_left(self, event):
-        await self.send(
-            text_data=json.dumps(
-                {
-                    "type": "user_left",
-                    "user_id": event["user_id"],
-                }
-            )
-        )
-
-
-🟢 ============================================================================
-📍 ПУТЬ: cor/routing.py
-📄 ФАЙЛ: routing.py
-📊 РАЗМЕР: 0.4 KB | СТРОК: 10
-================================================================================
-
-# cor/routing.py
-from django.urls import re_path
-from . import consumers
-
-websocket_urlpatterns = [
-    re_path(r"ws/chunk/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
-    re_path(r"ws/asset/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
-    re_path(r"ws/tool/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
-    re_path(r"ws/character/(?P<entity_id>[^/]+)/$", consumers.EntityConsumer.as_asgi()),
-]
-
-
-🟢 ============================================================================
-📍 ПУТЬ: cor/settings.py
-📄 ФАЙЛ: settings.py
-📊 РАЗМЕР: 3.0 KB | СТРОК: 119
-================================================================================
-
-import os
-from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-# Твой секретный ключ (для разработки любой, потом сменишь)
-SECRET_KEY = "django-insecure-dev-only-change-in-production-146555678923456"
-
-DEBUG = True
-ALLOWED_HOSTS = [
-    "192.168.1.41",
-    "192.168.1.48",
-    "91.77.168.17",
-    "127.0.0.1",
-    "localhost",
-]
-
-# Приложения
-INSTALLED_APPS = [
-    # Django core
-    "django.contrib.admin",
-    "django.contrib.auth",
-    "django.contrib.contenttypes",
-    "django.contrib.sessions",
-    "django.contrib.messages",
-    "django.contrib.staticfiles",
-    # Third party
-    "rest_framework",
-    "corsheaders",
-    "channels",
-    # COR apps
-    "users",
-    "projects",
-    "scenes",
-    "tools",
-    "assets",
-    "monitoring",
-    "devapp",
-    "editor",
-]
-
-MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware",
-    "corsheaders.middleware.CorsMiddleware",
-    "django.middleware.common.CommonMiddleware",
-    "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "django.contrib.messages.middleware.MessageMiddleware",
-    "django.middleware.clickjacking.XFrameOptionsMiddleware",
-]
-
-ROOT_URLCONF = "cor.urls"
-
-TEMPLATES = [
-    {
-        "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
-        "APP_DIRS": True,
-        "OPTIONS": {
-            "context_processors": [
-                "django.template.context_processors.debug",
-                "django.template.context_processors.request",
-                "django.contrib.auth.context_processors.auth",
-                "django.contrib.messages.context_processors.messages",
-            ],
-        },
-    },
-]
-
-WSGI_APPLICATION = "cor.wsgi.application"
-ASGI_APPLICATION = "cor.asgi.application"
-
-# База данных (пока SQLite для простоты, потом PostgreSQL)
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
-}
-
-# Кастомная модель пользователя
-AUTH_USER_MODEL = "users.User"
-
-# Internationalization
-LANGUAGE_CODE = "ru-ru"
-TIME_ZONE = "Europe/Moscow"
-USE_I18N = True
-USE_TZ = True
-
-STATIC_URL = "/static/"
-
-STATIC_ROOT = BASE_DIR / "staticfiles"
-
-STATICFILES_DIRS = [
-    BASE_DIR / "static",
-]
-
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-# CORS (в разработке разрешаем всё)
-CORS_ALLOW_ALL_ORIGINS = True
-
-# REST Framework
-REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": (
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
-    ),
-    "DEFAULT_PERMISSION_CLASSES": (
-        "rest_framework.permissions.AllowAny",  # Пока открыто для разработки
-    ),
-}
-
-# Channels (пока в памяти, Redis добавим позже)
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels.layers.InMemoryChannelLayer",
-    },
-}
-
-
-🟢 ============================================================================
-📍 ПУТЬ: cor/urls.py
-📄 ФАЙЛ: urls.py
-📊 РАЗМЕР: 0.9 KB | СТРОК: 26
-================================================================================
-
-# cor/urls.py
-from django.contrib import admin
-from django.urls import path, include
-from django.views.generic import TemplateView
-from django.conf import settings
-from django.conf.urls.static import static
-
-urlpatterns = [
-    # Портал (главная) — должен быть ПЕРВЫМ
-    path("", TemplateView.as_view(template_name="portal/index.html"), name="portal"),
-    # Мониторинг
-    path("monitoring/", include("monitoring.urls")),
-    # Админка Django
-    path("admin/", admin.site.urls),
-    # API
-    path("api/v1/", include("tools.urls")),
-    path("api/v1/", include("users.urls")),
-    path("api/v1/", include("assets.urls")),
-    path("api/", include("scenes.urls")),
-    # Редактор
-    # ЕДИНЫЙ РЕДАКТОР
-    path("editor/", include("editor.urls")),
-]
-
-if settings.DEBUG:
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: cor/wsgi.py
-📄 ФАЙЛ: wsgi.py
-📊 РАЗМЕР: 0.2 KB | СТРОК: 7
-================================================================================
-
-import os
-
-from django.core.wsgi import get_wsgi_application
-
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cor.settings')
-
-application = get_wsgi_application()
-
-
-🟢 ============================================================================
-📍 ПУТЬ: devapp/apps.py
-📄 ФАЙЛ: apps.py
-📊 РАЗМЕР: 0.2 KB | СТРОК: 7
-================================================================================
-
-from django.apps import AppConfig
-
-
-class DevappConfig(AppConfig):
-    default_auto_field = "django.db.models.BigAutoField"
-    name = "devapp"
-    verbose_name = "Утилиты разработки"
-
-
-🟢 ============================================================================
-📍 ПУТЬ: do.py
-📄 ФАЙЛ: do.py
-📊 РАЗМЕР: 0.4 KB | СТРОК: 11
-================================================================================
-
-from scenes.models import WorldObject
-
-objects = WorldObject.objects.filter(chunk_q=0, chunk_r=0, chunk_y=0)
-
-for obj in objects:
-    print(f"ID: {obj.id}")
-    print(f"  name: {obj.name}")
-    print(f"  position: ({obj.position_x}, {obj.position_y}, {obj.position_z})")
-    print(f"  properties: {obj.properties}")
-    print(f"  object_type: {obj.object_type}")
-    print("---")
-
-
-🟢 ============================================================================
-📍 ПУТЬ: editor/apps.py
-📄 ФАЙЛ: apps.py
-📊 РАЗМЕР: 0.2 KB | СТРОК: 7
-================================================================================
-
-from django.apps import AppConfig
-
-
-class EditorConfig(AppConfig):
-    default_auto_field = "django.db.models.BigAutoField"
-    name = "editor"
-    verbose_name = "Редактор"
-
-
-🟢 ============================================================================
-📍 ПУТЬ: editor/urls.py
-📄 ФАЙЛ: urls.py
-📊 РАЗМЕР: 0.3 KB | СТРОК: 10
-================================================================================
-
-# editor/urls.py
-from django.urls import path
-from . import views
-
-urlpatterns = [
-    # Без параметров — редактор мира
-    path("", views.editor_view, name="editor"),
-    # С параметрами — редактор сущности
-    path("<str:mode>/<uuid:entity_id>/", views.editor_view, name="editor_entity"),
-]
-
-
-🟢 ============================================================================
-📍 ПУТЬ: editor/views.py
-📄 ФАЙЛ: views.py
-📊 РАЗМЕР: 0.6 KB | СТРОК: 17
-================================================================================
-
-from django.shortcuts import render
-
-
-def editor_view(request, mode="world", entity_id=None):
-    """
-    Единый редактор для всех режимов.
-    Режимы:
-    - 'world'      — редактор мира (по умолчанию)
-    - 'asset'      — редактор ассета
-    - 'tool'       — редактор инструмента
-    - 'character'  — редактор персонажа (будет позже)
-    """
-    context = {
-        "mode": mode,
-        "entity_id": str(entity_id) if entity_id else "",
-    }
-    return render(request, "editor/index.html", context)
-
-
-🟢 ============================================================================
-📍 ПУТЬ: manage.py
-📄 ФАЙЛ: manage.py
-📊 РАЗМЕР: 0.6 KB | СТРОК: 22
-================================================================================
-
-#!/usr/bin/env python
-"""Django's command-line utility for administrative tasks."""
-import os
-import sys
-
-
-def main():
-    """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cor.settings')
-    try:
-        from django.core.management import execute_from_command_line
-    except ImportError as exc:
-        raise ImportError(
-            "Couldn't import Django. Are you sure it's installed and "
-            "available on your PYTHONPATH environment variable? Did you "
-            "forget to activate a virtual environment?"
-        ) from exc
-    execute_from_command_line(sys.argv)
-
-
-if __name__ == '__main__':
-    main()
-
-
-🟢 ============================================================================
-📍 ПУТЬ: monitoring/apps.py
-📄 ФАЙЛ: apps.py
-📊 РАЗМЕР: 0.2 KB | СТРОК: 8
-================================================================================
-
-# monitoring/apps.py
-from django.apps import AppConfig
-
-
-class MonitoringConfig(AppConfig):
-    default_auto_field = "django.db.models.BigAutoField"
-    name = "monitoring"
-    verbose_name = "Мониторинг"
-
-
-🟢 ============================================================================
-📍 ПУТЬ: monitoring/urls.py
-📄 ФАЙЛ: urls.py
-📊 РАЗМЕР: 0.2 KB | СТРОК: 8
-================================================================================
-
-# monitoring/urls.py
-from django.urls import path
-from . import views
-
-urlpatterns = [
-    path("", views.monitoring_page, name="monitoring_page"),
-    path("api/monitoring/", views.monitoring_api, name="monitoring_api"),
-]
-
-
-🟢 ============================================================================
-📍 ПУТЬ: monitoring/views.py
-📄 ФАЙЛ: views.py
-📊 РАЗМЕР: 5.9 KB | СТРОК: 171
-================================================================================
-
-# monitoring/views.py
-# ==============================================================================
-# МОНИТОРИНГ СИСТЕМЫ COR ENGINE
-# ==============================================================================
-
-import time
-from django.http import JsonResponse
-from django.contrib.admin.views.decorators import staff_member_required
-from django.shortcuts import render
-from django.utils import timezone
-from datetime import timedelta
-
-# Импорт моделей для сбора статистики
-from users.models import User
-from projects.models import Project
-from scenes.models import World, Chunk, WorldObject
-from tools.models import Tool, Toolkit
-from assets.models import Asset
-
-
-@staff_member_required
-def monitoring_page(request):
-    """Страница мониторинга системы"""
-    return render(request, "monitoring/index.html", {"title": "Мониторинг"})
-
-
-def monitoring_api(request):
-    """API для получения данных мониторинга в реальном времени"""
-
-    # === СЧЁТЧИКИ ИЗ БД ===
-    chunks_total = Chunk.objects.count()
-    chunks_active = Chunk.objects.filter(is_active=True).count()
-    chunks_loaded = Chunk.objects.filter(is_loaded=True).count()
-
-    objects_total = WorldObject.objects.count()
-
-    assets_total = Asset.objects.count()
-    assets_active = Asset.objects.filter(is_active=True).count()
-
-    tools_total = Tool.objects.count()
-    tools_active = Tool.objects.filter(is_active=True).count()
-    toolkits_total = Toolkit.objects.filter(is_active=True).count()
-
-    projects_total = Project.objects.count()
-    worlds_total = World.objects.count()
-
-    users_total = User.objects.count()
-    users_online = User.objects.filter(is_online=True).count()
-    users_today = User.objects.filter(
-        last_seen__gte=timezone.now() - timedelta(hours=24)
-    ).count()
-
-    # === ОНЛАЙН ПОЛЬЗОВАТЕЛИ ===
-    online_users_qs = User.objects.filter(is_online=True).values(
-        "display_name", "email", "role", "last_seen"
-    )[:20]
-
-    online_users = []
-    role_names = dict(User.Role.choices)
-    for u in online_users_qs:
-        online_users.append(
-            {
-                "name": u.get("display_name") or u.get("email", "—"),
-                "email": u.get("email", "—"),
-                "role": role_names.get(u.get("role", ""), u.get("role", "—")),
-                "status": "🟢 Онлайн",
-                "last_seen": (
-                    u.get("last_seen").strftime("%H:%M") if u.get("last_seen") else "—"
-                ),
-            }
-        )
-
-    # === СИСТЕМНАЯ ИНФОРМАЦИЯ ===
-    cpu_percent = 0
-    ram_percent = 0
-    ram_used = "?"
-    ram_total = "?"
-    disk_percent = 0
-    disk_used = "?"
-    disk_total = "?"
-    uptime_str = "—"
-
-    try:
-        import psutil
-
-        cpu_percent = round(psutil.cpu_percent(interval=0.5), 1)
-
-        ram = psutil.virtual_memory()
-        ram_percent = ram.percent
-        ram_used = f"{ram.used // (1024**3)} GB"
-        ram_total = f"{ram.total // (1024**3)} GB"
-
-        disk = psutil.disk_usage("/")
-        disk_percent = disk.percent
-        disk_used = f"{disk.used // (1024**3)} GB"
-        disk_total = f"{disk.total // (1024**3)} GB"
-
-        boot_time = psutil.boot_time()
-        uptime_seconds = time.time() - boot_time
-        days = int(uptime_seconds // 86400)
-        hours = int((uptime_seconds % 86400) // 3600)
-        minutes = int((uptime_seconds % 3600) // 60)
-        if days > 0:
-            uptime_str = f"{days}д {hours}ч {minutes}м"
-        elif hours > 0:
-            uptime_str = f"{hours}ч {minutes}м"
-        else:
-            uptime_str = f"{minutes}м"
-
-    except ImportError:
-        uptime_str = "psutil не установлен"
-    except Exception as e:
-        uptime_str = f"Ошибка: {str(e)[:30]}"
-
-    # === ПОСЛЕДНИЕ ОШИБКИ ===
-    errors = []
-
-    if cpu_percent > 80:
-        errors.append(
-            {
-                "type": "server",
-                "type_label": "🔴 СЕРВЕР",
-                "time": timezone.now().strftime("%Y-%m-%d %H:%M:%S"),
-                "message": f"[WARN] Высокая загрузка CPU: {cpu_percent}%",
-            }
-        )
-
-    if not errors:
-        errors.append(
-            {
-                "type": "system",  # Тип 'system' для зелёной линии
-                "type_label": "🟢 СИСТЕМА",  # Зелёная иконка
-                "time": timezone.now().strftime("%Y-%m-%d %H:%M:%S"),
-                "message": "Ошибок не обнаружено, система работает нормально",
-            }
-        )
-
-    # === ОТВЕТ ===
-    return JsonResponse(
-        {
-            "server_online": True,
-            "uptime": uptime_str,
-            "cpu_percent": cpu_percent,
-            "ram_percent": ram_percent,
-            "ram_used": ram_used,
-            "ram_total": ram_total,
-            "disk_percent": disk_percent,
-            "disk_used": disk_used,
-            "disk_total": disk_total,
-            "chunks_total": chunks_total,
-            "chunks_active": chunks_active,
-            "chunks_loaded": chunks_loaded,
-            "objects_total": objects_total,
-            "assets_total": assets_total,
-            "assets_active": assets_active,
-            "tools_active": tools_active,
-            "toolkits_total": toolkits_total,
-            "projects_total": projects_total,
-            "worlds_total": worlds_total,
-            "users_total": users_total,
-            "users_online": users_online,
-            "users_today": users_today,
-            "online_users": online_users,
-            "db_worldobjects": objects_total,
-            "db_chunks": chunks_total,
-            "db_assets": assets_total,
-            "db_tools": tools_active,
-            "db_users": users_total,
-            "errors": errors,
-        }
-    )
-
-
-🟢 ============================================================================
-📍 ПУТЬ: projects/admin.py
-📄 ФАЙЛ: admin.py
-📊 РАЗМЕР: 1.2 KB | СТРОК: 49
-================================================================================
-
-# projects/admin.py
-# ==============================================================================
-# АДМИНКА ПРОЕКТОВ
-# ==============================================================================
-
-from django.contrib import admin
-from .models import Project
-
-
-@admin.register(Project)
-class ProjectAdmin(admin.ModelAdmin):
-    list_display = [
-        "name",
-        "owner",
-        "worlds_count",
-        "objects_count",
-        "is_public",
-        "created_at",
-        "updated_at",
-    ]
-    list_filter = ["is_public", "created_at"]
-    search_fields = ["name", "owner__email", "description"]
-    filter_horizontal = ["members"]
-
-    fieldsets = (
-        ("Основное", {"fields": ("name", "description", "owner")}),
-        (
-            "Команда",
-            {
-                "fields": ("members",),
-            },
-        ),
-        (
-            "Статус",
-            {
-                "fields": ("is_public",),
-            },
-        ),
-    )
-
-    def worlds_count(self, obj):
-        return obj.worlds.count()
-
-    worlds_count.short_description = "Миров"
-
-    def objects_count(self, obj):
-        return obj.objects_count
-
-    objects_count.short_description = "Объектов"
-
-
-🟢 ============================================================================
-📍 ПУТЬ: projects/apps.py
-📄 ФАЙЛ: apps.py
-📊 РАЗМЕР: 0.1 KB | СТРОК: 6
-================================================================================
-
-from django.apps import AppConfig
-
-
-class ProjectsConfig(AppConfig):
-    default_auto_field = "django.db.models.BigAutoField"
-    name = "projects"
-
-
-🟢 ============================================================================
-📍 ПУТЬ: projects/models.py
-📄 ФАЙЛ: models.py
-📊 РАЗМЕР: 1.9 KB | СТРОК: 62
-================================================================================
-
-# projects/models.py
-# ==============================================================================
-# ПРОЕКТ — контейнер верхнего уровня
-# Один проект = одна игра. Содержит миры.
-# ==============================================================================
-
-import uuid
-from django.db import models
-from django.conf import settings
-
-
-class Project(models.Model):
-    """Контейнер верхнего уровня — проект объединяет миры и команду"""
-
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-
-    # ===== ОСНОВНОЕ =====
-    name = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
-
-    # ===== ВЛАДЕЛЕЦ =====
-    owner = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="owned_projects",
-    )
-
-    # ===== УЧАСТНИКИ =====
-    members = models.ManyToManyField(
-        settings.AUTH_USER_MODEL,
-        related_name="projects",
-        blank=True,
-    )
-
-    # ===== СТАТУС =====
-    is_public = models.BooleanField(
-        default=False,
-        help_text="Публичный проект виден всем",
-    )
-
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        verbose_name = "Проект"
-        verbose_name_plural = "Проекты"
-        ordering = ["-updated_at"]
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def worlds_count(self):
-        """Количество миров в проекте"""
-        return self.worlds.count()
-
-    @property
-    def objects_count(self):
-        """Общее количество объектов во всех мирах проекта"""
-        from scenes.models import WorldObject
-
-        return WorldObject.objects.filter(world__project=self).count()
-
-
-🟢 ============================================================================
-📍 ПУТЬ: projects/tests.py
-📄 ФАЙЛ: tests.py
-📊 РАЗМЕР: 0.1 KB | СТРОК: 3
-================================================================================
-
-from django.test import TestCase
-
-# Create your tests here.
-
-
-🟢 ============================================================================
-📍 ПУТЬ: projects/views.py
-📄 ФАЙЛ: views.py
-📊 РАЗМЕР: 0.1 KB | СТРОК: 3
-================================================================================
-
-from django.shortcuts import render
-
-# Create your views here.
-
-
-🟢 ============================================================================
-📍 ПУТЬ: requirements.txt
-📄 ФАЙЛ: requirements.txt
-📊 РАЗМЕР: 0.4 KB | СТРОК: 36
-================================================================================
-
-asgiref
-attrs
-autobahn
-Automat
-cbor2
-cffi
-channels
-constantly
-cryptography
-daphne
-Django
-django-cors-headers
-djangorestframework
-djangorestframework_simplejwt
-hyperlink
-idna
-Incremental
-msgpack
-packaging
-pillow
-psycopg2-binary
-py-ubjson
-pyasn1
-pyasn1_modules
-pycparser
-PyJWT
-pyOpenSSL
-python-decouple
-service-identity
-sqlparse
-Twisted
-txaio
-typing_extensions
-tzdata
-ujson
-zope.interface
-
-
-🟢 ============================================================================
-📍 ПУТЬ: scenes/admin.py
+📍 ПУТЬ: scenes\admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 8.1 KB | СТРОК: 234
 ================================================================================
@@ -3480,7 +3480,7 @@ class WorldObjectAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/apps.py
+📍 ПУТЬ: scenes\apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 6
 ================================================================================
@@ -3494,7 +3494,7 @@ class ScenesConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/models/__init__.py
+📍 ПУТЬ: scenes\models\__init__.py
 📄 ФАЙЛ: __init__.py
 📊 РАЗМЕР: 1.1 KB | СТРОК: 24
 ================================================================================
@@ -3526,7 +3526,7 @@ __all__ = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/models/chunk.py
+📍 ПУТЬ: scenes\models\chunk.py
 📄 ФАЙЛ: chunk.py
 📊 РАЗМЕР: 10.0 KB | СТРОК: 251
 ================================================================================
@@ -3785,7 +3785,7 @@ class Chunk(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/models/world.py
+📍 ПУТЬ: scenes\models\world.py
 📄 ФАЙЛ: world.py
 📊 РАЗМЕР: 4.8 KB | СТРОК: 128
 ================================================================================
@@ -3921,7 +3921,7 @@ class World(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/models/world_object.py
+📍 ПУТЬ: scenes\models\world_object.py
 📄 ФАЙЛ: world_object.py
 📊 РАЗМЕР: 5.8 KB | СТРОК: 167
 ================================================================================
@@ -4096,7 +4096,7 @@ class WorldObject(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/tests.py
+📍 ПУТЬ: scenes\tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -4107,7 +4107,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/urls.py
+📍 ПУТЬ: scenes\urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 9
 ================================================================================
@@ -4124,7 +4124,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes/views.py
+📍 ПУТЬ: scenes\views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 6.7 KB | СТРОК: 208
 ================================================================================
@@ -4340,7 +4340,7 @@ def user_worlds(request):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools/admin.py
+📍 ПУТЬ: tools\admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 8.1 KB | СТРОК: 228
 ================================================================================
@@ -4576,7 +4576,7 @@ class ToolkitAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools/apps.py
+📍 ПУТЬ: tools\apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.2 KB | СТРОК: 7
 ================================================================================
@@ -4591,7 +4591,7 @@ class ToolsConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools/models.py
+📍 ПУТЬ: tools\models.py
 📄 ФАЙЛ: models.py
 📊 РАЗМЕР: 12.6 KB | СТРОК: 326
 ================================================================================
@@ -4925,7 +4925,7 @@ class Toolkit(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools/tests.py
+📍 ПУТЬ: tools\tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -4936,7 +4936,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools/urls.py
+📍 ПУТЬ: tools\urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 11
 ================================================================================
@@ -4955,7 +4955,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: tools/views.py
+📍 ПУТЬ: tools\views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 4.6 KB | СТРОК: 128
 ================================================================================
@@ -5091,7 +5091,7 @@ def tool_detail(request, tool_id):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users/admin.py
+📍 ПУТЬ: users\admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 2.1 KB | СТРОК: 80
 ================================================================================
@@ -5179,7 +5179,7 @@ class ProjectPermissionAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users/apps.py
+📍 ПУТЬ: users\apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 6
 ================================================================================
@@ -5193,7 +5193,7 @@ class UsersConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users/models.py
+📍 ПУТЬ: users\models.py
 📄 ФАЙЛ: models.py
 📊 РАЗМЕР: 4.0 KB | СТРОК: 121
 ================================================================================
@@ -5322,7 +5322,7 @@ class ProjectPermission(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users/tests.py
+📍 ПУТЬ: users\tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -5333,7 +5333,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users/urls.py
+📍 ПУТЬ: users\urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 10
 ================================================================================
@@ -5351,7 +5351,7 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: users/views.py
+📍 ПУТЬ: users\views.py
 📄 ФАЙЛ: views.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================

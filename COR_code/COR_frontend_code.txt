@@ -1,58 +1,63 @@
 ================================================================================
 ПРОЕКТ: COR (Frontend)
-Дата создания отчёта: 2026-05-18 00:32:17
+Дата создания отчёта: 2026-05-20 06:04:35
 Режим сбора: frontend
 Исключено файлов: 0
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
-  static/css/styles.css (34.1 KB)
-  static/js/admin.js (0.7 KB)
-  static/js/commands/CreateCommand.js (1.2 KB)
-  static/js/commands/DeleteCommand.js (1.5 KB)
-  static/js/core/BabylonBridge.js (1.0 KB)
-  static/js/core/BabylonScene.js (6.9 KB)
-  static/js/core/Config.js (2.1 KB)
-  static/js/core/NetworkManager.js (2.5 KB)
-  static/js/core/ObjectManager.js (10.6 KB)
-  static/js/core/RealtimeSync.js (6.1 KB)
-  static/js/core/SyncManager.js (4.7 KB)
-  static/js/core/WebSocketClient.js (1.2 KB)
-  static/js/editor/BabylonToolbar.js (5.9 KB)
-  static/js/editor/CommandManager.js (2.0 KB)
-  static/js/editor/InspectorPanel.js (2.7 KB)
-  static/js/editor/Keyboard.js (1.5 KB)
-  static/js/editor/SaveManager.js (6.9 KB)
-  static/js/editor.js (7.7 KB)
-  static/js/monitoring.js (8.2 KB)
-  static/js/objects/BabylonMeshFactory.js (7.7 KB)
-  static/js/portal.js (1.8 KB)
-  templates/admin/base_site.html (0.5 KB)
-  templates/admin/includes/footer.html (0.1 KB)
-  templates/admin/includes/head.html (0.3 KB)
-  templates/admin/includes/scripts.html (0.1 KB)
-  templates/admin/includes/sidebar.html (1.7 KB)
-  templates/admin/includes/topbar.html (1.0 KB)
-  templates/admin/index.html (3.9 KB)
-  templates/editor/includes/head.html (0.2 KB)
-  templates/editor/includes/inspector.html (1.6 KB)
-  templates/editor/includes/left_panel.html (1.8 KB)
-  templates/editor/includes/scripts.html (0.5 KB)
-  templates/editor/includes/topbar.html (1.5 KB)
-  templates/editor/includes/viewport.html (1.1 KB)
-  templates/editor/index.html (0.5 KB)
-  templates/monitoring/includes/footer.html (0.1 KB)
-  templates/monitoring/includes/head.html (0.2 KB)
-  templates/monitoring/includes/scripts.html (0.1 KB)
-  templates/monitoring/includes/tab_chunks.html (1.1 KB)
-  templates/monitoring/includes/tab_database.html (1.4 KB)
-  templates/monitoring/includes/tab_errors.html (0.8 KB)
-  templates/monitoring/includes/tab_overview.html (2.9 KB)
-  templates/monitoring/includes/tab_users.html (0.6 KB)
-  templates/monitoring/includes/topbar.html (1.1 KB)
-  templates/monitoring/index.html (0.6 KB)
-  templates/portal/index.html (1.4 KB)
+  static\css\styles.css (34.1 KB)
+  static\js\admin.js (0.7 KB)
+  static\js\api\entityApi.js (1.5 KB)
+  static\js\commands\CreateCommand.js (1.2 KB)
+  static\js\commands\DeleteCommand.js (1.6 KB)
+  static\js\core\BabylonBridge.js (4.9 KB)
+  static\js\core\BabylonScene.js (6.9 KB)
+  static\js\core\Config.js (3.0 KB)
+  static\js\core\NetworkManager.js (2.5 KB)
+  static\js\core\ObjectManager.js (13.5 KB)
+  static\js\core\RealtimeSync.js (8.1 KB)
+  static\js\core\SyncManager.js (4.7 KB)
+  static\js\core\WebSocketClient.js (6.5 KB)
+  static\js\editor\BabylonToolbar.js (5.9 KB)
+  static\js\editor\CommandManager.js (2.0 KB)
+  static\js\editor\InspectorPanel.js (2.8 KB)
+  static\js\editor\Keyboard.js (1.6 KB)
+  static\js\editor\SaveManager.js (4.2 KB)
+  static\js\editor.js (7.7 KB)
+  static\js\monitoring.js (8.2 KB)
+  static\js\objects\BabylonMeshFactory.js (7.7 KB)
+  static\js\portal.js (1.8 KB)
+  static\js\RULES.txt (2.1 KB)
+  static\js\utils\assetFixer.js (2.6 KB)
+  static\js\utils\geometryUtils.js (5.9 KB)
+  static\js\utils\positionRestorer.js (1.6 KB)
+  templates\admin\base_site.html (0.5 KB)
+  templates\admin\includes\footer.html (0.1 KB)
+  templates\admin\includes\head.html (0.3 KB)
+  templates\admin\includes\scripts.html (0.1 KB)
+  templates\admin\includes\sidebar.html (1.7 KB)
+  templates\admin\includes\topbar.html (1.0 KB)
+  templates\admin\index.html (3.9 KB)
+  templates\editor\includes\head.html (0.2 KB)
+  templates\editor\includes\inspector.html (1.7 KB)
+  templates\editor\includes\left_panel.html (1.9 KB)
+  templates\editor\includes\scripts.html (0.5 KB)
+  templates\editor\includes\topbar.html (1.5 KB)
+  templates\editor\includes\viewport.html (1.2 KB)
+  templates\editor\index.html (0.5 KB)
+  templates\monitoring\includes\footer.html (0.1 KB)
+  templates\monitoring\includes\head.html (0.2 KB)
+  templates\monitoring\includes\scripts.html (0.1 KB)
+  templates\monitoring\includes\tab_chunks.html (1.1 KB)
+  templates\monitoring\includes\tab_database.html (1.4 KB)
+  templates\monitoring\includes\tab_errors.html (0.9 KB)
+  templates\monitoring\includes\tab_overview.html (3.0 KB)
+  templates\monitoring\includes\tab_users.html (0.6 KB)
+  templates\monitoring\includes\topbar.html (1.1 KB)
+  templates\monitoring\index.html (0.6 KB)
+  templates\portal\index.html (1.4 KB)
 
 ================================================================================
 📄 ИСХОДНЫЙ КОД
@@ -60,7 +65,7 @@
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/css/styles.css
+📍 ПУТЬ: static\css\styles.css
 📄 ФАЙЛ: styles.css
 📊 РАЗМЕР: 34.1 KB | СТРОК: 1723
 ================================================================================
@@ -1791,7 +1796,7 @@ li.error {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/admin.js
+📍 ПУТЬ: static\js\admin.js
 📄 ФАЙЛ: admin.js
 📊 РАЗМЕР: 0.7 KB | СТРОК: 26
 ================================================================================
@@ -1825,7 +1830,53 @@ function highlightActiveSidebar() {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/commands/CreateCommand.js
+📍 ПУТЬ: static\js\api\entityApi.js
+📄 ФАЙЛ: entityApi.js
+📊 РАЗМЕР: 1.5 KB | СТРОК: 38
+================================================================================
+
+/**
+ * ============================================================================
+ * ФАЙЛ: static/js/api/entityApi.js
+ * ============================================================================
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. НИКАКОЙ бизнес-логики — только HTTP-запросы
+ * 2. НЕ ЗНАЕТ про типы сущностей
+ * 3. Принимает URL и payload — возвращает данные
+ * ============================================================================
+ */
+
+export async function loadEntity(url) {
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.json();
+    } catch (err) {
+        console.error(`❌ Ошибка загрузки:`, err.message);
+        return null;
+    }
+}
+
+export async function saveEntity(url, payload) {
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (!response.ok) return { status: 'error', error: result.error };
+        return result;
+    } catch (err) {
+        console.error(`❌ Ошибка сохранения:`, err.message);
+        return { status: 'error', error: err.message };
+    }
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\commands\CreateCommand.js
 📄 ФАЙЛ: CreateCommand.js
 📊 РАЗМЕР: 1.2 KB | СТРОК: 41
 ================================================================================
@@ -1874,9 +1925,9 @@ export class CreateCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/commands/DeleteCommand.js
+📍 ПУТЬ: static\js\commands\DeleteCommand.js
 📄 ФАЙЛ: DeleteCommand.js
-📊 РАЗМЕР: 1.5 KB | СТРОК: 50
+📊 РАЗМЕР: 1.6 KB | СТРОК: 50
 ================================================================================
 
 // static/js/commands/DeleteCommand.js
@@ -1932,42 +1983,131 @@ export class DeleteCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/BabylonBridge.js
+📍 ПУТЬ: static\js\core\BabylonBridge.js
 📄 ФАЙЛ: BabylonBridge.js
-📊 РАЗМЕР: 1.0 KB | СТРОК: 27
+📊 РАЗМЕР: 4.9 KB | СТРОК: 116
 ================================================================================
 
-// static/js/core/BabylonBridge.js
+/**
+ * ============================================================================
+ * ФАЙЛ: static/js/core/BabylonBridge.js
+ * ============================================================================
+ * МОСТ ДЛЯ BABYLON.JS — абстракция над глобальным объектом BABYLON
+ * ============================================================================
+ * 
+ * ЗАЧЕМ ЭТОТ ФАЙЛ:
+ *   - Изоляция зависимости от Babylon.js
+ *   - Единый импорт для всех модулей
+ *   - Удобный экспорт только нужных классов
+ *   - Легкая замена/мокирование при тестировании
+ * 
+ * ПОЧЕМУ ОН УСТРОЕН ТАК:
+ *   - Babylon.js загружается через CDN (глобальный window.BABYLON)
+ *   - Вместо window.BABYLON.Vector3 везде импортируем { Vector3 }
+ *   - Проверка наличия библиотеки при старте
+ *   - Если Babylon не загружен — раннее обнаружение проблемы
+ * 
+ * ОТКУДА БЕРЁТСЯ BABYLON:
+ *   - Из CDN в templates/editor/includes/scripts.html
+ *   - Сначала загружается сам Babylon, потом GUI, потом GridMaterial
+ * 
+ * КУДА ИДЁТ:
+ *   - Во все модули, работающие с 3D (ObjectManager, BabylonScene и т.д.)
+ * ============================================================================
+ */
+
+/**
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. НИКАКОЙ бизнес-логики — только экспорт Babylon-классов
+ * 2. Если класс не используется — НЕ экспортируем
+ * 3. При добавлении нового класса — добавляем сюда и только потом используем
+ * 4. В случае отсутствия BABYLON — падаем громко и понятно
+ * ============================================================================
+ */
+
+// Проверяем, загружен ли Babylon.js
 const B = window.BABYLON;
-if (!B) console.error('❌ BABYLON не загружен!');
+if (!B) {
+    console.error('❌ CRITICAL: BABYLON не загружен! Проверь подключение CDN в scripts.html');
+    throw new Error('Babylon.js is required but not loaded');
+}
 
-export const Engine = B?.Engine;
-export const Scene = B?.Scene;
-export const ArcRotateCamera = B?.ArcRotateCamera;
-export const HemisphericLight = B?.HemisphericLight;
-export const DirectionalLight = B?.DirectionalLight;
-export const Vector3 = B?.Vector3;
-export const Color3 = B?.Color3;
-export const Color4 = B?.Color4;
-export const MeshBuilder = B?.MeshBuilder;
-export const PBRMaterial = B?.PBRMaterial;
-export const GridMaterial = B?.GridMaterial;
-export const GizmoManager = B?.GizmoManager;
-export const PointerDragBehavior = B?.PointerDragBehavior;
-export const PointerEventTypes = B?.PointerEventTypes;
-export const ShadowGenerator = B?.ShadowGenerator;
-export const TransformNode = B?.TransformNode;
-export const AbstractMesh = B?.AbstractMesh;
-export const Mesh = B?.Mesh;
-export const GUI = B?.GUI;
-export const PointLight = B?.PointLight;
-export const SpotLight = B?.SpotLight;
+// ===== ОСНОВНЫЕ КЛАССЫ ДВИЖКА =====
+export const Engine = B.Engine;
+export const Scene = B.Scene;
+export const AbstractMesh = B.AbstractMesh;
+export const Mesh = B.Mesh;
+export const TransformNode = B.TransformNode;
 
+// ===== КАМЕРЫ =====
+export const ArcRotateCamera = B.ArcRotateCamera;
+export const FreeCamera = B.FreeCamera;
+export const UniversalCamera = B.UniversalCamera;
+
+// ===== ОСВЕЩЕНИЕ =====
+export const HemisphericLight = B.HemisphericLight;
+export const DirectionalLight = B.DirectionalLight;
+export const PointLight = B.PointLight;
+export const SpotLight = B.SpotLight;
+
+// ===== ВЕКТОРЫ И ЦВЕТА =====
+export const Vector3 = B.Vector3;
+export const Vector2 = B.Vector2;
+export const Color3 = B.Color3;
+export const Color4 = B.Color4;
+export const Matrix = B.Matrix;
+
+// ===== СОЗДАНИЕ ГЕОМЕТРИИ =====
+export const MeshBuilder = B.MeshBuilder;
+
+// ===== МАТЕРИАЛЫ =====
+export const PBRMaterial = B.PBRMaterial;
+export const StandardMaterial = B.StandardMaterial;
+export const GridMaterial = B.GridMaterial;
+
+// ===== ГИЗМО (редактирование) =====
+export const GizmoManager = B.GizmoManager;
+export const PointerDragBehavior = B.PointerDragBehavior;
+export const UtilityLayerRenderer = B.UtilityLayerRenderer;
+
+// ===== СОБЫТИЯ =====
+export const PointerEventTypes = B.PointerEventTypes;
+
+// ===== ТЕНИ =====
+export const ShadowGenerator = B.ShadowGenerator;
+
+// ===== GUI (интерфейс) =====
+export const GUI = B.GUI;
+
+// ===== ФИЗИКА =====
+export const PhysicsImpostor = B.PhysicsImpostor;
+export const HavokPlugin = B.HavokPlugin;
+
+// ===== ВСПОМОГАТЕЛЬНЫЕ =====
+export const SceneLoader = B.SceneLoader;
+export const Tools = B.Tools;
+
+/**
+ * ПРОВЕРКА НАЛИЧИЯ НУЖНЫХ КЛАССОВ
+ * 
+ * Если какой-то класс отсутствует — предупреждаем,
+ * но не падаем (может быть старая версия Babylon)
+ */
+const requiredClasses = ['Engine', 'Scene', 'Vector3', 'MeshBuilder'];
+const missing = requiredClasses.filter(cls => !B[cls]);
+
+if (missing.length > 0) {
+    console.warn(`⚠️ Отсутствуют классы Babylon: ${missing.join(', ')}`);
+    console.warn('   Возможно, загружена неполная версия библиотеки');
+}
+
+// Экспортируем всё как default для обратной совместимости
 export default B;
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/BabylonScene.js
+📍 ПУТЬ: static\js\core\BabylonScene.js
 📄 ФАЙЛ: BabylonScene.js
 📊 РАЗМЕР: 6.9 KB | СТРОК: 211
 ================================================================================
@@ -2186,71 +2326,88 @@ export class BabylonSceneManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/Config.js
+📍 ПУТЬ: static\js\core\Config.js
 📄 ФАЙЛ: Config.js
-📊 РАЗМЕР: 2.1 KB | СТРОК: 56
+📊 РАЗМЕР: 3.0 KB | СТРОК: 73
 ================================================================================
 
-// static/js/core/Config.js
+/**
+ * ============================================================================
+ * ФАЙЛ: static/js/core/Config.js
+ * ============================================================================
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. ТОЛЬКО конфигурация — НЕТ бизнес-логики
+ * 2. ЕДИНСТВЕННОЕ место, где есть упоминание типов сущностей
+ * 3. НЕ трансформирует данные — только возвращает URL
+ * 4. НЕТ мутабельного состояния — все поля readonly
+ * ============================================================================
+ */
+
+// ===== ПОСТОЯННЫЕ КОНФИГУРАЦИИ =====
+const HTTP_PORT = '8001';
+const WS_PORT = '8000';
+const DEFAULT_ID = 'demo';
+
+// ===== ПАРСИНГ URL =====
 const urlParams = new URLSearchParams(window.location.search);
 const pathParts = window.location.pathname.split('/').filter(Boolean);
 
-const HTTP_PORT = '8001';
-const WS_PORT = '8000';
-
-// Определяем сущность из URL: /editor/<тип>/<id>/
-// Примеры:
-//   /editor/chunk/<id>/  → { type: 'chunk', id: '<id>' }
-//   /editor/asset/<id>/  → { type: 'asset', id: '<id>' }
-//   /editor/tool/<id>/   → { type: 'tool', id: '<id>' }
-//   /editor/             → фолбек
-function getEntityFromURL() {
-    // Если URL имеет формат /editor/<что-то>/<что-то>/
+/**
+ * ЕДИНСТВЕННАЯ ФУНКЦИЯ, КОТОРАЯ ЗНАЕТ ПРО ТИПЫ
+ * Определяет тип и ID из URL: /editor/<type>/<id>/
+ */
+function parseEntityFromURL() {
     if (pathParts[0] === 'editor' && pathParts.length >= 3) {
-        return {
-            type: pathParts[1],  // первое после editor — тип сущности
-            id: pathParts[2],    // второе после editor — UUID
-        };
+        return { type: pathParts[1], id: pathParts[2] };
     }
-    // Фолбек: /editor/ без параметров
-    return {
-        type: 'chunk',
-        id: urlParams.get('chunk_id') || 'demo-chunk',
-    };
+    return { type: 'chunk', id: urlParams.get('id') || DEFAULT_ID };
 }
 
-const entity = getEntityFromURL();
+const entity = parseEntityFromURL();
+const hostname = window.location.hostname;
 
 export const Config = {
+    // ===== ИНФОРМАЦИЯ О СУЩНОСТИ (только для URL) =====
     entityType: entity.type,
     entityId: entity.id,
 
-    get chunkId() { return this.entityType === 'chunk' ? this.entityId : 'demo-chunk'; },
-    get worldId() { return urlParams.get('world_id') || null; },
+    // ===== БАЗОВЫЕ URL =====
+    get apiBase() { return `http://${hostname}:${HTTP_PORT}`; },
+    get wsBase() { return `ws://${hostname}:${WS_PORT}`; },
 
-    httpPort: HTTP_PORT,
-    wsPort: WS_PORT,
-    hostname: window.location.hostname,
+    // ===== URL ДЛЯ API (ВОЗВРАЩАЕТ ГОТОВЫЙ URL) =====
+    get wsUrl() { return `${this.wsBase}/ws/${this.entityType}/${this.entityId}/`; },
 
-    get apiBase() { return `http://${this.hostname}:${this.httpPort}`; },
-    get wsBase() { return `ws://${this.hostname}:${this.wsPort}`; },
-
-    get wsUrl() {
-        return `${this.wsBase}/ws/${this.entityType}/${this.entityId}/`;
+    getEntityLoadUrl() {
+        const endpoints = {
+            chunk: `/api/chunk/${this.entityId}/load/`,
+            asset: `/api/v1/assets/${this.entityId}/`,
+            tool: `/api/v1/tools/${this.entityId}/`,
+        };
+        const url = endpoints[this.entityType] || `/api/v1/${this.entityType}s/${this.entityId}/`;
+        return `${this.apiBase}${url}`;
     },
 
-    get chunkLoadUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/load/`; },
-    get chunkSaveUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/save/`; },
-    get toolbarUrl() { return `${this.apiBase}/api/v1/toolbar/${this.worldId ? `world/${this.worldId}/` : ''}`; },
-    get assetsUrl() { return `${this.apiBase}/api/v1/assets/`; },
+    getEntitySaveUrl() {
+        const endpoints = {
+            chunk: `/api/chunk/${this.entityId}/save/`,
+            asset: `/api/v1/assets/${this.entityId}/`,
+            tool: `/api/v1/tools/${this.entityId}/`,
+        };
+        const url = endpoints[this.entityType] || `/api/v1/${this.entityType}s/${this.entityId}/`;
+        return `${this.apiBase}${url}`;
+    },
+
+    // ===== ВСПОМОГАТЕЛЬНЫЕ URL =====
+    get toolbarUrl() { return `${this.apiBase}/api/v1/toolbar/`; },
 };
 
-console.log(`🎮 Сущность: ${Config.entityType}/${Config.entityId}`);
-console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsUrl}`);
+console.log(`🎮 Config: ${Config.entityType}/${Config.entityId}`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/NetworkManager.js
+📍 ПУТЬ: static\js\core\NetworkManager.js
 📄 ФАЙЛ: NetworkManager.js
 📊 РАЗМЕР: 2.5 KB | СТРОК: 73
 ================================================================================
@@ -2331,449 +2488,574 @@ export class NetworkManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/ObjectManager.js
+📍 ПУТЬ: static\js\core\ObjectManager.js
 📄 ФАЙЛ: ObjectManager.js
-📊 РАЗМЕР: 10.6 KB | СТРОК: 299
+📊 РАЗМЕР: 13.5 KB | СТРОК: 434
 ================================================================================
 
-// static/js/core/ObjectManager.js
+// static/js/core/ObjectManager.js — ИСПРАВЛЕННАЯ ВЕРСИЯ
 // ==============================================================================
 // МЕНЕДЖЕР ОБЪЕКТОВ — создание, удаление, обновление объектов сцены
+// Поддерживает: BoxGeometry, SphereGeometry, CylinderGeometry, Group, Empty
 // ==============================================================================
 
-import * as BABYLON from './BabylonBridge.js';
+import * as BABYLON from "./BabylonBridge.js";
 
 export class ObjectManager {
-    constructor(scene, shadowGenerator) {
-        this.scene = scene;
-        this.shadowGenerator = shadowGenerator;
-        this.allObjects = {};      // { id: { mesh, metadata } }
-        this.onObjectChanged = null; // callback(mesh) — вызывается при изменении
+  constructor(scene, shadowGenerator) {
+    this.scene = scene;
+    this.shadowGenerator = shadowGenerator;
+    this.allObjects = {}; // { id: { mesh, metadata } }
+    this.onObjectChanged = null; // callback(mesh) — вызывается при изменении
+  }
+
+  /**
+   * Создать объект из геометрии
+   */
+  createGeometry(
+    geometryName,
+    methodName,
+    params,
+    id = null,
+    color = null,
+    position = null,
+    rotation = null,
+    scale = null,
+  ) {
+
+    // 🟢🟢🟢 ОТЛАДКА — ВСТАВИТЬ СЮДА 🟢🟢🟢
+    console.log('🔧🔧🔧 createGeometry ВЫЗВАН 🔧🔧🔧');
+    console.log('  📐 geometryName:', geometryName);
+    console.log('  🏷️ methodName:', methodName);
+    console.log('  📦 params (первые 500 символов):', JSON.stringify(params, null, 2).slice(0, 500));
+    if (position) {
+      console.log('  📍 position:', `x=${position.x}, y=${position.y}, z=${position.z}`);
+    }
+    if (rotation) {
+      console.log('  🔄 rotation:', `x=${rotation.x}, y=${rotation.y}, z=${rotation.z}`);
+    }
+    if (scale) {
+      console.log('  📏 scale:', `x=${scale.x}, y=${scale.y}, z=${scale.z}`);
+    }
+    console.log('  🆔 id:', id);
+    console.log('  🎨 color:', color);
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    // 🟢🟢🟢 КОНЕЦ ОТЛАДКИ 🟢🟢🟢
+
+    const meshId = id || `${geometryName}-${Date.now()}`;
+
+    // ===== СПЕЦИАЛЬНЫЙ СЛУЧАЙ: Empty (пустой контейнер) =====
+    if (geometryName === "Empty" || geometryName === "empty") {
+      const node = new BABYLON.TransformNode(meshId, this.scene);
+      if (position) node.position.copyFrom(position);
+      if (rotation) node.rotation.copyFrom(rotation);
+      if (scale) node.scaling.copyFrom(scale);
+      node.metadata = {
+        id: meshId,
+        type: "empty",
+        geometry: "Empty",
+        color: color || "#888888",
+        params: params || {},
+      };
+      this.allObjects[meshId] = { mesh: node, metadata: node.metadata };
+      return node;
     }
 
-    /**
-     * Создать объект из геометрии
-     */
-    createGeometry(geometryName, methodName, params, id = null, color = null, position = null, rotation = null, scale = null) {
-        const meshId = id || `${geometryName}-${Date.now()}`;
-
-        // Проверяем, существует ли метод
-        if (typeof BABYLON.MeshBuilder[methodName] !== 'function') {
-            console.warn(`⚠️ Метод ${methodName} не найден. Создаю Box вместо ${geometryName}.`);
-            geometryName = 'Box';
-            methodName = 'CreateBox';
-            params = { size: 1 };
-        }
-
-        let mesh;
-        try {
-            mesh = BABYLON.MeshBuilder[methodName](meshId, params, this.scene);
-        } catch (err) {
-            console.error(`❌ Ошибка создания ${geometryName}:`, err);
-            // Создаём куб как fallback
-            mesh = BABYLON.MeshBuilder.CreateBox(meshId, { size: 1 }, this.scene);
-        }
-
-        // Материал
-        if (!mesh.material) {
-            mesh.material = new BABYLON.PBRMaterial(`mat_${meshId}`, this.scene);
-        }
-        const colorHex = color || this._randomColor();
-        mesh.material.albedoColor = BABYLON.Color3.FromHexString(colorHex);
-        mesh.material.roughness = 0.3;
-        mesh.material.metallic = 0.1;
-
-        // Тени
-        if (this.shadowGenerator) {
-            this.shadowGenerator.addShadowCaster(mesh, true);
-            mesh.receiveShadows = true;
-        }
-
-        // Трансформация
-        if (position) mesh.position.copyFrom(position);
-        if (rotation) mesh.rotation.copyFrom(rotation);
-        if (scale) mesh.scaling.copyFrom(scale);
-
-        // Метаданные
-        mesh.metadata = {
-            id: meshId,
-            type: 'geometry',
-            geometry: geometryName,
-            method: methodName,
-            params: { ...params },
-            color: colorHex,
-        };
-        mesh.isPickable = true;
-
-        // Drag & Drop
-        this._addDragBehavior(mesh);
-
-        this.allObjects[meshId] = { mesh, metadata: mesh.metadata };
-        return mesh;
+    // ===== СПЕЦИАЛЬНЫЙ СЛУЧАЙ: Group (группа с детьми) =====
+    if (geometryName === "Group" || geometryName === "group") {
+      return this._createGroupFromParams(
+        meshId,
+        params,
+        position,
+        rotation,
+        scale,
+        color,
+      );
     }
 
-    /**
-     * Создать объект из загруженных данных (восстановление после F5)
-     */
-    createFromData(id, data) {
-        if (!data) {
-            console.warn('⚠️ createFromData: нет данных для', id);
-            return null;
+    // ===== МАППИНГ ГЕОМЕТРИЙ НА ПРАВИЛЬНЫЕ МЕТОДЫ BABYLON =====
+    const geometryMapping = {
+      ConeGeometry: {
+        method: "CreateCylinder",
+        paramsTransform: (p) => ({
+          height: p.height || 1,
+          diameterTop: 0,
+          diameterBottom: (p.radius || 0.5) * 2,
+          tessellation: p.segments || 32,
+        }),
+      },
+      IcosahedronGeometry: {
+        method: "CreatePolyhedron",
+        paramsTransform: (p) => ({
+          type: BABYLON.Mesh.ICOSAHEDRON,
+          size: p.radius || 0.7,
+        }),
+      },
+      CircleGeometry: {
+        method: "CreateDisc",
+        paramsTransform: (p) => ({
+          radius: p.radius || 1,
+          tessellation: p.segments || 32,
+        }),
+      },
+    };
+
+    if (geometryMapping[geometryName]) {
+      const mapping = geometryMapping[geometryName];
+      methodName = mapping.method;
+      params = mapping.paramsTransform(params);
+      geometryName = geometryName.replace("Geometry", "");
+    }
+
+    // Проверяем, существует ли метод в MeshBuilder
+    if (typeof BABYLON.MeshBuilder[methodName] !== "function") {
+      console.warn(
+        `⚠️ Метод ${methodName} не найден. Создаю Box вместо ${geometryName}.`,
+      );
+      geometryName = "Box";
+      methodName = "CreateBox";
+      params = { size: 1 };
+    }
+
+    let mesh;
+    try {
+      mesh = BABYLON.MeshBuilder[methodName](meshId, params, this.scene);
+    } catch (err) {
+      console.error(`❌ Ошибка создания ${geometryName}:`, err);
+      mesh = BABYLON.MeshBuilder.CreateBox(meshId, { size: 1 }, this.scene);
+    }
+
+    // Материал
+    if (!mesh.material) {
+      mesh.material = new BABYLON.PBRMaterial(`mat_${meshId}`, this.scene);
+    }
+    const colorHex = color || this._randomColor();
+    mesh.material.albedoColor = BABYLON.Color3.FromHexString(colorHex);
+    mesh.material.roughness = params?.roughness ?? 0.3;
+    mesh.material.metallic = params?.metalness ?? 0.1;
+
+    // Дополнительные параметры материала (emissive для свечей, opacity для прозрачности)
+    if (params?.emissive) {
+      mesh.material.emissiveColor = BABYLON.Color3.FromHexString(
+        params.emissive,
+      );
+      mesh.material.emissiveIntensity = params.emissiveIntensity || 0.5;
+    }
+    if (params?.opacity !== undefined && params.opacity < 1) {
+      mesh.material.transparencyMode =
+        BABYLON.PBRMaterial.PBRMATERIAL_ALPHABLEND;
+      mesh.material.alpha = params.opacity;
+    }
+
+    // Тени
+    if (this.shadowGenerator && mesh.name !== "ground") {
+      this.shadowGenerator.addShadowCaster(mesh, true);
+      mesh.receiveShadows = true;
+    }
+
+    // Трансформация
+    if (position) mesh.position.copyFrom(position);
+    if (rotation) mesh.rotation.copyFrom(rotation);
+    if (scale) mesh.scaling.copyFrom(scale);
+
+    // Метаданные
+    mesh.metadata = {
+      id: meshId,
+      type: "geometry",
+      geometry: geometryName,
+      method: methodName,
+      params: { ...params },
+      color: colorHex,
+    };
+    mesh.isPickable = true;
+
+    // Drag & Drop
+    this._addDragBehavior(mesh);
+
+    this.allObjects[meshId] = { mesh, metadata: mesh.metadata };
+    return mesh;
+  }
+
+  /**
+   * Создать группу из params (рекурсивно обрабатывает детей)
+   */
+  _createGroupFromParams(groupId, params, position, rotation, scale, color) {
+    const group = new BABYLON.TransformNode(groupId, this.scene);
+
+    if (position) group.position.copyFrom(position);
+    if (rotation) group.rotation.copyFrom(rotation);
+    if (scale) group.scaling.copyFrom(scale);
+
+    group.metadata = {
+      id: groupId,
+      type: "group",
+      geometry: "Group",
+      color: color || params?.color || "#ff6600",
+      params: params || {},
+    };
+
+    // Создаём дочерние элементы
+    const children = params?.children || [];
+    children.forEach((child, index) => {
+      const childId = `${groupId}_child_${index}`;
+      const childGeometry = child.geometry || "BoxGeometry";
+
+      // Определяем позицию
+      let childPos = null;
+      if (child.position) {
+        if (Array.isArray(child.position)) {
+          childPos = new BABYLON.Vector3(
+            child.position[0] || 0,
+            child.position[1] || 0,
+            child.position[2] || 0,
+          );
+        } else {
+          childPos = new BABYLON.Vector3(
+            child.position.x || 0,
+            child.position.y || 0,
+            child.position.z || 0,
+          );
         }
+      }
 
-        const meta = data.params || {};
-        // Определяем геометрию и метод
-        let geometry = meta.geometry || data.type || 'BoxGeometry';
-        let method = meta.method || data.method || `Create${geometry.replace('Geometry', '')}`;
-
-        // Если geometry содержит "Group" — создаём TransformNode
-        if (geometry === 'Group' || geometry.includes('Group')) {
-            console.log(`📁 Создаю группу: ${id}`);
-            return this._createGroupFromData(id, data);
+      // Определяем поворот
+      let childRot = null;
+      if (child.rotation) {
+        if (Array.isArray(child.rotation)) {
+          childRot = new BABYLON.Vector3(
+            child.rotation[0] || 0,
+            child.rotation[1] || 0,
+            child.rotation[2] || 0,
+          );
+        } else {
+          childRot = new BABYLON.Vector3(
+            child.rotation.x || 0,
+            child.rotation.y || 0,
+            child.rotation.z || 0,
+          );
         }
+      }
 
-        // Проверяем, существует ли метод в MeshBuilder
-        if (typeof BABYLON.MeshBuilder[method] !== 'function') {
-            // Пробуем альтернативные названия
-            const alternatives = [
-                `Create${geometry.replace('Geometry', '')}`,
-                `Create${geometry}`,
-                'CreateBox'
-            ];
-
-            let found = false;
-            for (const alt of alternatives) {
-                if (typeof BABYLON.MeshBuilder[alt] === 'function') {
-                    method = alt;
-                    found = true;
-                    break;
-                }
-            }
-
-            if (!found) {
-                console.warn(`⚠️ Метод ${method} не найден для ${geometry}. Создаю Box.`);
-                geometry = 'BoxGeometry';
-                method = 'CreateBox';
-            }
+      // Определяем масштаб
+      let childScale = null;
+      if (child.scale) {
+        if (Array.isArray(child.scale)) {
+          childScale = new BABYLON.Vector3(
+            child.scale[0] || 1,
+            child.scale[1] || 1,
+            child.scale[2] || 1,
+          );
+        } else {
+          childScale = new BABYLON.Vector3(
+            child.scale.x || 1,
+            child.scale.y || 1,
+            child.scale.z || 1,
+          );
         }
+      }
 
-        // Параметры для геометрии
-        let params = meta.params || {};
-        if (!params.size && !params.width && !params.height && !params.diameter && !params.radius) {
-            params = { size: 1 }; // дефолтный размер
-        }
+      // Метод для создания меша (уже обрабатывает Empty и Group рекурсивно)
+      const methodName = `Create${childGeometry.replace("Geometry", "")}`;
 
-        const color = meta.color || data.color || '#ff6600';
+      const childMesh = this.createGeometry(
+        childGeometry,
+        methodName,
+        child,
+        childId,
+        child.color,
+        childPos,
+        childRot,
+        childScale,
+      );
 
-        const pos = new BABYLON.Vector3(
-            data.position?.x || 0,
-            data.position?.y || 0,
-            data.position?.z || 0
-        );
-        const rot = data.rotation
-            ? new BABYLON.Vector3(data.rotation.x, data.rotation.y, data.rotation.z)
-            : null;
-        const scl = data.scale
-            ? new BABYLON.Vector3(data.scale.x, data.scale.y, data.scale.z)
-            : null;
+      if (childMesh) {
+        childMesh.setParent(group);
+      }
+    });
 
-        return this.createGeometry(geometry, method, params, id, color, pos, rot, scl);
+    this.allObjects[groupId] = { mesh: group, metadata: group.metadata };
+    return group;
+  }
+
+  /**
+   * Создать объект из загруженных данных (восстановление после F5)
+   */
+  createFromData(id, data) {
+    if (!data) {
+      console.warn("⚠️ createFromData: нет данных для", id);
+      return null;
     }
 
-    /**
-     * Создать группу (TransformNode) из данных
-     * @private
-     */
-    _createGroupFromData(id, data) {
-        const meta = data.params || {};
-        const group = new BABYLON.TransformNode(id, this.scene);
+    const meta = data.params || {};
+    let geometry = meta.geometry || data.type || "BoxGeometry";
+    let method =
+      meta.method || data.method || `Create${geometry.replace("Geometry", "")}`;
 
-        const pos = data.position
-            ? new BABYLON.Vector3(data.position.x, data.position.y, data.position.z)
-            : new BABYLON.Vector3(0, 0, 0);
-        group.position = pos;
+    // Позиция
+    const pos = new BABYLON.Vector3(
+      data.position?.x || 0,
+      data.position?.y || 0,
+      data.position?.z || 0,
+    );
+    const rot = data.rotation
+      ? new BABYLON.Vector3(data.rotation.x, data.rotation.y, data.rotation.z)
+      : null;
+    const scl = data.scale
+      ? new BABYLON.Vector3(data.scale.x, data.scale.y, data.scale.z)
+      : null;
+    const color = meta.color || data.color;
 
-        group.metadata = {
-            id: id,
-            type: 'group',
-            geometry: 'Group',
-            params: { ...meta },
-            color: meta.color || data.color || '#ff6600',
-        };
+    // Пустые объекты и группы обрабатываются в createGeometry
+    return this.createGeometry(
+      geometry,
+      method,
+      meta.params || meta,
+      id,
+      color,
+      pos,
+      rot,
+      scl,
+    );
+  }
 
-        // Создаём дочерние элементы, если есть
-        const children = meta.children || [];
-        children.forEach((childData, index) => {
-            const childId = `${id}_child_${index}`;
-            const child = this.createFromData(childId, {
-                position: childData.position
-                    ? { x: childData.position[0] || 0, y: childData.position[1] || 0, z: childData.position[2] || 0 }
-                    : { x: 0, y: 0, z: 0 },
-                rotation: childData.rotation
-                    ? { x: childData.rotation[0] || 0, y: childData.rotation[1] || 0, z: childData.rotation[2] || 0 }
-                    : { x: 0, y: 0, z: 0 },
-                scale: childData.scale
-                    ? { x: childData.scale[0] || 1, y: childData.scale[1] || 1, z: childData.scale[2] || 1 }
-                    : { x: 1, y: 1, z: 1 },
-                params: childData,
-                color: childData.color || '#ff6600',
-            });
+  /**
+   * Обновить позицию/поворот/масштаб существующего объекта
+   */
+  updateObject(id, position, rotation, scale) {
+    const entry = this.allObjects[id];
+    if (!entry) return;
 
-            if (child) {
-                child.setParent(group);
-            }
-        });
+    if (position) entry.mesh.position.copyFrom(position);
+    if (rotation) entry.mesh.rotation.copyFrom(rotation);
+    if (scale) entry.mesh.scaling.copyFrom(scale);
+  }
 
-        this.allObjects[id] = { mesh: group, metadata: group.metadata };
-        return group;
+  /**
+   * Удалить объект
+   */
+  removeObject(id) {
+    const entry = this.allObjects[id];
+    if (entry) {
+      entry.mesh.dispose();
+      delete this.allObjects[id];
     }
+  }
 
-    /**
-     * Обновить позицию/поворот/масштаб существующего объекта
-     */
-    updateObject(id, position, rotation, scale) {
-        const entry = this.allObjects[id];
-        if (!entry) return;
-
-        if (position) entry.mesh.position.copyFrom(position);
-        if (rotation) entry.mesh.rotation.copyFrom(rotation);
-        if (scale) entry.mesh.scaling.copyFrom(scale);
+  /**
+   * Получить данные всех объектов для сохранения
+   */
+  getAllObjectsData() {
+    const data = {};
+    for (const [id, entry] of Object.entries(this.allObjects)) {
+      const m = entry.mesh;
+      data[id] = {
+        color: m.metadata?.color || "#ff6600",
+        position: {
+          x: +m.position.x.toFixed(3),
+          y: +m.position.y.toFixed(3),
+          z: +m.position.z.toFixed(3),
+        },
+        rotation: {
+          x: +m.rotation.x.toFixed(3),
+          y: +m.rotation.y.toFixed(3),
+          z: +m.rotation.z.toFixed(3),
+        },
+        scale: {
+          x: +m.scaling.x.toFixed(3),
+          y: +m.scaling.y.toFixed(3),
+          z: +m.scaling.z.toFixed(3),
+        },
+        type: m.metadata?.geometry || "Box",
+        params: m.metadata?.params || {},
+      };
     }
+    return data;
+  }
 
-    /**
-     * Удалить объект
-     */
-    removeObject(id) {
-        const entry = this.allObjects[id];
-        if (entry) {
-            entry.mesh.dispose();
-            delete this.allObjects[id];
-        }
+  /**
+   * Экспорт для синхронизации
+   */
+  getSyncData(mesh) {
+    return {
+      id: mesh.metadata?.id,
+      position: mesh.position,
+      rotation: mesh.rotation,
+      scale: mesh.scaling,
+      metadata: mesh.metadata,
+    };
+  }
+
+  // ==================== ПРИВАТНЫЕ ====================
+
+  _addDragBehavior(mesh) {
+    try {
+      const drag = new BABYLON.PointerDragBehavior({
+        dragPlaneNormal: new BABYLON.Vector3(0, 1, 0),
+      });
+      drag.moveAttached = false;
+      mesh.addBehavior(drag);
+
+      drag.onDragObservable.add(() => {
+        if (this.onObjectChanged) this.onObjectChanged(mesh);
+      });
+
+      drag.onDragEndObservable.add(() => {
+        if (this.onObjectChanged) this.onObjectChanged(mesh);
+      });
+    } catch (err) {
+      console.warn("⚠️ Не удалось добавить DragBehavior:", err.message);
     }
+  }
 
-    /**
-     * Получить данные всех объектов для сохранения
-     */
-    getAllObjectsData() {
-        const data = {};
-        for (const [id, entry] of Object.entries(this.allObjects)) {
-            const m = entry.mesh;
-            data[id] = {
-                color: m.metadata?.color || '#ff6600',
-                position: {
-                    x: +m.position.x.toFixed(3),
-                    y: +m.position.y.toFixed(3),
-                    z: +m.position.z.toFixed(3),
-                },
-                rotation: {
-                    x: +m.rotation.x.toFixed(3),
-                    y: +m.rotation.y.toFixed(3),
-                    z: +m.rotation.z.toFixed(3),
-                },
-                scale: {
-                    x: +m.scaling.x.toFixed(3),
-                    y: +m.scaling.y.toFixed(3),
-                    z: +m.scaling.z.toFixed(3),
-                },
-                type: m.metadata?.geometry || 'Box',
-                params: m.metadata || {},
-            };
-        }
-        return data;
-    }
+  _randomColor() {
+    const h = Math.floor(Math.random() * 360);
+    const s = 0.5 + Math.random() * 0.4;
+    const l = 0.4 + Math.random() * 0.3;
+    return this._hslToHex(h, s, l);
+  }
 
-    /**
-     * Экспорт для синхронизации
-     */
-    getSyncData(mesh) {
-        return {
-            id: mesh.metadata?.id,
-            position: mesh.position,
-            rotation: mesh.rotation,
-            scale: mesh.scaling,
-            metadata: mesh.metadata,
-        };
-    }
-
-    // ==================== ПРИВАТНЫЕ ====================
-
-    _addDragBehavior(mesh) {
-        try {
-            const drag = new BABYLON.PointerDragBehavior({
-                dragPlaneNormal: new BABYLON.Vector3(0, 1, 0),
-            });
-            drag.moveAttached = false;
-            mesh.addBehavior(drag);
-
-            // Непрерывная отправка во время перетаскивания
-            drag.onDragObservable.add(() => {
-                if (this.onObjectChanged) this.onObjectChanged(mesh);
-            });
-
-            drag.onDragEndObservable.add(() => {
-                if (this.onObjectChanged) this.onObjectChanged(mesh);
-            });
-        } catch (err) {
-            console.warn('⚠️ Не удалось добавить DragBehavior:', err.message);
-        }
-    }
-
-    _randomColor() {
-        const h = Math.floor(Math.random() * 360);
-        const s = 0.5 + Math.random() * 0.4;
-        const l = 0.4 + Math.random() * 0.3;
-        return this._hslToHex(h, s, l);
-    }
-
-    _hslToHex(h, s, l) {
-        const a = s * Math.min(l, 1 - l);
-        const f = n => {
-            const k = (n + h / 30) % 12;
-            return l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-        };
-        const toHex = x => Math.round(x * 255).toString(16).padStart(2, '0');
-        return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
-    }
+  _hslToHex(h, s, l) {
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => {
+      const k = (n + h / 30) % 12;
+      return l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+    };
+    const toHex = (x) =>
+      Math.round(x * 255)
+        .toString(16)
+        .padStart(2, "0");
+    return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
+  }
 }
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/RealtimeSync.js
+📍 ПУТЬ: static\js\core\RealtimeSync.js
 📄 ФАЙЛ: RealtimeSync.js
-📊 РАЗМЕР: 6.1 KB | СТРОК: 168
+📊 РАЗМЕР: 8.1 KB | СТРОК: 219
 ================================================================================
 
-// static/js/core/RealtimeSync.js
-// ==============================================================================
-// СИНХРОНИЗАЦИЯ В РЕАЛЬНОМ ВРЕМЕНИ
-// ==============================================================================
+/**
+ * ============================================================================
+ * ФАЙЛ: static/js/core/RealtimeSync.js
+ * ============================================================================
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. НЕ ЗНАЕТ про типы сущностей (chunk/asset/tool)
+ * 2. Получает функции extractChildren и buildPayload извне
+ * 3. Только синхронизация и debounced save
+ * ============================================================================
+ */
 
 import { Config } from './Config.js';
 import { SyncManager } from './SyncManager.js';
-import { NetworkManager } from './NetworkManager.js';
+import { loadEntity, saveEntity } from '../api/entityApi.js';
 
 export class RealtimeSync {
     /**
-     * @param {Object} objectManager — экземпляр ObjectManager
-     * @param {Function} onStatusChange — callback для статус-бара
-     * @param {Function} getSelected — функция, возвращающая выделенный объект
-     * @param {Function} deselectAll — функция снятия выделения
+     * @param {ObjectManager} om - Менеджер объектов
+     * @param {Function} onStatusChange - (text, bg) => void
+     * @param {Function} getSelected - () => mesh | null
+     * @param {Function} deselectAll - () => void
+     * @param {Object} transforms - Функции трансформации данных
+     * @param {Function} transforms.extractChildren - (data) => children[]
+     * @param {Function} transforms.buildPayload - (name, desc, children) => payload
      */
-    constructor(objectManager, onStatusChange, getSelected, deselectAll) {
-        this.om = objectManager;
+    constructor(om, onStatusChange, getSelected, deselectAll, transforms) {
+        this.om = om;
         this.onStatusChange = onStatusChange;
         this.getSelected = getSelected;
         this.deselectAll = deselectAll;
+        this.extractChildren = transforms.extractChildren;
+        this.buildPayload = transforms.buildPayload;
 
         this.myUserId = null;
         this.sync = null;
         this.saveTimer = null;
+        this.isLoading = false;
+        this.welcomeReceived = false;
     }
 
-    /** Подключиться */
     connect() {
-        this.sync = new SyncManager(
-            Config.wsUrl,
-            {
-                onWelcome: (data) => this._onWelcome(data),
-                onObjectUpdated: (data) => this._onObjectUpdated(data),
-                onObjectDeleted: (objectId) => this._onObjectDeleted(objectId),
-                onServerIdReceived: (clientId, serverId) => this._onServerIdReceived(clientId, serverId),
-                onStatusChange: (text, bg) => this.onStatusChange(text, bg),
-            }
-        );
+        this.sync = new SyncManager(Config.wsUrl, {
+            onWelcome: (data) => this._onWelcome(data),
+            onObjectUpdated: (data) => this._onObjectUpdated(data),
+            onObjectDeleted: (id) => this._onObjectDeleted(id),
+            onServerIdReceived: (clientId, serverId) => this._onServerIdReceived(clientId, serverId),
+            onStatusChange: (text, bg) => this.onStatusChange(text, bg),
+        });
         this.sync.connect();
-
-        // Офлайн-фолбек
         setTimeout(() => this._offlineFallback(), 3000);
     }
 
-    /** Отправить создание объекта */
     sendCreate(mesh) {
         if (!mesh?.metadata?.id) return;
         this.sync.sendObjectCreateRaw(
-            mesh.metadata.id,
-            mesh.metadata,
-            mesh.position,
-            mesh.rotation,
-            mesh.scaling
+            mesh.metadata.id, mesh.metadata,
+            mesh.position, mesh.rotation, mesh.scaling
         );
     }
 
-    /** Отправить обновление объекта (вызывается при каждом движении) */
     sendUpdate(mesh) {
         if (!mesh?.metadata?.id) return;
         this.sync.sendObjectUpdateRaw(
             mesh.metadata.id,
-            mesh.position,
-            mesh.rotation,
-            mesh.scaling,
+            mesh.position, mesh.rotation, mesh.scaling,
             mesh.metadata
         );
     }
 
-    /** Отправить удаление объекта */
     sendDelete(id) {
         this.sync.sendObjectDelete(id);
     }
 
-    /** Запланировать сохранение (debounce 2 сек) */
     scheduleSave() {
+        if (this.isLoading) return;
         clearTimeout(this.saveTimer);
-        this.saveTimer = setTimeout(() => this._saveChunk(), 2000);
+        this.saveTimer = setTimeout(() => this._save(), 2000);
     }
 
-    // ==================== ПРИВАТНЫЕ ====================
-
     async _onWelcome(data) {
-        this._welcomeReceived = true;
+        if (this.isLoading) return;
+        this.isLoading = true;
+        this.welcomeReceived = true;
         this.myUserId = data.user_id;
         this.onStatusChange('📂 Загрузка...');
 
-        const saved = await NetworkManager.loadChunk();
-        for (const [id, objData] of Object.entries(saved.objects || {})) {
-            this.om.createFromData(id, objData);
-        }
+        try {
+            const entityData = await loadEntity(Config.getEntityLoadUrl());
+            if (!entityData) throw new Error('Нет данных');
 
-        const n = Object.keys(saved.objects || {}).length;
-        this.onStatusChange(n ? `🟢 ${n} объектов` : '🟢 Новый чанк');
+            const children = this.extractChildren(entityData);
+            this._clearAllObjects();
+            this._createObjectsFromChildren(children);
+            this.onStatusChange(`🟢 ${children.length} объектов`);
+        } catch (err) {
+            console.error(err);
+            this.onStatusChange('⚠️ Ошибка загрузки');
+        } finally {
+            this.isLoading = false;
+        }
     }
 
     _onObjectUpdated(data) {
-        // Игнорируем свои изменения
         if (data.user_id === this.myUserId) return;
-
         const id = data.server_id || data.object_id;
-        const meta = data.params || {};
+        const entry = this.om.allObjects[id];
+        if (!entry?.mesh) return;
 
-        if (!this.om.allObjects[id]) {
-            // Новый объект от другого пользователя
-            this.om.createFromData(id, {
-                position: data.position,
-                rotation: data.rotation,
-                scale: data.scale,
-                params: meta,
-                color: meta.color || data.color,
-            });
-        } else {
-            // Обновление существующего
-            const mesh = this.om.allObjects[id].mesh;
-            if (data.position) mesh.position.set(data.position.x, data.position.y, data.position.z);
-            if (data.rotation) mesh.rotation.set(data.rotation.x, data.rotation.y, data.rotation.z);
-            if (data.scale) mesh.scaling.set(data.scale.x, data.scale.y, data.scale.z);
-        }
+        const mesh = entry.mesh;
+        if (data.position) mesh.position.set(data.position.x, data.position.y, data.position.z);
+        if (data.rotation) mesh.rotation.set(data.rotation.x, data.rotation.y, data.rotation.z);
+        if (data.scale) mesh.scaling.set(data.scale.x, data.scale.y, data.scale.z);
     }
 
     _onObjectDeleted(objectId) {
         const id = objectId.server_id || objectId;
         if (this.om.allObjects[id]) {
             this.om.removeObject(id);
-
-            // Снимаем выделение если удалён выделенный объект
             const selected = this.getSelected();
-            if (selected?.metadata?.id === id) {
-                this.deselectAll();
-            }
+            if (selected?.metadata?.id === id) this.deselectAll();
         }
     }
 
@@ -2785,36 +3067,97 @@ export class RealtimeSync {
         }
     }
 
+    async _save() {
+        if (this.isLoading) return;
+
+        const data = this.om.getAllObjectsData();
+        const children = Object.values(data).map(obj => ({
+            name: obj.params?.name || 'object',
+            geometry: obj.type || 'BoxGeometry',
+            color: obj.color,
+            position: [obj.position.x, obj.position.y, obj.position.z],
+            rotation: [obj.rotation.x, obj.rotation.y, obj.rotation.z],
+            scale: [obj.scale.x, obj.scale.y, obj.scale.z],
+            roughness: obj.params?.roughness ?? 0.3,
+            metalness: obj.params?.metalness ?? 0.1,
+        }));
+
+        const name = document.getElementById('entity-name')?.value || 'Без имени';
+        const description = document.getElementById('entity-desc')?.value || '';
+        const payload = this.buildPayload(name, description, children);
+
+        const result = await saveEntity(Config.getEntitySaveUrl(), payload);
+
+        if (result.status === 'ok') {
+            this.onStatusChange('💾 Сохранено');
+            setTimeout(() => this.onStatusChange('🟢 Подключено'), 1500);
+        } else {
+            this.onStatusChange(`❌ ${result.error || 'Ошибка'}`);
+        }
+    }
+
     async _offlineFallback() {
-        if (this._welcomeReceived) return;
-        // Если через 3 секунды всё ещё «Загрузка...» — пробуем HTTP
+        if (this.welcomeReceived) return;
+
         try {
-            const saved = await NetworkManager.loadChunk();
-            const n = Object.keys(saved.objects || {}).length;
-            if (n > 0) {
-                for (const [id, data] of Object.entries(saved.objects)) {
-                    this.om.createFromData(id, data);
-                }
-                this.onStatusChange(`🟡 Офлайн | ${n} объектов`);
-            } else {
-                this.onStatusChange('🟡 Офлайн | Чанк пуст');
-            }
+            const entityData = await loadEntity(Config.getEntityLoadUrl());
+            if (!entityData) throw new Error('Нет данных');
+
+            const children = this.extractChildren(entityData);
+            this._clearAllObjects();
+            this._createObjectsFromChildren(children);
+            this.onStatusChange(`🟡 Офлайн | ${children.length} объектов`);
         } catch {
             this.onStatusChange('🟡 Нет соединения');
         }
     }
 
-    async _saveChunk() {
-        const data = this.om.getAllObjectsData();
-        await NetworkManager.saveChunk(data);
-        this.onStatusChange('💾 Сохранено');
-        setTimeout(() => this.onStatusChange('🟢 Подключено'), 1500);
+    _clearAllObjects() {
+        for (const id of Object.keys(this.om.allObjects)) {
+            this.om.removeObject(id);
+        }
+    }
+
+    _createObjectsFromChildren(children) {
+        children.forEach((child, index) => {
+            const objData = this._childToObjectData(child, index);
+            this.om.createFromData(`obj_${index}`, objData);
+        });
+    }
+
+    _childToObjectData(child, index) {
+        const getPos = (p) => {
+            if (!p) return { x: 0, y: 0, z: 0 };
+            if (Array.isArray(p)) return { x: p[0] || 0, y: p[1] || 0, z: p[2] || 0 };
+            return { x: p.x || 0, y: p.y || 0, z: p.z || 0 };
+        };
+
+        const getRot = (r) => {
+            if (!r) return { x: 0, y: 0, z: 0 };
+            if (Array.isArray(r)) return { x: r[0] || 0, y: r[1] || 0, z: r[2] || 0 };
+            return { x: r.x || 0, y: r.y || 0, z: r.z || 0 };
+        };
+
+        const getScale = (s) => {
+            if (!s) return { x: 1, y: 1, z: 1 };
+            if (Array.isArray(s)) return { x: s[0] || 1, y: s[1] || 1, z: s[2] || 1 };
+            return { x: s.x || 1, y: s.y || 1, z: s.z || 1 };
+        };
+
+        return {
+            position: getPos(child.position),
+            rotation: getRot(child.rotation),
+            scale: getScale(child.scale),
+            params: child,
+            color: child.color || '#ff6600',
+            type: child.geometry || 'BoxGeometry',
+        };
     }
 }
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/SyncManager.js
+📍 ПУТЬ: static\js\core\SyncManager.js
 📄 ФАЙЛ: SyncManager.js
 📊 РАЗМЕР: 4.7 KB | СТРОК: 144
 ================================================================================
@@ -2966,58 +3309,181 @@ export class SyncManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/core/WebSocketClient.js
+📍 ПУТЬ: static\js\core\WebSocketClient.js
 📄 ФАЙЛ: WebSocketClient.js
-📊 РАЗМЕР: 1.2 KB | СТРОК: 43
+📊 РАЗМЕР: 6.5 KB | СТРОК: 166
 ================================================================================
 
+/**
+ * ============================================================================
+ * ФАЙЛ: static/js/core/WebSocketClient.js
+ * ============================================================================
+ * WebSocket КЛИЕНТ С АВТО-ПЕРЕПОДКЛЮЧЕНИЕМ
+ * ============================================================================
+ * 
+ * ЗАЧЕМ ЭТОТ ФАЙЛ:
+ *   - Управление WebSocket соединением
+ *   - Автоматическое переподключение при обрыве
+ *   - Обработка входящих/исходящих сообщений
+ *   - Изоляция от низкоуровневых деталей WebSocket API
+ * 
+ * ПОЧЕМУ ОН УСТРОЕН ТАК:
+ *   - Принимает URL и обработчики событий
+ *   - Автоматически переподключается каждые 2 секунды при обрыве
+ *   - Все сообщения автоматически парсятся из JSON
+ *   - Отправка автоматически сериализует в JSON
+ * 
+ * ОТКУДА БЕРЁТ URL:
+ *   - Из Config.wsUrl
+ * 
+ * КУДА ИДУТ СОБЫТИЯ:
+ *   - В SyncManager, который обрабатывает welcome/object_created/object_updated
+ * ============================================================================
+ */
+
+/**
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. НИКАКОЙ бизнес-логики — только управление соединением
+ * 2. НЕ знает про типы сообщений — просто передаёт их в handlers
+ * 3. Переподключение — ТОЛЬКО здесь, не во внешних модулях
+ * 4. Все сообщения — JSON, никакого raw text
+ * ============================================================================
+ */
+
 export class WebSocketClient {
-    constructor(url, handlers = {}) {
+    /**
+     * @param {string} url - WebSocket URL (например, ws://localhost:8000/ws/chunk/123/)
+     * @param {Object} handlers - Обработчики событий
+     * @param {Function} [handlers.onOpen] - Вызывается при открытии соединения
+     * @param {Function} [handlers.onMessage] - Вызывается для каждого сообщения (получает parsed JSON)
+     * @param {Function} [handlers.onClose] - Вызывается при закрытии
+     * @param {Function} [handlers.onError] - Вызывается при ошибке
+     * @param {number} [reconnectDelay=2000] - Задержка перед переподключением (мс)
+     */
+    constructor(url, handlers = {}, reconnectDelay = 2000) {
         this.url = url;
-        this.handlers = handlers;  // { onOpen, onMessage, onClose, onError }
+        this.handlers = handlers;
+        this.reconnectDelay = reconnectDelay;
         this.ws = null;
+        this.shouldReconnect = true;
+        this.reconnectTimeout = null;
     }
 
+    /**
+     * Установить соединение
+     */
     connect() {
-        this.ws = new WebSocket(this.url);
+        // Очищаем таймер переподключения, если есть
+        if (this.reconnectTimeout) {
+            clearTimeout(this.reconnectTimeout);
+            this.reconnectTimeout = null;
+        }
 
-        this.ws.onopen = () => {
-            console.log('WebSocket connected');
-            if (this.handlers.onOpen) this.handlers.onOpen();
-        };
+        try {
+            this.ws = new WebSocket(this.url);
 
-        this.ws.onmessage = (event) => {
-            const data = JSON.parse(event.data);
-            if (this.handlers.onMessage) this.handlers.onMessage(data);
-        };
+            this.ws.onopen = () => {
+                console.log('🔌 WebSocket connected to', this.url);
+                if (this.handlers.onOpen) {
+                    this.handlers.onOpen();
+                }
+            };
 
-        this.ws.onclose = () => {
-            console.log('WebSocket disconnected');
-            if (this.handlers.onClose) this.handlers.onClose();
-            // Автопереподключение
-            setTimeout(() => this.connect(), 2000);
-        };
+            this.ws.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    if (this.handlers.onMessage) {
+                        this.handlers.onMessage(data);
+                    }
+                } catch (err) {
+                    console.error('❌ WebSocket: Ошибка парсинга сообщения:', err, event.data);
+                }
+            };
 
-        this.ws.onerror = (error) => {
-            console.error('WebSocket error:', error);
-            if (this.handlers.onError) this.handlers.onError(error);
-        };
-    }
+            this.ws.onclose = (event) => {
+                console.log(`🔌 WebSocket disconnected (code: ${event.code}, reason: ${event.reason})`);
+                if (this.handlers.onClose) {
+                    this.handlers.onClose(event);
+                }
+                this._scheduleReconnect();
+            };
 
-    send(data) {
-        if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-            this.ws.send(JSON.stringify(data));
+            this.ws.onerror = (error) => {
+                console.error('❌ WebSocket error:', error);
+                if (this.handlers.onError) {
+                    this.handlers.onError(error);
+                }
+            };
+        } catch (err) {
+            console.error('❌ WebSocket: Ошибка при создании соединения:', err);
+            this._scheduleReconnect();
         }
     }
 
+    /**
+     * Отправить сообщение
+     * @param {Object} data - Данные для отправки (будут сериализованы в JSON)
+     * @returns {boolean} - true если отправлено, false если соединение закрыто
+     */
+    send(data) {
+        if (this.isConnected()) {
+            try {
+                this.ws.send(JSON.stringify(data));
+                return true;
+            } catch (err) {
+                console.error('❌ WebSocket: Ошибка при отправке:', err);
+                return false;
+            }
+        }
+
+        console.warn('⚠️ WebSocket: Не удалось отправить — соединение закрыто');
+        return false;
+    }
+
+    /**
+     * Проверить, активно ли соединение
+     * @returns {boolean}
+     */
     isConnected() {
         return this.ws && this.ws.readyState === WebSocket.OPEN;
+    }
+
+    /**
+     * Закрыть соединение (без переподключения)
+     */
+    close() {
+        this.shouldReconnect = false;
+        if (this.reconnectTimeout) {
+            clearTimeout(this.reconnectTimeout);
+            this.reconnectTimeout = null;
+        }
+        if (this.ws && this.isConnected()) {
+            this.ws.close();
+        }
+    }
+
+    /**
+     * Запланировать переподключение
+     * @private
+     */
+    _scheduleReconnect() {
+        if (!this.shouldReconnect) return;
+
+        if (this.reconnectTimeout) {
+            clearTimeout(this.reconnectTimeout);
+        }
+
+        this.reconnectTimeout = setTimeout(() => {
+            console.log(`🔄 WebSocket: переподключение через ${this.reconnectDelay}ms...`);
+            this.connect();
+        }, this.reconnectDelay);
     }
 }
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/editor/BabylonToolbar.js
+📍 ПУТЬ: static\js\editor\BabylonToolbar.js
 📄 ФАЙЛ: BabylonToolbar.js
 📊 РАЗМЕР: 5.9 KB | СТРОК: 148
 ================================================================================
@@ -3173,7 +3639,7 @@ export class BabylonToolbar {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/editor/CommandManager.js
+📍 ПУТЬ: static\js\editor\CommandManager.js
 📄 ФАЙЛ: CommandManager.js
 📊 РАЗМЕР: 2.0 KB | СТРОК: 72
 ================================================================================
@@ -3253,9 +3719,9 @@ export class CommandManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/editor/InspectorPanel.js
+📍 ПУТЬ: static\js\editor\InspectorPanel.js
 📄 ФАЙЛ: InspectorPanel.js
-📊 РАЗМЕР: 2.7 KB | СТРОК: 58
+📊 РАЗМЕР: 2.8 KB | СТРОК: 58
 ================================================================================
 
 // static/js/editor/InspectorPanel.js
@@ -3319,9 +3785,9 @@ export function createInspectorPanel({ om, getSelected, onChildClick }) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/editor/Keyboard.js
+📍 ПУТЬ: static\js\editor\Keyboard.js
 📄 ФАЙЛ: Keyboard.js
-📊 РАЗМЕР: 1.5 KB | СТРОК: 42
+📊 РАЗМЕР: 1.6 KB | СТРОК: 42
 ================================================================================
 
 // static/js/editor/Keyboard.js
@@ -3369,228 +3835,126 @@ export function initKeyboard({ sm, om, getSelected, deselectAll, updateChildren,
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/editor/SaveManager.js
+📍 ПУТЬ: static\js\editor\SaveManager.js
 📄 ФАЙЛ: SaveManager.js
-📊 РАЗМЕР: 6.9 KB | СТРОК: 221
+📊 РАЗМЕР: 4.2 KB | СТРОК: 119
 ================================================================================
 
-// static/js/editor/SaveManager.js
-// Автосохранение для всех режимов
-import * as BABYLON from "../core/BabylonBridge.js";
 /**
- * @param {Object} opts
- * @param {Object} opts.om - ObjectManager
- * @param {string} opts.mode - 'world' | 'asset' | 'tool'
- * @param {string} opts.entityId - UUID сущности
- * @param {Function} opts.setStatus - вывод в info-строку
- * @param {Function} opts.updateChildrenList - обновление списка children
+ * ============================================================================
+ * ФАЙЛ: static/js/editor/SaveManager.js
+ * ============================================================================
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. НЕ ЗНАЕТ про типы сущностей
+ * 2. Получает функции extractChildren и buildPayload извне
+ * 3. Только загрузка, сохранение, debounce
+ * ============================================================================
  */
-export function createSaveManager({
-  om,
-  mode,
-  entityId,
-  setStatus,
-  updateChildrenList,
-}) {
-  let saveTimer = null;
 
-  /** Запланировать автосохранение с debounce 2 сек */
+import { loadEntity, saveEntity } from '../api/entityApi.js';
+
+export function createSaveManager({ om, loadUrl, saveUrl, extractChildren, buildPayload, setStatus, updateChildrenList }) {
+  let saveTimer = null;
+  let isLoading = false;
+
   function scheduleSave() {
+    if (isLoading || !saveUrl) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => save(), 2000);
   }
 
-  /** Сохранить все объекты */
   async function save() {
-    // Мир сохраняется через WebSocket (RealtimeSync), здесь не трогаем
-    if (mode === "world") return;
-    if (!entityId) return;
+    if (isLoading) return;
 
-    const children = Object.values(om.allObjects).map((entry) => ({
-      name: entry.params?.name || "object",
-      geometry: entry.params?.geometry || "BoxGeometry",
-      color: entry.params?.color || "#ff6600",
-      position: [
-        +entry.mesh.position.x.toFixed(3),
-        +entry.mesh.position.y.toFixed(3),
-        +entry.mesh.position.z.toFixed(3),
-      ],
-      rotation: [
-        +entry.mesh.rotation.x.toFixed(3),
-        +entry.mesh.rotation.y.toFixed(3),
-        +entry.mesh.rotation.z.toFixed(3),
-      ],
-      scale: [
-        +entry.mesh.scaling.x.toFixed(3),
-        +entry.mesh.scaling.y.toFixed(3),
-        +entry.mesh.scaling.z.toFixed(3),
-      ],
-      roughness: entry.params?.roughness ?? 0.3,
-      metalness: entry.params?.metalness ?? 0.1,
+    const data = om.getAllObjectsData();
+    const children = Object.values(data).map(obj => ({
+      name: obj.params?.name || 'object',
+      geometry: obj.type || 'BoxGeometry',
+      color: obj.color,
+      position: [obj.position.x, obj.position.y, obj.position.z],
+      rotation: [obj.rotation.x, obj.rotation.y, obj.rotation.z],
+      scale: [obj.scale.x, obj.scale.y, obj.scale.z],
+      roughness: obj.params?.roughness ?? 0.3,
+      metalness: obj.params?.metalness ?? 0.1,
     }));
 
-    const payload = {
-      name: document.getElementById("entity-name")?.value || "Без имени",
-      description: document.getElementById("entity-desc")?.value || "",
-    };
+    const name = document.getElementById('entity-name')?.value || 'Без имени';
+    const description = document.getElementById('entity-desc')?.value || '';
+    const payload = buildPayload(name, description, children);
 
-    if (mode === "asset") payload.data = { children };
-    else if (mode === "tool")
-      payload.default_params = { geometry: "Group", children };
+    const result = await saveEntity(saveUrl, payload);
 
-    const API_URL =
-      mode === "asset"
-        ? `/api/v1/assets/${entityId}/`
-        : `/api/v1/tools/${entityId}/`;
-
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      setStatus(
-        data.status === "ok"
-          ? "💾 Сохранено"
-          : `❌ ${data.error || res.status}`,
-        data.status === "ok" ? "rgba(0,150,0,0.75)" : "rgba(200,0,0,0.75)",
-      );
-    } catch (err) {
-      console.error("Ошибка сохранения:", err);
+    if (result.status === 'ok') {
+      setStatus('💾 Сохранено');
+      setTimeout(() => setStatus('🟢 Готово'), 1500);
+    } else {
+      setStatus(`❌ ${result.error || 'Ошибка'}`);
     }
   }
 
-  /** Загрузить сущность */
-  // static/js/editor/SaveManager.js (исправленная версия load)
-
   async function load() {
-    if (!entityId || mode === "world") return;
+    if (!loadUrl) return;
 
-    const API_URL =
-      mode === "asset"
-        ? `/api/v1/assets/${entityId}/`
-        : `/api/v1/tools/${entityId}/`;
+    isLoading = true;
+    setStatus('📂 Загрузка...');
 
     try {
-      const res = await fetch(API_URL);
-      const data = await res.json();
+      const entityData = await loadEntity(loadUrl);
+      if (!entityData) throw new Error('Нет данных');
 
-      document.getElementById("entity-name").value = data.name || "";
-      document.getElementById("entity-desc").value = data.description || "";
+      const nameInput = document.getElementById('entity-name');
+      const descInput = document.getElementById('entity-desc');
+      if (nameInput) nameInput.value = entityData.name || '';
+      if (descInput) descInput.value = entityData.description || '';
 
-      // Получаем список детей из правильного места
-      let childrenSource = [];
-      if (mode === "asset") {
-        childrenSource = data.data?.children || [];
-      } else {
-        // mode === 'tool'
-        const params = data.default_params || {};
-        if (params.geometry === "Group" && params.children) {
-          childrenSource = params.children;
-        } else if (params.geometry) {
-          childrenSource = [params]; // Простой объект
-        }
+      for (const id of Object.keys(om.allObjects)) {
+        om.removeObject(id);
       }
 
-      // === ИСПРАВЛЕННЫЙ ЦИКЛ ===
-      childrenSource.forEach((child) => {
-        // Преобразуем AI-формат в формат ObjectManager
-        const geometry = child.geometry || "BoxGeometry";
-        const method = `Create${geometry.replace("Geometry", "")}`;
-
-        // Собираем параметры как в Tool.default_params
-        const params = {
-          geometry: geometry,
-          color: child.color || "#ff6600",
-          // Передаём все остальные параметры
-          ...child,
-          // Убираем дублирующиеся поля верхнего уровня
-          position: undefined,
-          rotation: undefined,
-          scale: undefined,
-        };
-
-        // Позиция: может быть массивом [x,y,z] или объектом {x,y,z}
-        let positionVec = null;
-        if (child.position) {
-          if (Array.isArray(child.position)) {
-            positionVec = new BABYLON.Vector3(
-              child.position[0] || 0,
-              child.position[1] || 0.5,
-              child.position[2] || 0,
-            );
-          } else if (child.position.x !== undefined) {
-            positionVec = new BABYLON.Vector3(
-              child.position.x,
-              child.position.y,
-              child.position.z,
-            );
-          }
-        }
-
-        if (!positionVec) {
-          // Случайная позиция, если не задана
-          positionVec = new BABYLON.Vector3(
-            (Math.random() - 0.5) * 2,
-            0.5,
-            (Math.random() - 0.5) * 2,
-          );
-        }
-
-        // Создаём объект
-        const mesh = om.createGeometry(
-          geometry,
-          method,
-          params,
-          null,
-          child.color,
-          positionVec,
-        );
-
-        // Применяем поворот и масштаб (если есть)
-        if (mesh && child.rotation) {
-          if (Array.isArray(child.rotation)) {
-            mesh.rotation.set(
-              child.rotation[0] || 0,
-              child.rotation[1] || 0,
-              child.rotation[2] || 0,
-            );
-          } else {
-            mesh.rotation.set(
-              child.rotation.x || 0,
-              child.rotation.y || 0,
-              child.rotation.z || 0,
-            );
-          }
-        }
-
-        if (mesh && child.scale) {
-          if (Array.isArray(child.scale)) {
-            mesh.scaling.set(
-              child.scale[0] || 1,
-              child.scale[1] || 1,
-              child.scale[2] || 1,
-            );
-          } else {
-            mesh.scaling.set(
-              child.scale.x || 1,
-              child.scale.y || 1,
-              child.scale.z || 1,
-            );
-          }
-        }
-
-        if (mesh && updateChildrenList) {
-          updateChildrenList();
-        }
+      const children = extractChildren(entityData);
+      children.forEach((child, index) => {
+        const objData = childToObjectData(child, index);
+        om.createFromData(`obj_${index}`, objData);
       });
 
-      setStatus(`📂 ${data.name}`);
+      setStatus(`📂 ${entityData.name || 'Загружено'}`);
+      if (updateChildrenList) updateChildrenList();
     } catch (err) {
-      console.error("❌ Ошибка загрузки:", err);
-      setStatus("⚠️ Не загружен");
+      console.error(err);
+      setStatus('⚠️ Не загружен');
+    } finally {
+      isLoading = false;
     }
+  }
+
+  function childToObjectData(child, index) {
+    const getPos = (p) => {
+      if (!p) return { x: 0, y: 0, z: 0 };
+      if (Array.isArray(p)) return { x: p[0] || 0, y: p[1] || 0, z: p[2] || 0 };
+      return { x: p.x || 0, y: p.y || 0, z: p.z || 0 };
+    };
+
+    const getRot = (r) => {
+      if (!r) return { x: 0, y: 0, z: 0 };
+      if (Array.isArray(r)) return { x: r[0] || 0, y: r[1] || 0, z: r[2] || 0 };
+      return { x: r.x || 0, y: r.y || 0, z: r.z || 0 };
+    };
+
+    const getScale = (s) => {
+      if (!s) return { x: 1, y: 1, z: 1 };
+      if (Array.isArray(s)) return { x: s[0] || 1, y: s[1] || 1, z: s[2] || 1 };
+      return { x: s.x || 1, y: s.y || 1, z: s.z || 1 };
+    };
+
+    return {
+      position: getPos(child.position),
+      rotation: getRot(child.rotation),
+      scale: getScale(child.scale),
+      params: child,
+      color: child.color || '#ff6600',
+      type: child.geometry || 'BoxGeometry',
+    };
   }
 
   return { scheduleSave, save, load };
@@ -3598,12 +3962,12 @@ export function createSaveManager({
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/editor.js
+📍 ПУТЬ: static\js\editor.js
 📄 ФАЙЛ: editor.js
-📊 РАЗМЕР: 7.7 KB | СТРОК: 215
+📊 РАЗМЕР: 7.7 KB | СТРОК: 229
 ================================================================================
 
-// static/js/editor.js — ЕДИНЫЙ РЕДАКТОР ДЛЯ ВСЕХ РЕЖИМОВ
+// static/js/editor.js — ЕДИНЫЙ РЕДАКТОР БЕЗ ПРОВЕРОК
 import * as BABYLON from './core/BabylonBridge.js';
 import { Config } from './core/Config.js';
 import { BabylonSceneManager } from './core/BabylonScene.js';
@@ -3613,14 +3977,10 @@ import { BabylonToolbar } from './editor/BabylonToolbar.js';
 import { createSaveManager } from './editor/SaveManager.js';
 import { createInspectorPanel } from './editor/InspectorPanel.js';
 import { initKeyboard } from './editor/Keyboard.js';
-// Создаём Undo/Redo менеджер
-import { CommandManager } from './editor/CommandManager.js';
-import { CreateCommand } from './commands/CreateCommand.js';
-import { DeleteCommand } from './commands/DeleteCommand.js';
 
-// ========== РЕЖИМ ==========
-const MODE = Config.entityType;   // 'chunk' | 'asset' | 'tool' | ...
+const MODE = Config.entityType;
 const ENTITY_ID = Config.entityId;
+
 console.log(`🎮 COR Editor — сущность: ${MODE}/${ENTITY_ID}`);
 
 // ========== СЦЕНА ==========
@@ -3639,45 +3999,42 @@ if (viewportDiv && sm.canvas) {
 // ========== МЕНЕДЖЕР ОБЪЕКТОВ ==========
 const om = new ObjectManager(scene, sm.shadowGenerator);
 
+// КОЛБЭК ПРИ ИЗМЕНЕНИИ ОБЪЕКТА
+om.onObjectChanged = (mesh) => {
+    if (sync) sync.sendUpdate(mesh);
+    scheduleSave();
+};
+
 // ========== СТАТУС ==========
 function setStatus(text, bg) {
     const el = document.getElementById('info');
-    if (!el) return;
-    el.textContent = text;
-    if (bg) el.style.background = bg;
+    if (el) {
+        el.textContent = text;
+        if (bg) el.style.background = bg;
+    }
 }
 
-// ========== ИНСПЕКТОР ==========
-const inspector = createInspectorPanel({
-    om,
-    getSelected: () => selected,
-    onChildClick: (mesh) => selectMesh(mesh)
-});
-
-// ========== АВТОСОХРАНЕНИЕ ==========
-const saveMgr = createSaveManager({
-    om, mode: MODE, entityId: ENTITY_ID, setStatus,
-    updateChildrenList: () => inspector.updateChildren()
-});
-
-// ========== ВЫДЕЛЕНИЕ ==========
+// ========== ИНСПЕКТОР И ВЫДЕЛЕНИЕ ==========
 let selected = null;
 function getSelected() { return selected; }
 
-scene.onPointerObservable.add((info) => {
-    if (info.type !== BABYLON.PointerEventTypes.POINTERPICK) return;
-    if (info.event.button !== 0) return;
-    const p = info.pickInfo;
-    if (p.hit && p.pickedMesh?.metadata && p.pickedMesh.name !== 'ground') selectMesh(p.pickedMesh);
-    else deselectAll();
-}, BABYLON.PointerEventTypes.POINTERPICK);
+function deselectAll() {
+    if (selected) {
+        if (selected._savedColor && selected.material) {
+            selected.material.albedoColor = selected._savedColor;
+        }
+        selected = null;
+    }
+    sm.gizmoManager.attachToMesh(null);
+    if (inspector) inspector.updateInspector(null);
+}
 
 function selectMesh(mesh) {
     if (selected === mesh) return;
     deselectAll();
     selected = mesh;
     sm.gizmoManager.attachToMesh(mesh);
-    inspector.updateInspector(mesh);
+    if (inspector) inspector.updateInspector(mesh);
     if (mesh.material?.albedoColor) {
         mesh._savedColor = mesh.material.albedoColor.clone();
         mesh.material.albedoColor = new BABYLON.Color3(1, 0.6, 0);
@@ -3685,57 +4042,85 @@ function selectMesh(mesh) {
     scheduleSave();
 }
 
-function deselectAll() {
-    if (selected) {
-        if (selected._savedColor) selected.material.albedoColor = selected._savedColor;
-        selected = null;
+const inspector = createInspectorPanel({
+    om,
+    getSelected: () => selected,
+    onChildClick: (mesh) => selectMesh(mesh)
+});
+
+// Клик по объекту
+scene.onPointerObservable.add((info) => {
+    if (info.type !== BABYLON.PointerEventTypes.POINTERPICK) return;
+    if (info.event.button !== 0) return;
+    const p = info.pickInfo;
+    if (p.hit && p.pickedMesh?.metadata && p.pickedMesh.name !== 'ground') {
+        selectMesh(p.pickedMesh);
+    } else {
+        deselectAll();
     }
-    sm.gizmoManager.attachToMesh(null);
-    inspector.updateInspector(null);
+}, BABYLON.PointerEventTypes.POINTERPICK);
+
+// ========== АВТОСОХРАНЕНИЕ ==========
+const saveMgr = createSaveManager({
+    om, mode: MODE, entityId: ENTITY_ID, setStatus,
+    updateChildrenList: () => inspector?.updateChildren()
+});
+
+function scheduleSave() {
+    if (MODE === 'chunk' && sync) {
+        sync.scheduleSave();
+    } else {
+        saveMgr.scheduleSave();
+    }
 }
 
-// Переопределяем createGeometry чтобы обновлять список
-const originalCreateGeometry = om.createGeometry.bind(om);
-om.createGeometry = function (...args) {
-    const mesh = originalCreateGeometry(...args);
-    inspector.updateChildren();
-    return mesh;
-};
-
-// ========== СИНХРОНИЗАЦИЯ (ВСЕ РЕЖИМЫ) ==========
+// ========== СИНХРОНИЗАЦИЯ ==========
 let sync = null;
 if (Config.wsUrl) {
     sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
     sync.connect();
 }
 
-// ========== ТУЛБАР (ВСЕ РЕЖИМЫ) ==========
+// ========== ТУЛБАР ==========
 const toolbar = new BabylonToolbar(scene, sm, {
     onToolSelected: (tool) => {
         const params = tool.default_params || {};
         const geometry = params.geometry || 'BoxGeometry';
 
+        // Проверяем, не группа ли это
         if (geometry === 'Group' && params.children) {
             const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
             group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
-            group.metadata = { id: `${tool.name}-${Date.now()}`, type: 'group', geometry: 'Group', params };
+            group.metadata = {
+                id: `${tool.name}-${Date.now()}`,
+                type: 'group',
+                geometry: 'Group',
+                params: params
+            };
+
             params.children.forEach(childParams => {
-                const method = `Create${(childParams.geometry || 'BoxGeometry').replace('Geometry', '')}`;
+                const childGeom = childParams.geometry || 'BoxGeometry';
+                const method = `Create${childGeom.replace('Geometry', '')}`;
                 const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
-                if (childParams.position) child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
+                if (childParams.position) {
+                    child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
+                }
                 child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
                 child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
                 child.isPickable = true;
                 child.setParent(group);
             });
+
             om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
             if (sync) sync.sendCreate(group);
             selectMesh(group);
         } else {
             const name = geometry.replace('Geometry', '');
             const method = `Create${name}`;
-            const mesh = om.createGeometry(name, method, params, null, params.color,
-                new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4));
+            const mesh = om.createGeometry(
+                name, method, params, null, params.color,
+                new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4)
+            );
             if (sync) sync.sendCreate(mesh);
             selectMesh(mesh);
         }
@@ -3758,18 +4143,16 @@ toolbar.createWithoutGizmo = function () {
 };
 toolbar.createWithoutGizmo();
 
-// ========== АВТОСОХРАНЕНИЕ (единый вызов) ==========
-function scheduleSave() {
-    if (sync) sync.scheduleSave();
-    else saveMgr.scheduleSave();
+// ========== КЛАВИШИ ==========
+function highlightGizmoButton(mode) {
+    document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+    });
 }
 
-// ========== КЛАВИШИ ==========
 initKeyboard({
-    sm, om,
-    getSelected,
-    deselectAll,
-    updateChildren: () => inspector.updateChildren(),
+    sm, om, getSelected, deselectAll,
+    updateChildren: () => inspector?.updateChildren(),
     scheduleSave,
     highlightGizmoButton
 });
@@ -3779,32 +4162,28 @@ if (MODE !== 'chunk') {
     saveMgr.load();
 }
 
-// ========== УДАЛЕНИЕ (кнопка) ==========
+// ========== КНОПКА УДАЛЕНИЯ ==========
 document.getElementById('delete-insp-btn')?.addEventListener('click', () => {
     if (!selected) return;
     const id = selected.metadata?.id;
     if (sync) sync.sendDelete(id);
     om.removeObject(id);
     deselectAll();
-    inspector.updateChildren();
+    if (inspector) inspector.updateChildren();
     scheduleSave();
 });
 
-// ========== UI: Гизмо-кнопки ==========
-function highlightGizmoButton(mode) {
-    document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === mode);
-    });
-}
-
+// ========== ГИЗМО-КНОПКИ ==========
 document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
-        highlightGizmoButton(btn.dataset.mode);
+        document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(b => {
+            b.classList.toggle('active', b.dataset.mode === btn.dataset.mode);
+        });
         sm.setGizmoMode(btn.dataset.mode);
     });
 });
 
-// ========== UI: Сворачивание панелей ==========
+// ========== СВОРАЧИВАНИЕ ПАНЕЛЕЙ ==========
 document.getElementById('collapse-outliner-btn')?.addEventListener('click', () => {
     const el = document.getElementById('outliner');
     if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
@@ -3815,13 +4194,12 @@ document.getElementById('collapse-inspector-btn')?.addEventListener('click', () 
     if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
 });
 
-// ========== СТАРТ ==========
 setStatus('🎮 COR Ready');
 console.log(`🚀 COR Editor запущен (mode: ${MODE})`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/monitoring.js
+📍 ПУТЬ: static\js\monitoring.js
 📄 ФАЙЛ: monitoring.js
 📊 РАЗМЕР: 8.2 KB | СТРОК: 229
 ================================================================================
@@ -4058,7 +4436,7 @@ function esc(str) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/objects/BabylonMeshFactory.js
+📍 ПУТЬ: static\js\objects\BabylonMeshFactory.js
 📄 ФАЙЛ: BabylonMeshFactory.js
 📊 РАЗМЕР: 7.7 KB | СТРОК: 248
 ================================================================================
@@ -4314,7 +4692,7 @@ export { GEOMETRY_MAP };
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static/js/portal.js
+📍 ПУТЬ: static\js\portal.js
 📄 ФАЙЛ: portal.js
 📊 РАЗМЕР: 1.8 KB | СТРОК: 64
 ================================================================================
@@ -4386,7 +4764,365 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/admin/base_site.html
+📍 ПУТЬ: static\js\RULES.txt
+📄 ФАЙЛ: RULES.txt
+📊 РАЗМЕР: 2.1 KB | СТРОК: 35
+================================================================================
+
+================================================================================
+ПРАВИЛА РАЗРАБОТКИ COR FRONTEND
+================================================================================
+
+1. КОД НЕ ЗНАЕТ О СУЩНОСТЯХ
+   - Никаких упоминаний: chunk, asset, tool, character, world, user
+   - Никаких проверок типа: if (type === 'chunk'), if (mode === 'asset') и т.п.
+   - Никаких switch/case по типу сущности в бизнес-логике
+
+2. ЕДИНСТВЕННОЕ МЕСТО, ГДЕ МОЖЕТ БЫТЬ УПОМИНАНИЕ ТИПОВ — Config.js
+   - Config парсит URL и возвращает URL для API
+   - Config НЕ содержит бизнес-логику
+   - Config НЕ трансформирует данные
+
+3. ВСЕ ОСТАЛЬНЫЕ МОДУЛИ:
+   - Получают URL из Config
+   - Работают с абстрактными "данными"
+   - Не знают, чанк это или ассет
+
+4. ТРАНСФОРМАЦИЯ ДАННЫХ:
+   - extractChildren и buildPayload — ТОЛЬКО в editor.js
+   - Эти функции знают про типы, потому что editor.js — точка входа
+   - Они передаются в SaveManager и RealtimeSync как колбэки
+
+5. ПРОВЕРКА ПРИ РЕФАКТОРИНГЕ:
+   - grep -r "chunk" static/js/ (исключая Config.js и editor.js)
+   - grep -r "asset" static/js/ (исключая Config.js и editor.js)
+   - grep -r "tool" static/js/ (исключая Config.js и editor.js)
+   - Должно быть 0 вхождений
+
+6. ПРОВЕРКА ЕДИНООБРАЗИЯ
+   - В любой части редактора работа предполагается многопользовательская
+   - Синхронизация в режиме реального времени, а автосохранение после 2 сек без действий
+
+================================================================================
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\utils\assetFixer.js
+📄 ФАЙЛ: assetFixer.js
+📊 РАЗМЕР: 2.6 KB | СТРОК: 62
+================================================================================
+
+// static/js/utils/assetFixer.js
+// ВРЕМЕННЫЙ скрипт для восстановления испорченных ассетов
+// Запускать в консоли браузера
+
+export async function scanAndFixAssets() {
+    console.log('🔍 Сканирую ассеты на предмет неправильной геометрии...');
+
+    const response = await fetch('/api/v1/assets/');
+    const data = await response.json();
+    const assets = data.assets || [];
+
+    let fixed = 0;
+    let total = 0;
+
+    for (const asset of assets) {
+        total++;
+        let needSave = false;
+        const children = asset.data?.children || [];
+
+        for (const child of children) {
+            // Проверяем, не потерялись ли параметры
+            if (child.geometry === 'BoxGeometry') {
+                // Если есть scale и scale[0] !== scale[1] — возможно, это цилиндр или сфера
+                if (child.scale && child.scale[0] !== child.scale[1]) {
+                    // Высокий и тонкий → цилиндр
+                    if (child.scale[0] < child.scale[1] * 0.5) {
+                        console.log(`🔄 Фикс: ${asset.name} — меняю Box на Cylinder`);
+                        child.geometry = 'CylinderGeometry';
+                        needSave = true;
+                    }
+                }
+                // Если scale похож на сферу (все стороны равны)
+                if (child.scale && child.scale[0] === child.scale[1] && child.scale[1] === child.scale[2]) {
+                    console.log(`🔄 Фикс: ${asset.name} — меняю Box на Sphere`);
+                    child.geometry = 'SphereGeometry';
+                    needSave = true;
+                }
+            }
+        }
+
+        if (needSave) {
+            const saveResponse = await fetch(`/api/v1/assets/${asset.id}/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: asset.name,
+                    description: asset.description,
+                    data: asset.data
+                })
+            });
+            if (saveResponse.ok) {
+                fixed++;
+                console.log(`✅ Исправлен: ${asset.name}`);
+            }
+        }
+    }
+
+    console.log(`📊 Готово! Проверено: ${total}, Исправлено: ${fixed}`);
+    return { total, fixed };
+}
+
+// Запуск в консоли: scanAndFixAssets()
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\utils\geometryUtils.js
+📄 ФАЙЛ: geometryUtils.js
+📊 РАЗМЕР: 5.9 KB | СТРОК: 194
+================================================================================
+
+// static/js/utils/geometryUtils.js
+import * as BABYLON from "../core/BabylonBridge.js";
+
+export function createGeometryFromChild(om, child, index, updateChildrenList) {
+  let geometryName = child.geometry;
+
+  if (!geometryName) {
+    if (child.radius !== undefined || child.diameter !== undefined) {
+      geometryName = "SphereGeometry";
+    } else if (
+      child.radiusTop !== undefined ||
+      child.radiusBottom !== undefined ||
+      child.height !== undefined
+    ) {
+      geometryName = "CylinderGeometry";
+    } else if (child.width !== undefined || child.depth !== undefined) {
+      geometryName = "BoxGeometry";
+    } else {
+      geometryName = "BoxGeometry";
+    }
+    console.warn(
+      `⚠️ geometryUtils: у child нет поля geometry, определяю как ${geometryName}`,
+    );
+  }
+
+  let methodName = `Create${geometryName.replace("Geometry", "")}`;
+
+  if (geometryName === "CylinderGeometry" || geometryName === "ConeGeometry") {
+    methodName = "CreateCylinder";
+  }
+  if (geometryName === "ConeGeometry") {
+    child.radiusTop = 0;
+    child.radiusBottom = child.radius || child.radiusBottom || 0.5;
+  }
+
+  console.log("🔧 geometryUtils: получил child:", {
+    geometryName,
+    methodName,
+    hasRadius: child.radius !== undefined,
+    hasHeight: child.height !== undefined,
+    hasWidth: child.width !== undefined,
+    hasScale: child.scale !== undefined,
+    rawGeometry: child.geometry,
+  });
+
+  // 🟢🟢🟢 КЛЮЧЕВОЕ ИЗМЕНЕНИЕ 🟢🟢🟢
+  // Если есть scale, используем его для определения размера
+  let width = child.width;
+  let height = child.height;
+  let depth = child.depth;
+  let radius = child.radius;
+
+  if (child.scale && !width && !height && !depth && !radius) {
+    // Для BoxGeometry: width, height, depth из scale
+    if (geometryName === "BoxGeometry") {
+      width = child.scale[0] || child.scale.x || 1;
+      height = child.scale[1] || child.scale.y || 1;
+      depth = child.scale[2] || child.scale.z || 1;
+    }
+    // Для SphereGeometry: radius из scale.x
+    else if (geometryName === "SphereGeometry") {
+      radius = (child.scale[0] || child.scale.x || 1) * 0.5;
+    }
+    // Для CylinderGeometry: radius и height из scale
+    else if (
+      geometryName === "CylinderGeometry" ||
+      geometryName === "ConeGeometry"
+    ) {
+      radius = (child.scale[0] || child.scale.x || 1) * 0.5;
+      height = child.scale[1] || child.scale.y || 1;
+    }
+    console.log(
+      `🔧 geometryUtils: использовал scale для определения размера → w=${width}, h=${height}, d=${depth}, r=${radius}`,
+    );
+  }
+
+  const params = {
+    width: width,
+    height: height,
+    depth: depth,
+    radius: radius,
+    radiusTop: child.radiusTop,
+    radiusBottom: child.radiusBottom,
+    diameter: child.diameter,
+    segments: child.segments,
+    tessellation: child.tessellation,
+    tube: child.tube,
+    radialSegments: child.radialSegments,
+    tubularSegments: child.tubularSegments,
+    p: child.p,
+    q: child.q,
+    roughness: child.roughness ?? 0.3,
+    metalness: child.metalness ?? 0.1,
+    emissive: child.emissive,
+    opacity: child.opacity,
+  };
+
+  Object.keys(params).forEach((key) => {
+    if (params[key] === undefined) delete params[key];
+  });
+
+  // Дефолтные значения
+  if (geometryName === "BoxGeometry" && params.width === undefined) {
+    params.width = 1;
+    params.height = 1;
+    params.depth = 1;
+  }
+  if (geometryName === "SphereGeometry" && params.radius === undefined) {
+    params.radius = 0.5;
+  }
+  if (
+    (geometryName === "CylinderGeometry" || geometryName === "ConeGeometry") &&
+    params.height === undefined
+  ) {
+    params.height = 1;
+    params.radius = 0.5;
+  }
+  if (geometryName === "ConeGeometry" && params.radiusTop === undefined) {
+    params.radiusTop = 0;
+    params.radiusBottom = params.radius || 0.5;
+  }
+
+  // Позиция
+  let positionVec = null;
+  if (child.position) {
+    if (Array.isArray(child.position)) {
+      positionVec = new BABYLON.Vector3(
+        child.position[0] ?? 0,
+        child.position[1] ?? 0,
+        child.position[2] ?? 0,
+      );
+    } else {
+      positionVec = new BABYLON.Vector3(
+        child.position.x ?? 0,
+        child.position.y ?? 0,
+        child.position.z ?? 0,
+      );
+    }
+  }
+  if (!positionVec) positionVec = new BABYLON.Vector3(0, 0, 0);
+
+  console.log("🔧 geometryUtils: вызываю createGeometry с:", {
+    geometryName,
+    methodName,
+    paramsKeys: Object.keys(params),
+  });
+
+  const mesh = om.createGeometry(
+    geometryName,
+    methodName,
+    params,
+    null,
+    child.color || "#ff6600",
+    positionVec,
+  );
+
+  // Поворот
+  if (mesh && child.rotation) {
+    if (Array.isArray(child.rotation)) {
+      mesh.rotation.set(
+        child.rotation[0] || 0,
+        child.rotation[1] || 0,
+        child.rotation[2] || 0,
+      );
+    } else {
+      mesh.rotation.set(
+        child.rotation.x || 0,
+        child.rotation.y || 0,
+        child.rotation.z || 0,
+      );
+    }
+  }
+
+  // Масштаб — НЕ применяем повторно, так как уже использовали для размера
+  // Но если объект уже создан и нужно дополнительное масштабирование:
+  if (mesh && child.scale && geometryName !== "BoxGeometry") {
+    if (Array.isArray(child.scale)) {
+      mesh.scaling.set(
+        child.scale[0] || 1,
+        child.scale[1] || 1,
+        child.scale[2] || 1,
+      );
+    } else {
+      mesh.scaling.set(
+        child.scale.x || 1,
+        child.scale.y || 1,
+        child.scale.z || 1,
+      );
+    }
+  }
+
+  if (mesh && updateChildrenList) updateChildrenList();
+  return mesh;
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static\js\utils\positionRestorer.js
+📄 ФАЙЛ: positionRestorer.js
+📊 РАЗМЕР: 1.6 KB | СТРОК: 35
+================================================================================
+
+// static/js/utils/positionRestorer.js
+// Восстанавливает правильные позиции объектов в чанке
+
+export function restorePositionsFromHistory(chunkId) {
+    // Здесь нужна история позиций — либо из бэкапа, либо пересчёт
+    // Если есть исходные данные — можно восстановить
+
+    console.log('📍 Восстановление позиций для чанка:', chunkId);
+
+    // Пример: разбросать объекты по кругу
+    fetch(`/api/chunk/${chunkId}/load/`)
+        .then(r => r.json())
+        .then(data => {
+            const objects = data.objects || {};
+            const entries = Object.entries(objects);
+            const radius = 8;
+
+            entries.forEach(([id, obj], index) => {
+                const angle = (index / entries.length) * Math.PI * 2;
+                const x = Math.cos(angle) * radius;
+                const z = Math.sin(angle) * radius;
+
+                obj.position = { x, y: obj.position?.y || 0, z };
+
+                console.log(`📦 ${obj.params?.geometry}: (${x.toFixed(1)}, ${obj.position?.y || 0}, ${z.toFixed(1)})`);
+            });
+
+            // Сохранить обратно
+            fetch(`/api/chunk/${chunkId}/save/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ objects, chunk_type: 'full' })
+            }).then(() => console.log('💾 Позиции сохранены'));
+        });
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: templates\admin\base_site.html
 📄 ФАЙЛ: base_site.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 22
 ================================================================================
@@ -4416,7 +5152,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/admin/includes/footer.html
+📍 ПУТЬ: templates\admin\includes\footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -4427,7 +5163,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/admin/includes/head.html
+📍 ПУТЬ: templates\admin\includes\head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.3 KB | СТРОК: 10
 ================================================================================
@@ -4445,7 +5181,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/admin/includes/scripts.html
+📍 ПУТЬ: templates\admin\includes\scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 4
 ================================================================================
@@ -4457,7 +5193,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/admin/includes/sidebar.html
+📍 ПУТЬ: templates\admin\includes\sidebar.html
 📄 ФАЙЛ: sidebar.html
 📊 РАЗМЕР: 1.7 KB | СТРОК: 28
 ================================================================================
@@ -4493,7 +5229,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/admin/includes/topbar.html
+📍 ПУТЬ: templates\admin\includes\topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.0 KB | СТРОК: 15
 ================================================================================
@@ -4516,7 +5252,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/admin/index.html
+📍 ПУТЬ: templates\admin\index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 3.9 KB | СТРОК: 87
 ================================================================================
@@ -4611,7 +5347,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/editor/includes/head.html
+📍 ПУТЬ: templates\editor\includes\head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -4624,9 +5360,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/editor/includes/inspector.html
+📍 ПУТЬ: templates\editor\includes\inspector.html
 📄 ФАЙЛ: inspector.html
-📊 РАЗМЕР: 1.6 KB | СТРОК: 32
+📊 РАЗМЕР: 1.7 KB | СТРОК: 32
 ================================================================================
 
 <div class="side-panel right" id="inspector" style="display:flex;">
@@ -4664,9 +5400,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/editor/includes/left_panel.html
+📍 ПУТЬ: templates\editor\includes\left_panel.html
 📄 ФАЙЛ: left_panel.html
-📊 РАЗМЕР: 1.8 KB | СТРОК: 40
+📊 РАЗМЕР: 1.9 KB | СТРОК: 40
 ================================================================================
 
 {% if mode == 'world' %}
@@ -4712,7 +5448,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/editor/includes/scripts.html
+📍 ПУТЬ: templates\editor\includes\scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 8
 ================================================================================
@@ -4728,7 +5464,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/editor/includes/topbar.html
+📍 ПУТЬ: templates\editor\includes\topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.5 KB | СТРОК: 37
 ================================================================================
@@ -4773,9 +5509,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/editor/includes/viewport.html
+📍 ПУТЬ: templates\editor\includes\viewport.html
 📄 ФАЙЛ: viewport.html
-📊 РАЗМЕР: 1.1 KB | СТРОК: 31
+📊 РАЗМЕР: 1.2 KB | СТРОК: 31
 ================================================================================
 
 <div id="viewport" class="editor-viewport">
@@ -4812,7 +5548,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/editor/index.html
+📍 ПУТЬ: templates\editor\index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 17
 ================================================================================
@@ -4837,7 +5573,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/footer.html
+📍 ПУТЬ: templates\monitoring\includes\footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -4848,7 +5584,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/head.html
+📍 ПУТЬ: templates\monitoring\includes\head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -4861,7 +5597,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/scripts.html
+📍 ПУТЬ: templates\monitoring\includes\scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 2
 ================================================================================
@@ -4871,7 +5607,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/tab_chunks.html
+📍 ПУТЬ: templates\monitoring\includes\tab_chunks.html
 📄 ФАЙЛ: tab_chunks.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 23
 ================================================================================
@@ -4902,7 +5638,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/tab_database.html
+📍 ПУТЬ: templates\monitoring\includes\tab_database.html
 📄 ФАЙЛ: tab_database.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 53
 ================================================================================
@@ -4963,9 +5699,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/tab_errors.html
+📍 ПУТЬ: templates\monitoring\includes\tab_errors.html
 📄 ФАЙЛ: tab_errors.html
-📊 РАЗМЕР: 0.8 KB | СТРОК: 17
+📊 РАЗМЕР: 0.9 KB | СТРОК: 17
 ================================================================================
 
 <div id="tab-errors" class="monitoring-tab" style="display:none;">
@@ -4988,9 +5724,9 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/tab_overview.html
+📍 ПУТЬ: templates\monitoring\includes\tab_overview.html
 📄 ФАЙЛ: tab_overview.html
-📊 РАЗМЕР: 2.9 KB | СТРОК: 88
+📊 РАЗМЕР: 3.0 KB | СТРОК: 88
 ================================================================================
 
 <div id="tab-overview" class="monitoring-tab">
@@ -5084,7 +5820,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/tab_users.html
+📍 ПУТЬ: templates\monitoring\includes\tab_users.html
 📄 ФАЙЛ: tab_users.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 18
 ================================================================================
@@ -5110,7 +5846,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/includes/topbar.html
+📍 ПУТЬ: templates\monitoring\includes\topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 19
 ================================================================================
@@ -5137,7 +5873,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/monitoring/index.html
+📍 ПУТЬ: templates\monitoring\index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 19
 ================================================================================
@@ -5164,7 +5900,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates/portal/index.html
+📍 ПУТЬ: templates\portal\index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 38
 ================================================================================

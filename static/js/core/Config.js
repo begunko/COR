@@ -1,56 +1,73 @@
-// static/js/core/Config.js
+/**
+ * ============================================================================
+ * ФАЙЛ: static/js/core/Config.js
+ * ============================================================================
+ * ПРАВИЛА РАЗРАБОТКИ ДЛЯ ЭТОГО ФАЙЛА
+ * ============================================================================
+ * 1. ТОЛЬКО конфигурация — НЕТ бизнес-логики
+ * 2. ЕДИНСТВЕННОЕ место, где есть упоминание типов сущностей
+ * 3. НЕ трансформирует данные — только возвращает URL
+ * 4. НЕТ мутабельного состояния — все поля readonly
+ * ============================================================================
+ */
+
+// ===== ПОСТОЯННЫЕ КОНФИГУРАЦИИ =====
+const HTTP_PORT = '8001';
+const WS_PORT = '8000';
+const DEFAULT_ID = 'demo';
+
+// ===== ПАРСИНГ URL =====
 const urlParams = new URLSearchParams(window.location.search);
 const pathParts = window.location.pathname.split('/').filter(Boolean);
 
-const HTTP_PORT = '8001';
-const WS_PORT = '8000';
-
-// Определяем сущность из URL: /editor/<тип>/<id>/
-// Примеры:
-//   /editor/chunk/<id>/  → { type: 'chunk', id: '<id>' }
-//   /editor/asset/<id>/  → { type: 'asset', id: '<id>' }
-//   /editor/tool/<id>/   → { type: 'tool', id: '<id>' }
-//   /editor/             → фолбек
-function getEntityFromURL() {
-    // Если URL имеет формат /editor/<что-то>/<что-то>/
+/**
+ * ЕДИНСТВЕННАЯ ФУНКЦИЯ, КОТОРАЯ ЗНАЕТ ПРО ТИПЫ
+ * Определяет тип и ID из URL: /editor/<type>/<id>/
+ */
+function parseEntityFromURL() {
     if (pathParts[0] === 'editor' && pathParts.length >= 3) {
-        return {
-            type: pathParts[1],  // первое после editor — тип сущности
-            id: pathParts[2],    // второе после editor — UUID
-        };
+        return { type: pathParts[1], id: pathParts[2] };
     }
-    // Фолбек: /editor/ без параметров
-    return {
-        type: 'chunk',
-        id: urlParams.get('chunk_id') || 'demo-chunk',
-    };
+    return { type: 'chunk', id: urlParams.get('id') || DEFAULT_ID };
 }
 
-const entity = getEntityFromURL();
+const entity = parseEntityFromURL();
+const hostname = window.location.hostname;
 
 export const Config = {
+    // ===== ИНФОРМАЦИЯ О СУЩНОСТИ (только для URL) =====
     entityType: entity.type,
     entityId: entity.id,
 
-    get chunkId() { return this.entityType === 'chunk' ? this.entityId : 'demo-chunk'; },
-    get worldId() { return urlParams.get('world_id') || null; },
+    // ===== БАЗОВЫЕ URL =====
+    get apiBase() { return `http://${hostname}:${HTTP_PORT}`; },
+    get wsBase() { return `ws://${hostname}:${WS_PORT}`; },
 
-    httpPort: HTTP_PORT,
-    wsPort: WS_PORT,
-    hostname: window.location.hostname,
+    // ===== URL ДЛЯ API (ВОЗВРАЩАЕТ ГОТОВЫЙ URL) =====
+    get wsUrl() { return `${this.wsBase}/ws/${this.entityType}/${this.entityId}/`; },
 
-    get apiBase() { return `http://${this.hostname}:${this.httpPort}`; },
-    get wsBase() { return `ws://${this.hostname}:${this.wsPort}`; },
-
-    get wsUrl() {
-        return `${this.wsBase}/ws/${this.entityType}/${this.entityId}/`;
+    getEntityLoadUrl() {
+        const endpoints = {
+            chunk: `/api/chunk/${this.entityId}/load/`,
+            asset: `/api/v1/assets/${this.entityId}/`,
+            tool: `/api/v1/tools/${this.entityId}/`,
+        };
+        const url = endpoints[this.entityType] || `/api/v1/${this.entityType}s/${this.entityId}/`;
+        return `${this.apiBase}${url}`;
     },
 
-    get chunkLoadUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/load/`; },
-    get chunkSaveUrl() { return `${this.apiBase}/api/chunk/${this.chunkId}/save/`; },
-    get toolbarUrl() { return `${this.apiBase}/api/v1/toolbar/${this.worldId ? `world/${this.worldId}/` : ''}`; },
-    get assetsUrl() { return `${this.apiBase}/api/v1/assets/`; },
+    getEntitySaveUrl() {
+        const endpoints = {
+            chunk: `/api/chunk/${this.entityId}/save/`,
+            asset: `/api/v1/assets/${this.entityId}/`,
+            tool: `/api/v1/tools/${this.entityId}/`,
+        };
+        const url = endpoints[this.entityType] || `/api/v1/${this.entityType}s/${this.entityId}/`;
+        return `${this.apiBase}${url}`;
+    },
+
+    // ===== ВСПОМОГАТЕЛЬНЫЕ URL =====
+    get toolbarUrl() { return `${this.apiBase}/api/v1/toolbar/`; },
 };
 
-console.log(`🎮 Сущность: ${Config.entityType}/${Config.entityId}`);
-console.log(`🔗 HTTP: ${Config.apiBase} | WS: ${Config.wsUrl}`);
+console.log(`🎮 Config: ${Config.entityType}/${Config.entityId}`);
