@@ -1,63 +1,66 @@
 ================================================================================
 ПРОЕКТ: COR (Frontend)
-Дата создания отчёта: 2026-05-20 06:04:35
+Дата создания отчёта: 2026-05-23 21:58:31
 Режим сбора: frontend
 Исключено файлов: 0
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
-  static\css\styles.css (34.1 KB)
-  static\js\admin.js (0.7 KB)
-  static\js\api\entityApi.js (1.5 KB)
-  static\js\commands\CreateCommand.js (1.2 KB)
-  static\js\commands\DeleteCommand.js (1.6 KB)
-  static\js\core\BabylonBridge.js (4.9 KB)
-  static\js\core\BabylonScene.js (6.9 KB)
-  static\js\core\Config.js (3.0 KB)
-  static\js\core\NetworkManager.js (2.5 KB)
-  static\js\core\ObjectManager.js (13.5 KB)
-  static\js\core\RealtimeSync.js (8.1 KB)
-  static\js\core\SyncManager.js (4.7 KB)
-  static\js\core\WebSocketClient.js (6.5 KB)
-  static\js\editor\BabylonToolbar.js (5.9 KB)
-  static\js\editor\CommandManager.js (2.0 KB)
-  static\js\editor\InspectorPanel.js (2.8 KB)
-  static\js\editor\Keyboard.js (1.6 KB)
-  static\js\editor\SaveManager.js (4.2 KB)
-  static\js\editor.js (7.7 KB)
-  static\js\monitoring.js (8.2 KB)
-  static\js\objects\BabylonMeshFactory.js (7.7 KB)
-  static\js\portal.js (1.8 KB)
-  static\js\RULES.txt (2.1 KB)
-  static\js\utils\assetFixer.js (2.6 KB)
-  static\js\utils\geometryUtils.js (5.9 KB)
-  static\js\utils\positionRestorer.js (1.6 KB)
-  templates\admin\base_site.html (0.5 KB)
-  templates\admin\includes\footer.html (0.1 KB)
-  templates\admin\includes\head.html (0.3 KB)
-  templates\admin\includes\scripts.html (0.1 KB)
-  templates\admin\includes\sidebar.html (1.7 KB)
-  templates\admin\includes\topbar.html (1.0 KB)
-  templates\admin\index.html (3.9 KB)
-  templates\editor\includes\head.html (0.2 KB)
-  templates\editor\includes\inspector.html (1.7 KB)
-  templates\editor\includes\left_panel.html (1.9 KB)
-  templates\editor\includes\scripts.html (0.5 KB)
-  templates\editor\includes\topbar.html (1.5 KB)
-  templates\editor\includes\viewport.html (1.2 KB)
-  templates\editor\index.html (0.5 KB)
-  templates\monitoring\includes\footer.html (0.1 KB)
-  templates\monitoring\includes\head.html (0.2 KB)
-  templates\monitoring\includes\scripts.html (0.1 KB)
-  templates\monitoring\includes\tab_chunks.html (1.1 KB)
-  templates\monitoring\includes\tab_database.html (1.4 KB)
-  templates\monitoring\includes\tab_errors.html (0.9 KB)
-  templates\monitoring\includes\tab_overview.html (3.0 KB)
-  templates\monitoring\includes\tab_users.html (0.6 KB)
-  templates\monitoring\includes\topbar.html (1.1 KB)
-  templates\monitoring\index.html (0.6 KB)
-  templates\portal\index.html (1.4 KB)
+  static/css/styles.css (34.1 KB)
+  static/js/RULES.txt (2.0 KB)
+  static/js/admin.js (0.7 KB)
+  static/js/ai/AIGenerator.js (7.2 KB)
+  static/js/api/entityApi.js (1.5 KB)
+  static/js/commands/CreateCommand.js (1.2 KB)
+  static/js/commands/DeleteCommand.js (1.5 KB)
+  static/js/core/BabylonBridge.js (4.9 KB)
+  static/js/core/BabylonScene.js (6.9 KB)
+  static/js/core/Config.js (3.0 KB)
+  static/js/core/NetworkManager.js (2.5 KB)
+  static/js/core/ObjectManager.js (13.1 KB)
+  static/js/core/RealtimeSync.js (8.1 KB)
+  static/js/core/SyncManager.js (4.7 KB)
+  static/js/core/WebSocketClient.js (6.5 KB)
+  static/js/editor/BabylonToolbar.js (5.9 KB)
+  static/js/editor/CommandManager.js (2.0 KB)
+  static/js/editor/InspectorPanel.js (2.7 KB)
+  static/js/editor/Keyboard.js (1.5 KB)
+  static/js/editor/SaveManager.js (4.1 KB)
+  static/js/editor.js (9.4 KB)
+  static/js/monitoring.js (8.2 KB)
+  static/js/objects/BabylonMeshFactory.js (7.7 KB)
+  static/js/portal.js (1.8 KB)
+  static/js/utils/assetFixer.js (2.6 KB)
+  static/js/utils/geometryUtils.js (5.7 KB)
+  static/js/utils/positionRestorer.js (1.6 KB)
+  templates/admin/ai_generator.html (2.2 KB)
+  templates/admin/base_site.html (0.5 KB)
+  templates/admin/includes/footer.html (0.1 KB)
+  templates/admin/includes/head.html (0.3 KB)
+  templates/admin/includes/scripts.html (0.1 KB)
+  templates/admin/includes/sidebar.html (1.7 KB)
+  templates/admin/includes/topbar.html (1.0 KB)
+  templates/admin/index.html (3.9 KB)
+  templates/editor/includes/ai_modal.html (1.5 KB)
+  templates/editor/includes/head.html (0.2 KB)
+  templates/editor/includes/inspector.html (1.6 KB)
+  templates/editor/includes/left_panel.html (1.8 KB)
+  templates/editor/includes/scripts.html (0.5 KB)
+  templates/editor/includes/topbar.html (1.7 KB)
+  templates/editor/includes/viewport.html (1.2 KB)
+  templates/editor/index.html (0.5 KB)
+  templates/monitoring/includes/footer.html (0.1 KB)
+  templates/monitoring/includes/head.html (0.2 KB)
+  templates/monitoring/includes/scripts.html (0.1 KB)
+  templates/monitoring/includes/tab_chunks.html (1.1 KB)
+  templates/monitoring/includes/tab_database.html (1.4 KB)
+  templates/monitoring/includes/tab_errors.html (0.8 KB)
+  templates/monitoring/includes/tab_overview.html (2.9 KB)
+  templates/monitoring/includes/tab_users.html (0.6 KB)
+  templates/monitoring/includes/topbar.html (1.1 KB)
+  templates/monitoring/index.html (0.6 KB)
+  templates/portal/index.html (1.4 KB)
 
 ================================================================================
 📄 ИСХОДНЫЙ КОД
@@ -65,7 +68,7 @@
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\css\styles.css
+📍 ПУТЬ: static/css/styles.css
 📄 ФАЙЛ: styles.css
 📊 РАЗМЕР: 34.1 KB | СТРОК: 1723
 ================================================================================
@@ -1796,7 +1799,50 @@ li.error {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\admin.js
+📍 ПУТЬ: static/js/RULES.txt
+📄 ФАЙЛ: RULES.txt
+📊 РАЗМЕР: 2.0 KB | СТРОК: 35
+================================================================================
+
+================================================================================
+ПРАВИЛА РАЗРАБОТКИ COR FRONTEND
+================================================================================
+
+1. КОД НЕ ЗНАЕТ О СУЩНОСТЯХ
+   - Никаких упоминаний: chunk, asset, tool, character, world, user
+   - Никаких проверок типа: if (type === 'chunk'), if (mode === 'asset') и т.п.
+   - Никаких switch/case по типу сущности в бизнес-логике
+
+2. ЕДИНСТВЕННОЕ МЕСТО, ГДЕ МОЖЕТ БЫТЬ УПОМИНАНИЕ ТИПОВ — Config.js
+   - Config парсит URL и возвращает URL для API
+   - Config НЕ содержит бизнес-логику
+   - Config НЕ трансформирует данные
+
+3. ВСЕ ОСТАЛЬНЫЕ МОДУЛИ:
+   - Получают URL из Config
+   - Работают с абстрактными "данными"
+   - Не знают, чанк это или ассет
+
+4. ТРАНСФОРМАЦИЯ ДАННЫХ:
+   - extractChildren и buildPayload — ТОЛЬКО в editor.js
+   - Эти функции знают про типы, потому что editor.js — точка входа
+   - Они передаются в SaveManager и RealtimeSync как колбэки
+
+5. ПРОВЕРКА ПРИ РЕФАКТОРИНГЕ:
+   - grep -r "chunk" static/js/ (исключая Config.js и editor.js)
+   - grep -r "asset" static/js/ (исключая Config.js и editor.js)
+   - grep -r "tool" static/js/ (исключая Config.js и editor.js)
+   - Должно быть 0 вхождений
+
+6. ПРОВЕРКА ЕДИНООБРАЗИЯ
+   - В любой части редактора работа предполагается многопользовательская
+   - Синхронизация в режиме реального времени, а автосохранение после 2 сек без действий
+
+================================================================================
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static/js/admin.js
 📄 ФАЙЛ: admin.js
 📊 РАЗМЕР: 0.7 KB | СТРОК: 26
 ================================================================================
@@ -1830,7 +1876,263 @@ function highlightActiveSidebar() {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\api\entityApi.js
+📍 ПУТЬ: static/js/ai/AIGenerator.js
+📄 ФАЙЛ: AIGenerator.js
+📊 РАЗМЕР: 7.2 KB | СТРОК: 248
+================================================================================
+
+// static/js/ai/AIGenerator.js
+// ==============================================================================
+// AI ГЕНЕРАТОР 3D-ОБЪЕКТОВ
+// ==============================================================================
+
+import { Config } from "../core/Config.js";
+import * as BABYLON from "../core/BabylonBridge.js";
+
+export class AIGenerator {
+  constructor(om, sync, selectMesh, scheduleSave, setStatus) {
+    this.om = om;
+    this.sync = sync;
+    this.selectMesh = selectMesh;
+    this.scheduleSave = scheduleSave;
+    this.setStatus = setStatus;
+
+    this.modal = null;
+    this.overlay = null;
+    this.promptInput = null;
+    this.generateBtn = null;
+    this.closeBtn = null;
+    this.resultDiv = null;
+    this.jsonOutput = null;
+
+    this.initModal();
+  }
+
+  initModal() {
+    this.modal = document.getElementById("ai-modal");
+    this.overlay = document.getElementById("ai-overlay");
+    this.promptInput = document.getElementById("ai-prompt");
+    this.generateBtn = document.getElementById("ai-generate-execute");
+    this.closeBtn = document.getElementById("ai-modal-close");
+    this.resultDiv = document.getElementById("ai-result");
+    this.jsonOutput = document.getElementById("ai-json-output");
+
+    if (!this.modal) {
+      console.warn("⚠️ AI модальное окно не найдено");
+      return;
+    }
+
+    this.closeBtn?.addEventListener("click", () => this.close());
+    this.overlay?.addEventListener("click", () => this.close());
+    this.generateBtn?.addEventListener("click", () => this.generate());
+
+    this.promptInput?.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") this.generate();
+    });
+  }
+
+  open() {
+    if (this.modal) {
+      this.modal.style.display = "block";
+      this.overlay.style.display = "block";
+      if (this.promptInput) {
+        this.promptInput.value = "";
+        this.promptInput.focus();
+      }
+      if (this.resultDiv) this.resultDiv.style.display = "none";
+    }
+  }
+
+  close() {
+    if (this.modal) {
+      this.modal.style.display = "none";
+      this.overlay.style.display = "none";
+    }
+  }
+
+  getEntityId() {
+    if (Config && Config.entityId) {
+      return Config.entityId;
+    }
+    const urlParts = window.location.pathname.split("/");
+    if (urlParts.length >= 3) {
+      return urlParts[urlParts.length - 1];
+    }
+    return null;
+  }
+
+  getEntityType() {
+    return Config?.entityType || "chunk";
+  }
+
+  async generate() {
+    const prompt = this.promptInput?.value.trim();
+    if (!prompt) return;
+
+    if (this.generateBtn) {
+      this.generateBtn.disabled = true;
+      this.generateBtn.textContent = "⏳ Генерация...";
+    }
+
+    try {
+      const entityId = this.getEntityId();
+      const entityType = this.getEntityType();
+
+      let url;
+      if (entityType === "chunk") {
+        url = `/editor/api/chunk/${entityId}/ai/`;
+      } else if (entityType === "asset") {
+        url = `/editor/api/asset/${entityId}/ai/`;
+      } else if (entityType === "tool") {
+        url = `/editor/api/tool/${entityId}/ai/`;
+      } else {
+        url = `/editor/api/entity/${entityId}/ai/`;
+      }
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, entity_type: entityType }),
+      });
+      const data = await response.json();
+
+      if (data.status === "ok") {
+        this.showResult(data.object);
+
+        // Поддержка множественных объектов
+        if (data.is_array && data.objects) {
+          for (let i = 0; i < data.objects.length; i++) {
+            const obj = data.objects[i];
+            if (!obj.position) {
+              obj.position = [
+                (Math.random() - 0.5) * 6,
+                obj.defaultY || 0.5,
+                (Math.random() - 0.5) * 6,
+              ];
+            }
+            this.createObject(obj);
+          }
+          if (this.setStatus) {
+            this.setStatus(`✅ Создано ${data.objects.length} объектов!`);
+          }
+        } else {
+          this.createObject(data.object);
+          if (this.setStatus) {
+            this.setStatus(`✅ ${data.object.geometry || "Объект"} создан!`);
+          }
+        }
+        this.close();
+      } else {
+        if (this.setStatus) this.setStatus(`❌ ${data.error || "Ошибка"}`);
+      }
+    } catch (err) {
+      console.error("AI ошибка:", err);
+      if (this.setStatus) this.setStatus("❌ Ошибка AI генерации");
+    } finally {
+      if (this.generateBtn) {
+        this.generateBtn.disabled = false;
+        this.generateBtn.textContent = "✨ Сгенерировать";
+      }
+    }
+  }
+
+  showResult(objectData) {
+    if (this.jsonOutput && this.resultDiv) {
+      this.jsonOutput.textContent = JSON.stringify(objectData, null, 2);
+      this.resultDiv.style.display = "block";
+    }
+  }
+
+  createObject(params) {
+    let geometry = params.geometry || "BoxGeometry";
+    let name = geometry.replace("Geometry", "");
+    let method = `Create${name}`;
+    let createParams = { ...params };
+
+    // Маппинг геометрий на правильные методы Babylon.js
+    const geometryMap = {
+      CircleGeometry: {
+        name: "Disc",
+        method: "CreateDisc",
+        transform: (p) => ({
+          radius: p.scale?.[0] / 2 || 0.5,
+          tessellation: 32,
+        }),
+      },
+      ConeGeometry: {
+        name: "Cylinder",
+        method: "CreateCylinder",
+        transform: (p) => ({
+          height: p.scale?.[1] || 1,
+          diameterTop: 0,
+          diameterBottom: (p.scale?.[0] || 0.5) * 2,
+        }),
+      },
+      CylinderGeometry: {
+        name: "Cylinder",
+        method: "CreateCylinder",
+        transform: (p) => ({
+          height: p.scale?.[1] || 1,
+          diameterTop: (p.scale?.[0] || 0.5) * 2,
+          diameterBottom: (p.scale?.[2] || 0.5) * 2,
+        }),
+      },
+      SphereGeometry: {
+        name: "Sphere",
+        method: "CreateSphere",
+        transform: (p) => ({ diameter: (p.scale?.[0] || 0.5) * 2 }),
+      },
+      BoxGeometry: {
+        name: "Box",
+        method: "CreateBox",
+        transform: (p) => ({
+          width: p.scale?.[0] || 1,
+          height: p.scale?.[1] || 1,
+          depth: p.scale?.[2] || 1,
+        }),
+      },
+    };
+
+    const mapping = geometryMap[geometry];
+    if (mapping) {
+      name = mapping.name;
+      method = mapping.method;
+      createParams = mapping.transform(params);
+    }
+
+    console.log("🎨 createObject:", { geometry, name, method, createParams });
+
+    try {
+      const position = new BABYLON.Vector3(
+        params.position?.[0] ?? (Math.random() - 0.5) * 4,
+        params.position?.[1] ?? (params.defaultY || 0.5),
+        params.position?.[2] ?? (Math.random() - 0.5) * 4,
+      );
+
+      const mesh = this.om.createGeometry(
+        name,
+        method,
+        createParams,
+        null,
+        params.color,
+        position,
+      );
+
+      if (this.sync) this.sync.sendCreate(mesh);
+      if (this.selectMesh) this.selectMesh(mesh);
+      if (this.scheduleSave) this.scheduleSave();
+
+      return mesh;
+    } catch (err) {
+      console.error("❌ Ошибка создания объекта:", err);
+      return null;
+    }
+  }
+}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: static/js/api/entityApi.js
 📄 ФАЙЛ: entityApi.js
 📊 РАЗМЕР: 1.5 KB | СТРОК: 38
 ================================================================================
@@ -1876,7 +2178,7 @@ export async function saveEntity(url, payload) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\commands\CreateCommand.js
+📍 ПУТЬ: static/js/commands/CreateCommand.js
 📄 ФАЙЛ: CreateCommand.js
 📊 РАЗМЕР: 1.2 KB | СТРОК: 41
 ================================================================================
@@ -1925,9 +2227,9 @@ export class CreateCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\commands\DeleteCommand.js
+📍 ПУТЬ: static/js/commands/DeleteCommand.js
 📄 ФАЙЛ: DeleteCommand.js
-📊 РАЗМЕР: 1.6 KB | СТРОК: 50
+📊 РАЗМЕР: 1.5 KB | СТРОК: 50
 ================================================================================
 
 // static/js/commands/DeleteCommand.js
@@ -1983,7 +2285,7 @@ export class DeleteCommand {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\BabylonBridge.js
+📍 ПУТЬ: static/js/core/BabylonBridge.js
 📄 ФАЙЛ: BabylonBridge.js
 📊 РАЗМЕР: 4.9 KB | СТРОК: 116
 ================================================================================
@@ -2107,7 +2409,7 @@ export default B;
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\BabylonScene.js
+📍 ПУТЬ: static/js/core/BabylonScene.js
 📄 ФАЙЛ: BabylonScene.js
 📊 РАЗМЕР: 6.9 KB | СТРОК: 211
 ================================================================================
@@ -2326,7 +2628,7 @@ export class BabylonSceneManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\Config.js
+📍 ПУТЬ: static/js/core/Config.js
 📄 ФАЙЛ: Config.js
 📊 РАЗМЕР: 3.0 KB | СТРОК: 73
 ================================================================================
@@ -2407,7 +2709,7 @@ console.log(`🎮 Config: ${Config.entityType}/${Config.entityId}`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\NetworkManager.js
+📍 ПУТЬ: static/js/core/NetworkManager.js
 📄 ФАЙЛ: NetworkManager.js
 📊 РАЗМЕР: 2.5 KB | СТРОК: 73
 ================================================================================
@@ -2488,9 +2790,9 @@ export class NetworkManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\ObjectManager.js
+📍 ПУТЬ: static/js/core/ObjectManager.js
 📄 ФАЙЛ: ObjectManager.js
-📊 РАЗМЕР: 13.5 KB | СТРОК: 434
+📊 РАЗМЕР: 13.1 KB | СТРОК: 434
 ================================================================================
 
 // static/js/core/ObjectManager.js — ИСПРАВЛЕННАЯ ВЕРСИЯ
@@ -2930,7 +3232,7 @@ export class ObjectManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\RealtimeSync.js
+📍 ПУТЬ: static/js/core/RealtimeSync.js
 📄 ФАЙЛ: RealtimeSync.js
 📊 РАЗМЕР: 8.1 KB | СТРОК: 219
 ================================================================================
@@ -3157,7 +3459,7 @@ export class RealtimeSync {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\SyncManager.js
+📍 ПУТЬ: static/js/core/SyncManager.js
 📄 ФАЙЛ: SyncManager.js
 📊 РАЗМЕР: 4.7 KB | СТРОК: 144
 ================================================================================
@@ -3309,7 +3611,7 @@ export class SyncManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\core\WebSocketClient.js
+📍 ПУТЬ: static/js/core/WebSocketClient.js
 📄 ФАЙЛ: WebSocketClient.js
 📊 РАЗМЕР: 6.5 KB | СТРОК: 166
 ================================================================================
@@ -3483,7 +3785,7 @@ export class WebSocketClient {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\BabylonToolbar.js
+📍 ПУТЬ: static/js/editor/BabylonToolbar.js
 📄 ФАЙЛ: BabylonToolbar.js
 📊 РАЗМЕР: 5.9 KB | СТРОК: 148
 ================================================================================
@@ -3639,7 +3941,7 @@ export class BabylonToolbar {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\CommandManager.js
+📍 ПУТЬ: static/js/editor/CommandManager.js
 📄 ФАЙЛ: CommandManager.js
 📊 РАЗМЕР: 2.0 KB | СТРОК: 72
 ================================================================================
@@ -3719,9 +4021,9 @@ export class CommandManager {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\InspectorPanel.js
+📍 ПУТЬ: static/js/editor/InspectorPanel.js
 📄 ФАЙЛ: InspectorPanel.js
-📊 РАЗМЕР: 2.8 KB | СТРОК: 58
+📊 РАЗМЕР: 2.7 KB | СТРОК: 58
 ================================================================================
 
 // static/js/editor/InspectorPanel.js
@@ -3785,9 +4087,9 @@ export function createInspectorPanel({ om, getSelected, onChildClick }) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\Keyboard.js
+📍 ПУТЬ: static/js/editor/Keyboard.js
 📄 ФАЙЛ: Keyboard.js
-📊 РАЗМЕР: 1.6 KB | СТРОК: 42
+📊 РАЗМЕР: 1.5 KB | СТРОК: 42
 ================================================================================
 
 // static/js/editor/Keyboard.js
@@ -3835,9 +4137,9 @@ export function initKeyboard({ sm, om, getSelected, deselectAll, updateChildren,
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor\SaveManager.js
+📍 ПУТЬ: static/js/editor/SaveManager.js
 📄 ФАЙЛ: SaveManager.js
-📊 РАЗМЕР: 4.2 KB | СТРОК: 119
+📊 РАЗМЕР: 4.1 KB | СТРОК: 119
 ================================================================================
 
 /**
@@ -3962,21 +4264,22 @@ export function createSaveManager({ om, loadUrl, saveUrl, extractChildren, build
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\editor.js
+📍 ПУТЬ: static/js/editor.js
 📄 ФАЙЛ: editor.js
-📊 РАЗМЕР: 7.7 KB | СТРОК: 229
+📊 РАЗМЕР: 9.4 KB | СТРОК: 333
 ================================================================================
 
 // static/js/editor.js — ЕДИНЫЙ РЕДАКТОР БЕЗ ПРОВЕРОК
-import * as BABYLON from './core/BabylonBridge.js';
-import { Config } from './core/Config.js';
-import { BabylonSceneManager } from './core/BabylonScene.js';
-import { ObjectManager } from './core/ObjectManager.js';
-import { RealtimeSync } from './core/RealtimeSync.js';
-import { BabylonToolbar } from './editor/BabylonToolbar.js';
-import { createSaveManager } from './editor/SaveManager.js';
-import { createInspectorPanel } from './editor/InspectorPanel.js';
-import { initKeyboard } from './editor/Keyboard.js';
+import * as BABYLON from "./core/BabylonBridge.js";
+import { Config } from "./core/Config.js";
+import { BabylonSceneManager } from "./core/BabylonScene.js";
+import { ObjectManager } from "./core/ObjectManager.js";
+import { RealtimeSync } from "./core/RealtimeSync.js";
+import { BabylonToolbar } from "./editor/BabylonToolbar.js";
+import { createSaveManager } from "./editor/SaveManager.js";
+import { createInspectorPanel } from "./editor/InspectorPanel.js";
+import { initKeyboard } from "./editor/Keyboard.js";
+import { AIGenerator } from "./ai/AIGenerator.js";
 
 const MODE = Config.entityType;
 const ENTITY_ID = Config.entityId;
@@ -3988,12 +4291,12 @@ const sm = new BabylonSceneManager();
 sm.init();
 const scene = sm.scene;
 
-const viewportDiv = document.getElementById('viewport');
+const viewportDiv = document.getElementById("viewport");
 if (viewportDiv && sm.canvas) {
-    viewportDiv.appendChild(sm.canvas);
-    sm.canvas.style.width = '100%';
-    sm.canvas.style.height = '100%';
-    sm.engine.resize();
+  viewportDiv.appendChild(sm.canvas);
+  sm.canvas.style.width = "100%";
+  sm.canvas.style.height = "100%";
+  sm.engine.resize();
 }
 
 // ========== МЕНЕДЖЕР ОБЪЕКТОВ ==========
@@ -4001,205 +4304,308 @@ const om = new ObjectManager(scene, sm.shadowGenerator);
 
 // КОЛБЭК ПРИ ИЗМЕНЕНИИ ОБЪЕКТА
 om.onObjectChanged = (mesh) => {
-    if (sync) sync.sendUpdate(mesh);
-    scheduleSave();
+  if (sync) sync.sendUpdate(mesh);
+  scheduleSave();
 };
 
 // ========== СТАТУС ==========
 function setStatus(text, bg) {
-    const el = document.getElementById('info');
-    if (el) {
-        el.textContent = text;
-        if (bg) el.style.background = bg;
-    }
+  const el = document.getElementById("info");
+  if (el) {
+    el.textContent = text;
+    if (bg) el.style.background = bg;
+  }
 }
 
 // ========== ИНСПЕКТОР И ВЫДЕЛЕНИЕ ==========
 let selected = null;
-function getSelected() { return selected; }
+function getSelected() {
+  return selected;
+}
 
 function deselectAll() {
-    if (selected) {
-        if (selected._savedColor && selected.material) {
-            selected.material.albedoColor = selected._savedColor;
-        }
-        selected = null;
+  if (selected) {
+    if (selected._savedColor && selected.material) {
+      selected.material.albedoColor = selected._savedColor;
     }
-    sm.gizmoManager.attachToMesh(null);
-    if (inspector) inspector.updateInspector(null);
+    selected = null;
+  }
+  sm.gizmoManager.attachToMesh(null);
+  if (inspector) inspector.updateInspector(null);
 }
 
 function selectMesh(mesh) {
-    if (selected === mesh) return;
-    deselectAll();
-    selected = mesh;
-    sm.gizmoManager.attachToMesh(mesh);
-    if (inspector) inspector.updateInspector(mesh);
-    if (mesh.material?.albedoColor) {
-        mesh._savedColor = mesh.material.albedoColor.clone();
-        mesh.material.albedoColor = new BABYLON.Color3(1, 0.6, 0);
-    }
-    scheduleSave();
+  if (selected === mesh) return;
+  deselectAll();
+  selected = mesh;
+  sm.gizmoManager.attachToMesh(mesh);
+  if (inspector) inspector.updateInspector(mesh);
+  if (mesh.material?.albedoColor) {
+    mesh._savedColor = mesh.material.albedoColor.clone();
+    mesh.material.albedoColor = new BABYLON.Color3(1, 0.6, 0);
+  }
+  scheduleSave();
 }
 
 const inspector = createInspectorPanel({
-    om,
-    getSelected: () => selected,
-    onChildClick: (mesh) => selectMesh(mesh)
+  om,
+  getSelected: () => selected,
+  onChildClick: (mesh) => selectMesh(mesh),
 });
 
 // Клик по объекту
 scene.onPointerObservable.add((info) => {
-    if (info.type !== BABYLON.PointerEventTypes.POINTERPICK) return;
-    if (info.event.button !== 0) return;
-    const p = info.pickInfo;
-    if (p.hit && p.pickedMesh?.metadata && p.pickedMesh.name !== 'ground') {
-        selectMesh(p.pickedMesh);
-    } else {
-        deselectAll();
-    }
+  if (info.type !== BABYLON.PointerEventTypes.POINTERPICK) return;
+  if (info.event.button !== 0) return;
+  const p = info.pickInfo;
+  if (p.hit && p.pickedMesh?.metadata && p.pickedMesh.name !== "ground") {
+    selectMesh(p.pickedMesh);
+  } else {
+    deselectAll();
+  }
 }, BABYLON.PointerEventTypes.POINTERPICK);
 
 // ========== АВТОСОХРАНЕНИЕ ==========
 const saveMgr = createSaveManager({
-    om, mode: MODE, entityId: ENTITY_ID, setStatus,
-    updateChildrenList: () => inspector?.updateChildren()
+  om,
+  mode: MODE,
+  entityId: ENTITY_ID,
+  setStatus,
+  updateChildrenList: () => inspector?.updateChildren(),
 });
 
 function scheduleSave() {
-    if (MODE === 'chunk' && sync) {
-        sync.scheduleSave();
-    } else {
-        saveMgr.scheduleSave();
-    }
+  if (MODE === "chunk" && sync) {
+    sync.scheduleSave();
+  } else {
+    saveMgr.scheduleSave();
+  }
 }
 
 // ========== СИНХРОНИЗАЦИЯ ==========
 let sync = null;
+
+// ========== AI ГЕНЕРАТОР (ДЛЯ ВСЕХ РЕЖИМОВ) ==========
+let aiGenerator = null;
+
+// Создаём AI генератор для всех режимов, где есть 3D сцена
+// (chunk, asset, tool — везде есть Babylon сцена)
+aiGenerator = new AIGenerator(om, sync, selectMesh, scheduleSave, setStatus);
+
+const aiBtn = document.getElementById('ai-generate-btn');
+if (aiBtn) {
+    aiBtn.onclick = () => aiGenerator.open();
+    aiBtn.style.display = 'flex';
+    console.log('🤖 AI Генератор включен для режима:', MODE);
+}
+
+// Функции трансформации для разных типов сущностей
+const getTransforms = () => {
+  if (MODE === "asset") {
+    return {
+      extractChildren: (data) => data.data?.children || [],
+      buildPayload: (name, description, children) => ({
+        name,
+        description,
+        data: { children },
+      }),
+    };
+  } else if (MODE === "tool") {
+    return {
+      extractChildren: (data) => {
+        const params = data.default_params || {};
+        if (params.geometry === "Group" && params.children)
+          return params.children;
+        if (params.geometry) return [params];
+        return [];
+      },
+      buildPayload: (name, description, children) => ({
+        name,
+        description,
+        default_params: { geometry: "Group", children },
+      }),
+    };
+  } else {
+    // chunk mode
+    return {
+      extractChildren: (data) => Object.values(data.objects || {}),
+      buildPayload: (name, description, children) => ({
+        name,
+        description,
+        objects: children,
+        chunk_type: "full",
+      }),
+    };
+  }
+};
+
 if (Config.wsUrl) {
-    sync = new RealtimeSync(om, setStatus, getSelected, deselectAll);
-    sync.connect();
+  const transforms = getTransforms();
+  sync = new RealtimeSync(om, setStatus, getSelected, deselectAll, transforms);
+  sync.connect();
 }
 
 // ========== ТУЛБАР ==========
 const toolbar = new BabylonToolbar(scene, sm, {
-    onToolSelected: (tool) => {
-        const params = tool.default_params || {};
-        const geometry = params.geometry || 'BoxGeometry';
+  onToolSelected: (tool) => {
+    const params = tool.default_params || {};
+    const geometry = params.geometry || "BoxGeometry";
 
-        // Проверяем, не группа ли это
-        if (geometry === 'Group' && params.children) {
-            const group = new BABYLON.TransformNode(`${tool.name}-${Date.now()}`, scene);
-            group.position.set((Math.random() - 0.5) * 4, 0, (Math.random() - 0.5) * 4);
-            group.metadata = {
-                id: `${tool.name}-${Date.now()}`,
-                type: 'group',
-                geometry: 'Group',
-                params: params
-            };
+    // Проверяем, не группа ли это
+    if (geometry === "Group" && params.children) {
+      const group = new BABYLON.TransformNode(
+        `${tool.name}-${Date.now()}`,
+        scene,
+      );
+      group.position.set(
+        (Math.random() - 0.5) * 4,
+        0,
+        (Math.random() - 0.5) * 4,
+      );
+      group.metadata = {
+        id: `${tool.name}-${Date.now()}`,
+        type: "group",
+        geometry: "Group",
+        params: params,
+      };
 
-            params.children.forEach(childParams => {
-                const childGeom = childParams.geometry || 'BoxGeometry';
-                const method = `Create${childGeom.replace('Geometry', '')}`;
-                const child = BABYLON.MeshBuilder[method](`child_${Date.now()}`, childParams, scene);
-                if (childParams.position) {
-                    child.position.set(childParams.position[0], childParams.position[1], childParams.position[2]);
-                }
-                child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
-                child.material.albedoColor = BABYLON.Color3.FromHexString(childParams.color || '#ff6600');
-                child.isPickable = true;
-                child.setParent(group);
-            });
-
-            om.allObjects[group.metadata.id] = { mesh: group, metadata: group.metadata };
-            if (sync) sync.sendCreate(group);
-            selectMesh(group);
-        } else {
-            const name = geometry.replace('Geometry', '');
-            const method = `Create${name}`;
-            const mesh = om.createGeometry(
-                name, method, params, null, params.color,
-                new BABYLON.Vector3((Math.random() - 0.5) * 4, params.defaultY || 0.5, (Math.random() - 0.5) * 4)
-            );
-            if (sync) sync.sendCreate(mesh);
-            selectMesh(mesh);
+      params.children.forEach((childParams) => {
+        const childGeom = childParams.geometry || "BoxGeometry";
+        const method = `Create${childGeom.replace("Geometry", "")}`;
+        const child = BABYLON.MeshBuilder[method](
+          `child_${Date.now()}`,
+          childParams,
+          scene,
+        );
+        if (childParams.position) {
+          child.position.set(
+            childParams.position[0],
+            childParams.position[1],
+            childParams.position[2],
+          );
         }
-        scheduleSave();
-    },
-    onDelete: () => {
-        if (!selected) return;
-        const id = selected.metadata?.id;
-        if (sync) sync.sendDelete(id);
-        om.removeObject(id);
-        deselectAll();
-        scheduleSave();
-    },
-    onStatusChange: setStatus,
-});
+        child.material = new BABYLON.PBRMaterial(`mat_${Date.now()}`, scene);
+        child.material.albedoColor = BABYLON.Color3.FromHexString(
+          childParams.color || "#ff6600",
+        );
+        child.isPickable = true;
+        child.setParent(group);
+      });
 
-toolbar.createWithoutGizmo = function () {
-    this.gui = BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI('toolbar-ui');
-    this._loadFromDatabase();
-};
-toolbar.createWithoutGizmo();
-
-// ========== КЛАВИШИ ==========
-function highlightGizmoButton(mode) {
-    document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === mode);
-    });
-}
-
-initKeyboard({
-    sm, om, getSelected, deselectAll,
-    updateChildren: () => inspector?.updateChildren(),
-    scheduleSave,
-    highlightGizmoButton
-});
-
-// ========== ЗАГРУЗКА ПРИ СТАРТЕ ==========
-if (MODE !== 'chunk') {
-    saveMgr.load();
-}
-
-// ========== КНОПКА УДАЛЕНИЯ ==========
-document.getElementById('delete-insp-btn')?.addEventListener('click', () => {
+      om.allObjects[group.metadata.id] = {
+        mesh: group,
+        metadata: group.metadata,
+      };
+      if (sync) sync.sendCreate(group);
+      selectMesh(group);
+    } else {
+      const name = geometry.replace("Geometry", "");
+      const method = `Create${name}`;
+      const mesh = om.createGeometry(
+        name,
+        method,
+        params,
+        null,
+        params.color,
+        new BABYLON.Vector3(
+          (Math.random() - 0.5) * 4,
+          params.defaultY || 0.5,
+          (Math.random() - 0.5) * 4,
+        ),
+      );
+      if (sync) sync.sendCreate(mesh);
+      selectMesh(mesh);
+    }
+    scheduleSave();
+  },
+  onDelete: () => {
     if (!selected) return;
     const id = selected.metadata?.id;
     if (sync) sync.sendDelete(id);
     om.removeObject(id);
     deselectAll();
-    if (inspector) inspector.updateChildren();
     scheduleSave();
+  },
+  onStatusChange: setStatus,
+});
+
+toolbar.createWithoutGizmo = function () {
+  this.gui =
+    BABYLON.GUI.AdvancedDynamicTexture.CreateFullscreenUI("toolbar-ui");
+  this._loadFromDatabase();
+};
+toolbar.createWithoutGizmo();
+
+// ========== КЛАВИШИ ==========
+function highlightGizmoButton(mode) {
+  document
+    .querySelectorAll("#inspector .cor-btn--icon[data-mode]")
+    .forEach((b) => {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+}
+
+initKeyboard({
+  sm,
+  om,
+  getSelected,
+  deselectAll,
+  updateChildren: () => inspector?.updateChildren(),
+  scheduleSave,
+  highlightGizmoButton,
+});
+
+// ========== ЗАГРУЗКА ПРИ СТАРТЕ ==========
+if (MODE !== "chunk") {
+  saveMgr.load();
+}
+
+// ========== КНОПКА УДАЛЕНИЯ ==========
+document.getElementById("delete-insp-btn")?.addEventListener("click", () => {
+  if (!selected) return;
+  const id = selected.metadata?.id;
+  if (sync) sync.sendDelete(id);
+  om.removeObject(id);
+  deselectAll();
+  if (inspector) inspector.updateChildren();
+  scheduleSave();
 });
 
 // ========== ГИЗМО-КНОПКИ ==========
-document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('#inspector .cor-btn--icon[data-mode]').forEach(b => {
-            b.classList.toggle('active', b.dataset.mode === btn.dataset.mode);
+document
+  .querySelectorAll("#inspector .cor-btn--icon[data-mode]")
+  .forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document
+        .querySelectorAll("#inspector .cor-btn--icon[data-mode]")
+        .forEach((b) => {
+          b.classList.toggle("active", b.dataset.mode === btn.dataset.mode);
         });
-        sm.setGizmoMode(btn.dataset.mode);
+      sm.setGizmoMode(btn.dataset.mode);
     });
-});
+  });
 
 // ========== СВОРАЧИВАНИЕ ПАНЕЛЕЙ ==========
-document.getElementById('collapse-outliner-btn')?.addEventListener('click', () => {
-    const el = document.getElementById('outliner');
-    if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
-});
+document
+  .getElementById("collapse-outliner-btn")
+  ?.addEventListener("click", () => {
+    const el = document.getElementById("outliner");
+    if (el) el.style.display = el.style.display === "none" ? "" : "none";
+  });
 
-document.getElementById('collapse-inspector-btn')?.addEventListener('click', () => {
-    const el = document.getElementById('inspector');
-    if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
-});
+document
+  .getElementById("collapse-inspector-btn")
+  ?.addEventListener("click", () => {
+    const el = document.getElementById("inspector");
+    if (el) el.style.display = el.style.display === "none" ? "" : "none";
+  });
 
-setStatus('🎮 COR Ready');
+setStatus("🎮 COR Ready");
 console.log(`🚀 COR Editor запущен (mode: ${MODE})`);
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\monitoring.js
+📍 ПУТЬ: static/js/monitoring.js
 📄 ФАЙЛ: monitoring.js
 📊 РАЗМЕР: 8.2 KB | СТРОК: 229
 ================================================================================
@@ -4436,7 +4842,7 @@ function esc(str) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\objects\BabylonMeshFactory.js
+📍 ПУТЬ: static/js/objects/BabylonMeshFactory.js
 📄 ФАЙЛ: BabylonMeshFactory.js
 📊 РАЗМЕР: 7.7 KB | СТРОК: 248
 ================================================================================
@@ -4692,7 +5098,7 @@ export { GEOMETRY_MAP };
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\portal.js
+📍 ПУТЬ: static/js/portal.js
 📄 ФАЙЛ: portal.js
 📊 РАЗМЕР: 1.8 KB | СТРОК: 64
 ================================================================================
@@ -4764,50 +5170,7 @@ if (localStorage.getItem('cor_token')) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\RULES.txt
-📄 ФАЙЛ: RULES.txt
-📊 РАЗМЕР: 2.1 KB | СТРОК: 35
-================================================================================
-
-================================================================================
-ПРАВИЛА РАЗРАБОТКИ COR FRONTEND
-================================================================================
-
-1. КОД НЕ ЗНАЕТ О СУЩНОСТЯХ
-   - Никаких упоминаний: chunk, asset, tool, character, world, user
-   - Никаких проверок типа: if (type === 'chunk'), if (mode === 'asset') и т.п.
-   - Никаких switch/case по типу сущности в бизнес-логике
-
-2. ЕДИНСТВЕННОЕ МЕСТО, ГДЕ МОЖЕТ БЫТЬ УПОМИНАНИЕ ТИПОВ — Config.js
-   - Config парсит URL и возвращает URL для API
-   - Config НЕ содержит бизнес-логику
-   - Config НЕ трансформирует данные
-
-3. ВСЕ ОСТАЛЬНЫЕ МОДУЛИ:
-   - Получают URL из Config
-   - Работают с абстрактными "данными"
-   - Не знают, чанк это или ассет
-
-4. ТРАНСФОРМАЦИЯ ДАННЫХ:
-   - extractChildren и buildPayload — ТОЛЬКО в editor.js
-   - Эти функции знают про типы, потому что editor.js — точка входа
-   - Они передаются в SaveManager и RealtimeSync как колбэки
-
-5. ПРОВЕРКА ПРИ РЕФАКТОРИНГЕ:
-   - grep -r "chunk" static/js/ (исключая Config.js и editor.js)
-   - grep -r "asset" static/js/ (исключая Config.js и editor.js)
-   - grep -r "tool" static/js/ (исключая Config.js и editor.js)
-   - Должно быть 0 вхождений
-
-6. ПРОВЕРКА ЕДИНООБРАЗИЯ
-   - В любой части редактора работа предполагается многопользовательская
-   - Синхронизация в режиме реального времени, а автосохранение после 2 сек без действий
-
-================================================================================
-
-
-🟢 ============================================================================
-📍 ПУТЬ: static\js\utils\assetFixer.js
+📍 ПУТЬ: static/js/utils/assetFixer.js
 📄 ФАЙЛ: assetFixer.js
 📊 РАЗМЕР: 2.6 KB | СТРОК: 62
 ================================================================================
@@ -4877,9 +5240,9 @@ export async function scanAndFixAssets() {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\utils\geometryUtils.js
+📍 ПУТЬ: static/js/utils/geometryUtils.js
 📄 ФАЙЛ: geometryUtils.js
-📊 РАЗМЕР: 5.9 KB | СТРОК: 194
+📊 РАЗМЕР: 5.7 KB | СТРОК: 194
 ================================================================================
 
 // static/js/utils/geometryUtils.js
@@ -5079,7 +5442,7 @@ export function createGeometryFromChild(om, child, index, updateChildrenList) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: static\js\utils\positionRestorer.js
+📍 ПУТЬ: static/js/utils/positionRestorer.js
 📄 ФАЙЛ: positionRestorer.js
 📊 РАЗМЕР: 1.6 KB | СТРОК: 35
 ================================================================================
@@ -5122,7 +5485,86 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\base_site.html
+📍 ПУТЬ: templates/admin/ai_generator.html
+📄 ФАЙЛ: ai_generator.html
+📊 РАЗМЕР: 2.2 KB | СТРОК: 71
+================================================================================
+
+{% extends 'admin/base_site.html' %} {% block content %}
+<div class="fade-in">
+  <h1 class="cor-page-title">🤖 AI Генератор примитивов</h1>
+
+  <div class="cor-panel">
+    <div class="cor-panel__header">🎨 Создать примитив</div>
+    <div class="cor-panel__body">
+      <div class="form-group">
+        <label>Что создать?</label>
+        <input
+          type="text"
+          id="prompt"
+          class="cor-input"
+          placeholder="красный высокий цилиндр, большой синий куб..."
+        />
+      </div>
+      <button id="generate-btn" class="cor-btn cor-btn--primary">
+        ✨ Сгенерировать
+      </button>
+
+      <div id="result" style="margin-top: 20px; display: none">
+        <div class="inspector-section-title">📦 Результат (JSON)</div>
+        <pre
+          id="json-output"
+          style="background: #1a1a2a; padding: 12px; border-radius: 8px"
+        ></pre>
+        <button id="save-btn" class="cor-btn cor-btn--success">
+          💾 Сохранить как Asset
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("generate-btn").onclick = async () => {
+    const prompt = document.getElementById("prompt").value;
+    if (!prompt) return;
+
+    const resp = await fetch("/admin/ai/generate/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt }),
+    });
+    const data = await resp.json();
+
+    document.getElementById("json-output").textContent = JSON.stringify(
+      data,
+      null,
+      2,
+    );
+    document.getElementById("result").style.display = "block";
+
+    window.lastGenerated = data;
+  };
+
+  document.getElementById("save-btn").onclick = async () => {
+    // Сохранить как Asset
+    const resp = await fetch("/api/v1/assets/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: document.getElementById("prompt").value,
+        data: { children: [window.lastGenerated] },
+        tags: ["ai-generated", "primitive"],
+      }),
+    });
+    alert("Сохранено!");
+  };
+</script>
+{% endblock %}
+
+
+🟢 ============================================================================
+📍 ПУТЬ: templates/admin/base_site.html
 📄 ФАЙЛ: base_site.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 22
 ================================================================================
@@ -5152,7 +5594,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\footer.html
+📍 ПУТЬ: templates/admin/includes/footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -5163,7 +5605,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\head.html
+📍 ПУТЬ: templates/admin/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.3 KB | СТРОК: 10
 ================================================================================
@@ -5181,7 +5623,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\scripts.html
+📍 ПУТЬ: templates/admin/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 4
 ================================================================================
@@ -5193,7 +5635,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\sidebar.html
+📍 ПУТЬ: templates/admin/includes/sidebar.html
 📄 ФАЙЛ: sidebar.html
 📊 РАЗМЕР: 1.7 KB | СТРОК: 28
 ================================================================================
@@ -5229,7 +5671,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\includes\topbar.html
+📍 ПУТЬ: templates/admin/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.0 KB | СТРОК: 15
 ================================================================================
@@ -5252,7 +5694,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\admin\index.html
+📍 ПУТЬ: templates/admin/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 3.9 KB | СТРОК: 87
 ================================================================================
@@ -5347,7 +5789,76 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\head.html
+📍 ПУТЬ: templates/editor/includes/ai_modal.html
+📄 ФАЙЛ: ai_modal.html
+📊 РАЗМЕР: 1.5 KB | СТРОК: 61
+================================================================================
+
+<!-- templates/editor/includes/ai_modal.html -->
+<div
+  id="ai-modal"
+  style="
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-panel);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 24px;
+    z-index: 1000;
+    min-width: 400px;
+  "
+>
+  <h3 style="margin-bottom: 16px; color: var(--accent)">🤖 AI Генератор</h3>
+  <div class="form-group">
+    <label>Что создать?</label>
+    <input
+      type="text"
+      id="ai-prompt"
+      class="cor-input"
+      placeholder="красный высокий цилиндр, большой синий куб..."
+      style="width: 100%"
+    />
+  </div>
+  <div style="display: flex; gap: 12px; margin-top: 20px">
+    <button id="ai-generate-execute" class="cor-btn cor-btn--primary">
+      ✨ Сгенерировать
+    </button>
+    <button id="ai-modal-close" class="cor-btn cor-btn--ghost">Отмена</button>
+  </div>
+  <div id="ai-result" style="margin-top: 16px; display: none">
+    <div style="font-size: 11px; color: var(--text-dim)">Результат:</div>
+    <pre
+      id="ai-json-output"
+      style="
+        background: #1a1a2a;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 10px;
+        overflow-x: auto;
+      "
+    ></pre>
+  </div>
+</div>
+<div
+  id="ai-overlay"
+  style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+  "
+></div>
+
+
+🟢 ============================================================================
+📍 ПУТЬ: templates/editor/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -5360,9 +5871,9 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\inspector.html
+📍 ПУТЬ: templates/editor/includes/inspector.html
 📄 ФАЙЛ: inspector.html
-📊 РАЗМЕР: 1.7 KB | СТРОК: 32
+📊 РАЗМЕР: 1.6 KB | СТРОК: 32
 ================================================================================
 
 <div class="side-panel right" id="inspector" style="display:flex;">
@@ -5400,9 +5911,9 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\left_panel.html
+📍 ПУТЬ: templates/editor/includes/left_panel.html
 📄 ФАЙЛ: left_panel.html
-📊 РАЗМЕР: 1.9 KB | СТРОК: 40
+📊 РАЗМЕР: 1.8 KB | СТРОК: 40
 ================================================================================
 
 {% if mode == 'world' %}
@@ -5448,7 +5959,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\scripts.html
+📍 ПУТЬ: templates/editor/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 8
 ================================================================================
@@ -5464,9 +5975,9 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\topbar.html
+📍 ПУТЬ: templates/editor/includes/topbar.html
 📄 ФАЙЛ: topbar.html
-📊 РАЗМЕР: 1.5 KB | СТРОК: 37
+📊 РАЗМЕР: 1.7 KB | СТРОК: 54
 ================================================================================
 
 <!-- TOP TOOLBAR -->
@@ -5478,30 +5989,47 @@ export function restorePositionsFromHistory(chunkId) {
     </a>
   </div>
   <div class="cor-toolbar__divider"></div>
-
+  <div class="cor-toolbar__group">
+    <button
+      id="undo-btn"
+      class="cor-btn cor-btn--toolbar"
+      title="Отменить (Ctrl+Z)"
+    >
+      ↩️
+    </button>
+    <button
+      id="redo-btn"
+      class="cor-btn cor-btn--toolbar"
+      title="Повторить (Ctrl+Y)"
+    >
+      ↪️
+    </button>
+    <button
+      id="ai-generate-btn"
+      class="cor-btn cor-btn--toolbar"
+      title="Генерация (Ctrl+G)"
+    >
+      🤖
+    </button>
+  </div>
   {% if mode == 'world' %}
-    <div class="cor-toolbar__group">
-      <button id="undo-btn" class="cor-btn cor-btn--toolbar" title="Отменить (Ctrl+Z)">↩️</button>
-      <button id="redo-btn" class="cor-btn cor-btn--toolbar" title="Повторить (Ctrl+Y)">↪️</button>
-    </div>
-    <div class="cor-toolbar__divider"></div>
-    <button class="cor-btn cor-btn--toolbar" id="play-btn">▶</button>
-    <button class="cor-btn cor-btn--toolbar" id="pause-btn" style="display:none;">⏸</button>
-    <button class="cor-btn cor-btn--toolbar" id="stop-btn" style="display:none;">■</button>
-    <div class="cor-toolbar__divider"></div>
-    <button class="cor-btn cor-btn--toolbar" id="add-panel-btn">+</button>
-    <div class="cor-toolbar__divider"></div>
-    <button class="cor-btn cor-btn--toolbar" id="rec-btn">⏺</button>
+  <div class="cor-toolbar__divider"></div>
+  <button class="cor-btn cor-btn--toolbar" id="play-btn">▶</button>
+  <button class="cor-btn cor-btn--toolbar" id="pause-btn" style="display: none">
+    ⏸
+  </button>
+  <button class="cor-btn cor-btn--toolbar" id="stop-btn" style="display: none">
+    ■
+  </button>
+  <div class="cor-toolbar__divider"></div>
+  <button class="cor-btn cor-btn--toolbar" id="add-panel-btn">+</button>
+  <div class="cor-toolbar__divider"></div>
+  <button class="cor-btn cor-btn--toolbar" id="rec-btn">⏺</button>
   {% else %}
-    <span class="cor-badge" id="entity-type-badge">
-      {% if mode == 'asset' %}
-        📦 Ассет
-      {% elif mode == 'tool' %}
-        🔧 Инструмент
-      {% else %}
-        📄 {{ mode|title }}
-      {% endif %}
-    </span>
+  <span class="cor-badge" id="entity-type-badge">
+    {% if mode == 'asset' %} 📦 Ассет {% elif mode == 'tool' %} 🔧 Инструмент {%
+    else %} 📄 {{ mode|title }} {% endif %}
+  </span>
   {% endif %}
 
   <div class="cor-toolbar__spacer"></div>
@@ -5509,9 +6037,9 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\includes\viewport.html
+📍 ПУТЬ: templates/editor/includes/viewport.html
 📄 ФАЙЛ: viewport.html
-📊 РАЗМЕР: 1.2 KB | СТРОК: 31
+📊 РАЗМЕР: 1.2 KB | СТРОК: 38
 ================================================================================
 
 <div id="viewport" class="editor-viewport">
@@ -5519,36 +6047,43 @@ export function restorePositionsFromHistory(chunkId) {
   <div id="info" class="editor-info">🎮 Загрузка...</div>
 
   {% if mode == 'world' %}
-    <div id="profiler">
-      <div class="profiler-header">📊 Profiler</div>
-      <div class="profiler-item">
-        <span class="label">FPS</span><span class="value good" id="fps-value">60</span>
-      </div>
-      <div class="profiler-bar">
-        <div class="profiler-bar-fill" id="fps-bar" style="width:80%;"></div>
-      </div>
-      <div class="profiler-item">
-        <span class="label">Draw Calls</span><span class="value" id="drawcalls-value">142</span>
-      </div>
-      <div class="profiler-item">
-        <span class="label">Чанков</span><span class="value">7 / 19</span>
-      </div>
-      <div class="profiler-item">
-        <span class="label">Память</span><span class="value">128 MB</span>
-      </div>
+  <div id="profiler">
+    <div class="profiler-header">📊 Profiler</div>
+    <div class="profiler-item">
+      <span class="label">FPS</span
+      ><span class="value good" id="fps-value">60</span>
     </div>
-    <div id="game-chat">
-      <div id="chat-messages"></div>
-      <div id="chat-input-row">
-        <input type="text" class="cor-input" placeholder="Нажми Enter для чата..." id="chat-input" />
-      </div>
+    <div class="profiler-bar">
+      <div class="profiler-bar-fill" id="fps-bar" style="width: 80%"></div>
     </div>
-  {% endif %}
+    <div class="profiler-item">
+      <span class="label">Draw Calls</span
+      ><span class="value" id="drawcalls-value">142</span>
+    </div>
+    <div class="profiler-item">
+      <span class="label">Чанков</span><span class="value">7 / 19</span>
+    </div>
+    <div class="profiler-item">
+      <span class="label">Память</span><span class="value">128 MB</span>
+    </div>
+  </div>
+  <div id="game-chat">
+    <div id="chat-messages"></div>
+    <div id="chat-input-row">
+      <input
+        type="text"
+        class="cor-input"
+        placeholder="Нажми Enter для чата..."
+        id="chat-input"
+      />
+    </div>
+  </div>
+  {% endif %} {% include 'editor/includes/ai_modal.html' %}
 </div>
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\editor\index.html
+📍 ПУТЬ: templates/editor/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.5 KB | СТРОК: 17
 ================================================================================
@@ -5573,7 +6108,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\footer.html
+📍 ПУТЬ: templates/monitoring/includes/footer.html
 📄 ФАЙЛ: footer.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -5584,7 +6119,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\head.html
+📍 ПУТЬ: templates/monitoring/includes/head.html
 📄 ФАЙЛ: head.html
 📊 РАЗМЕР: 0.2 KB | СТРОК: 5
 ================================================================================
@@ -5597,7 +6132,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\scripts.html
+📍 ПУТЬ: templates/monitoring/includes/scripts.html
 📄 ФАЙЛ: scripts.html
 📊 РАЗМЕР: 0.1 KB | СТРОК: 2
 ================================================================================
@@ -5607,7 +6142,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_chunks.html
+📍 ПУТЬ: templates/monitoring/includes/tab_chunks.html
 📄 ФАЙЛ: tab_chunks.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 23
 ================================================================================
@@ -5638,7 +6173,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_database.html
+📍 ПУТЬ: templates/monitoring/includes/tab_database.html
 📄 ФАЙЛ: tab_database.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 53
 ================================================================================
@@ -5699,9 +6234,9 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_errors.html
+📍 ПУТЬ: templates/monitoring/includes/tab_errors.html
 📄 ФАЙЛ: tab_errors.html
-📊 РАЗМЕР: 0.9 KB | СТРОК: 17
+📊 РАЗМЕР: 0.8 KB | СТРОК: 17
 ================================================================================
 
 <div id="tab-errors" class="monitoring-tab" style="display:none;">
@@ -5724,9 +6259,9 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_overview.html
+📍 ПУТЬ: templates/monitoring/includes/tab_overview.html
 📄 ФАЙЛ: tab_overview.html
-📊 РАЗМЕР: 3.0 KB | СТРОК: 88
+📊 РАЗМЕР: 2.9 KB | СТРОК: 88
 ================================================================================
 
 <div id="tab-overview" class="monitoring-tab">
@@ -5820,7 +6355,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\tab_users.html
+📍 ПУТЬ: templates/monitoring/includes/tab_users.html
 📄 ФАЙЛ: tab_users.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 18
 ================================================================================
@@ -5846,7 +6381,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\includes\topbar.html
+📍 ПУТЬ: templates/monitoring/includes/topbar.html
 📄 ФАЙЛ: topbar.html
 📊 РАЗМЕР: 1.1 KB | СТРОК: 19
 ================================================================================
@@ -5873,7 +6408,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\monitoring\index.html
+📍 ПУТЬ: templates/monitoring/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 0.6 KB | СТРОК: 19
 ================================================================================
@@ -5900,7 +6435,7 @@ export function restorePositionsFromHistory(chunkId) {
 
 
 🟢 ============================================================================
-📍 ПУТЬ: templates\portal\index.html
+📍 ПУТЬ: templates/portal/index.html
 📄 ФАЙЛ: index.html
 📊 РАЗМЕР: 1.4 KB | СТРОК: 38
 ================================================================================

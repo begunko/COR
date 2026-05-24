@@ -20,6 +20,7 @@ urlpatterns = [
     # Редактор
     # ЕДИНЫЙ РЕДАКТОР
     path("editor/", include("editor.urls")),
+    path("admin/ai/", include("devapp.admin_ai_urls")),
 ]
 
 if settings.DEBUG:

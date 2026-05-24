@@ -60,7 +60,7 @@ def find_django_apps(project_root):
             ".venv",
             "env",
             "COR_code",
-            "management",
+            # "management",
             "vendor",
             "build",
             "dist",
@@ -145,7 +145,7 @@ def collect_code(
         ".tox",
         ".nox",
         ".hypothesis",
-        "management",
+        # "management",
         "vendor",
         "media",
         "COR_code",  # Исключаем нашу выходную папку

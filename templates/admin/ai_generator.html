@@ -1,0 +1,71 @@
+{% extends 'admin/base_site.html' %} {% block content %}
+<div class="fade-in">
+  <h1 class="cor-page-title">🤖 AI Генератор примитивов</h1>
+
+  <div class="cor-panel">
+    <div class="cor-panel__header">🎨 Создать примитив</div>
+    <div class="cor-panel__body">
+      <div class="form-group">
+        <label>Что создать?</label>
+        <input
+          type="text"
+          id="prompt"
+          class="cor-input"
+          placeholder="красный высокий цилиндр, большой синий куб..."
+        />
+      </div>
+      <button id="generate-btn" class="cor-btn cor-btn--primary">
+        ✨ Сгенерировать
+      </button>
+
+      <div id="result" style="margin-top: 20px; display: none">
+        <div class="inspector-section-title">📦 Результат (JSON)</div>
+        <pre
+          id="json-output"
+          style="background: #1a1a2a; padding: 12px; border-radius: 8px"
+        ></pre>
+        <button id="save-btn" class="cor-btn cor-btn--success">
+          💾 Сохранить как Asset
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("generate-btn").onclick = async () => {
+    const prompt = document.getElementById("prompt").value;
+    if (!prompt) return;
+
+    const resp = await fetch("/admin/ai/generate/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt }),
+    });
+    const data = await resp.json();
+
+    document.getElementById("json-output").textContent = JSON.stringify(
+      data,
+      null,
+      2,
+    );
+    document.getElementById("result").style.display = "block";
+
+    window.lastGenerated = data;
+  };
+
+  document.getElementById("save-btn").onclick = async () => {
+    // Сохранить как Asset
+    const resp = await fetch("/api/v1/assets/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: document.getElementById("prompt").value,
+        data: { children: [window.lastGenerated] },
+        tags: ["ai-generated", "primitive"],
+      }),
+    });
+    alert("Сохранено!");
+  };
+</script>
+{% endblock %}

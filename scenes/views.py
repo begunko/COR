@@ -4,7 +4,7 @@
 # ==============================================================================
 
 import json
-import uuid as uuid_module  # для WorldObject.id
+import uuid as uuid_module
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from .models import Chunk, WorldObject, World
@@ -42,6 +42,11 @@ def save_chunk(request, chunk_id):
         return JsonResponse({"error": "World not specified"}, status=400)
 
     objects_data = data.get("objects", {})
+
+    # 🟢 ФИКС: если objects_data это список — преобразуем в словарь
+    if isinstance(objects_data, list):
+        objects_data = {f"obj_{i}": obj for i, obj in enumerate(objects_data)}
+
     saved_count = 0
     updated_count = 0
     saved_ids = []
@@ -142,7 +147,6 @@ def load_chunk(request, chunk_id):
         obj_id = str(obj.id)
         props = obj.properties or {}
 
-        # Получаем geometry (может быть строкой или словарём)
         geometry_data = props.get("geometry", {})
         if isinstance(geometry_data, str):
             geom_type = geometry_data
@@ -151,7 +155,6 @@ def load_chunk(request, chunk_id):
             geom_type = geometry_data.get("type", "BoxGeometry")
             children = geometry_data.get("children", [])
 
-        # Получаем material (может быть строкой или словарём)
         material_data = props.get("material", {})
         if isinstance(material_data, str):
             color = material_data

@@ -1,0 +1,61 @@
+<!-- templates/editor/includes/ai_modal.html -->
+<div
+  id="ai-modal"
+  style="
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-panel);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 24px;
+    z-index: 1000;
+    min-width: 400px;
+  "
+>
+  <h3 style="margin-bottom: 16px; color: var(--accent)">🤖 AI Генератор</h3>
+  <div class="form-group">
+    <label>Что создать?</label>
+    <input
+      type="text"
+      id="ai-prompt"
+      class="cor-input"
+      placeholder="красный высокий цилиндр, большой синий куб..."
+      style="width: 100%"
+    />
+  </div>
+  <div style="display: flex; gap: 12px; margin-top: 20px">
+    <button id="ai-generate-execute" class="cor-btn cor-btn--primary">
+      ✨ Сгенерировать
+    </button>
+    <button id="ai-modal-close" class="cor-btn cor-btn--ghost">Отмена</button>
+  </div>
+  <div id="ai-result" style="margin-top: 16px; display: none">
+    <div style="font-size: 11px; color: var(--text-dim)">Результат:</div>
+    <pre
+      id="ai-json-output"
+      style="
+        background: #1a1a2a;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 10px;
+        overflow-x: auto;
+      "
+    ></pre>
+  </div>
+</div>
+<div
+  id="ai-overlay"
+  style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+  "
+></div>

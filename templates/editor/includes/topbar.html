@@ -7,30 +7,47 @@
     </a>
   </div>
   <div class="cor-toolbar__divider"></div>
-
+  <div class="cor-toolbar__group">
+    <button
+      id="undo-btn"
+      class="cor-btn cor-btn--toolbar"
+      title="Отменить (Ctrl+Z)"
+    >
+      ↩️
+    </button>
+    <button
+      id="redo-btn"
+      class="cor-btn cor-btn--toolbar"
+      title="Повторить (Ctrl+Y)"
+    >
+      ↪️
+    </button>
+    <button
+      id="ai-generate-btn"
+      class="cor-btn cor-btn--toolbar"
+      title="Генерация (Ctrl+G)"
+    >
+      🤖
+    </button>
+  </div>
   {% if mode == 'world' %}
-    <div class="cor-toolbar__group">
-      <button id="undo-btn" class="cor-btn cor-btn--toolbar" title="Отменить (Ctrl+Z)">↩️</button>
-      <button id="redo-btn" class="cor-btn cor-btn--toolbar" title="Повторить (Ctrl+Y)">↪️</button>
-    </div>
-    <div class="cor-toolbar__divider"></div>
-    <button class="cor-btn cor-btn--toolbar" id="play-btn">▶</button>
-    <button class="cor-btn cor-btn--toolbar" id="pause-btn" style="display:none;">⏸</button>
-    <button class="cor-btn cor-btn--toolbar" id="stop-btn" style="display:none;">■</button>
-    <div class="cor-toolbar__divider"></div>
-    <button class="cor-btn cor-btn--toolbar" id="add-panel-btn">+</button>
-    <div class="cor-toolbar__divider"></div>
-    <button class="cor-btn cor-btn--toolbar" id="rec-btn">⏺</button>
+  <div class="cor-toolbar__divider"></div>
+  <button class="cor-btn cor-btn--toolbar" id="play-btn">▶</button>
+  <button class="cor-btn cor-btn--toolbar" id="pause-btn" style="display: none">
+    ⏸
+  </button>
+  <button class="cor-btn cor-btn--toolbar" id="stop-btn" style="display: none">
+    ■
+  </button>
+  <div class="cor-toolbar__divider"></div>
+  <button class="cor-btn cor-btn--toolbar" id="add-panel-btn">+</button>
+  <div class="cor-toolbar__divider"></div>
+  <button class="cor-btn cor-btn--toolbar" id="rec-btn">⏺</button>
   {% else %}
-    <span class="cor-badge" id="entity-type-badge">
-      {% if mode == 'asset' %}
-        📦 Ассет
-      {% elif mode == 'tool' %}
-        🔧 Инструмент
-      {% else %}
-        📄 {{ mode|title }}
-      {% endif %}
-    </span>
+  <span class="cor-badge" id="entity-type-badge">
+    {% if mode == 'asset' %} 📦 Ассет {% elif mode == 'tool' %} 🔧 Инструмент {%
+    else %} 📄 {{ mode|title }} {% endif %}
+  </span>
   {% endif %}
 
   <div class="cor-toolbar__spacer"></div>

@@ -1,21 +1,21 @@
 ================================================================================
 ПАПКА ПРОЕКТА: scenes
-Дата создания отчёта: 2026-05-20 06:04:35
+Дата создания отчёта: 2026-05-23 21:58:31
 Режим сбора: backend
 Исключено файлов: 1
 ================================================================================
 
 📑 СОДЕРЖАНИЕ
 --------------------------------------------------------------------------------
-  scenes\admin.py (8.1 KB)
-  scenes\apps.py (0.1 KB)
-  scenes\models\__init__.py (1.1 KB)
-  scenes\models\chunk.py (10.0 KB)
-  scenes\models\world.py (4.8 KB)
-  scenes\models\world_object.py (5.8 KB)
-  scenes\tests.py (0.1 KB)
-  scenes\urls.py (0.3 KB)
-  scenes\views.py (6.7 KB)
+  scenes/admin.py (8.1 KB)
+  scenes/apps.py (0.1 KB)
+  scenes/models/__init__.py (1.1 KB)
+  scenes/models/chunk.py (10.0 KB)
+  scenes/models/world.py (4.8 KB)
+  scenes/models/world_object.py (5.8 KB)
+  scenes/tests.py (0.1 KB)
+  scenes/urls.py (0.3 KB)
+  scenes/views.py (6.7 KB)
 
 ================================================================================
 📄 ИСХОДНЫЙ КОД
@@ -23,7 +23,7 @@
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\admin.py
+📍 ПУТЬ: scenes/admin.py
 📄 ФАЙЛ: admin.py
 📊 РАЗМЕР: 8.1 KB | СТРОК: 234
 ================================================================================
@@ -265,7 +265,7 @@ class WorldObjectAdmin(admin.ModelAdmin):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\apps.py
+📍 ПУТЬ: scenes/apps.py
 📄 ФАЙЛ: apps.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 6
 ================================================================================
@@ -279,7 +279,7 @@ class ScenesConfig(AppConfig):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\__init__.py
+📍 ПУТЬ: scenes/models/__init__.py
 📄 ФАЙЛ: __init__.py
 📊 РАЗМЕР: 1.1 KB | СТРОК: 24
 ================================================================================
@@ -311,7 +311,7 @@ __all__ = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\chunk.py
+📍 ПУТЬ: scenes/models/chunk.py
 📄 ФАЙЛ: chunk.py
 📊 РАЗМЕР: 10.0 KB | СТРОК: 251
 ================================================================================
@@ -570,7 +570,7 @@ class Chunk(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\world.py
+📍 ПУТЬ: scenes/models/world.py
 📄 ФАЙЛ: world.py
 📊 РАЗМЕР: 4.8 KB | СТРОК: 128
 ================================================================================
@@ -706,7 +706,7 @@ class World(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\models\world_object.py
+📍 ПУТЬ: scenes/models/world_object.py
 📄 ФАЙЛ: world_object.py
 📊 РАЗМЕР: 5.8 KB | СТРОК: 167
 ================================================================================
@@ -881,7 +881,7 @@ class WorldObject(models.Model):
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\tests.py
+📍 ПУТЬ: scenes/tests.py
 📄 ФАЙЛ: tests.py
 📊 РАЗМЕР: 0.1 KB | СТРОК: 3
 ================================================================================
@@ -892,7 +892,7 @@ from django.test import TestCase
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\urls.py
+📍 ПУТЬ: scenes/urls.py
 📄 ФАЙЛ: urls.py
 📊 РАЗМЕР: 0.3 KB | СТРОК: 9
 ================================================================================
@@ -909,9 +909,9 @@ urlpatterns = [
 
 
 🟢 ============================================================================
-📍 ПУТЬ: scenes\views.py
+📍 ПУТЬ: scenes/views.py
 📄 ФАЙЛ: views.py
-📊 РАЗМЕР: 6.7 KB | СТРОК: 208
+📊 РАЗМЕР: 6.7 KB | СТРОК: 211
 ================================================================================
 
 # scenes/views.py
@@ -920,7 +920,7 @@ urlpatterns = [
 # ==============================================================================
 
 import json
-import uuid as uuid_module  # для WorldObject.id
+import uuid as uuid_module
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from .models import Chunk, WorldObject, World
@@ -958,6 +958,11 @@ def save_chunk(request, chunk_id):
         return JsonResponse({"error": "World not specified"}, status=400)
 
     objects_data = data.get("objects", {})
+
+    # 🟢 ФИКС: если objects_data это список — преобразуем в словарь
+    if isinstance(objects_data, list):
+        objects_data = {f"obj_{i}": obj for i, obj in enumerate(objects_data)}
+
     saved_count = 0
     updated_count = 0
     saved_ids = []
@@ -1058,7 +1063,6 @@ def load_chunk(request, chunk_id):
         obj_id = str(obj.id)
         props = obj.properties or {}
 
-        # Получаем geometry (может быть строкой или словарём)
         geometry_data = props.get("geometry", {})
         if isinstance(geometry_data, str):
             geom_type = geometry_data
@@ -1067,7 +1071,6 @@ def load_chunk(request, chunk_id):
             geom_type = geometry_data.get("type", "BoxGeometry")
             children = geometry_data.get("children", [])
 
-        # Получаем material (может быть строкой или словарём)
         material_data = props.get("material", {})
         if isinstance(material_data, str):
             color = material_data
