@@ -1,0 +1,411 @@
+/* ============================================================
+   МОНИТОРИНГ
+   ============================================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: rgba(18, 18, 42, 0.8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  color: var(--text);
+}
+
+.stat-card:hover {
+  border-color: var(--accent);
+}
+
+.stat-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-bright);
+}
+
+.stat-value.good {
+  color: var(--success);
+}
+
+.stat-value.warn {
+  color: var(--warning);
+}
+
+.stat-value.bad {
+  color: var(--danger);
+}
+
+.stat-detail {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.chart-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 200px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius);
+}
+
+.chart-bar {
+  flex: 1;
+  background: var(--border);
+  border-radius: 4px 4px 0 0;
+  min-height: 8px;
+  position: relative;
+}
+
+.chart-bar:hover,
+.chart-bar.active {
+  background: var(--accent);
+}
+
+.chart-bar span {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: var(--text-dim);
+}
+
+.error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.error-item {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  color: var(--text);
+}
+
+.error-item.error-server {
+  border-left: 3px solid var(--danger);
+}
+
+.error-item.error-chunk {
+  border-left: 3px solid var(--warning);
+}
+
+.error-item.error-browser {
+  border-left: 3px solid var(--blue);
+}
+
+.error-item.error-system {
+  border-left: 3px solid var(--success);
+}
+
+.error-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.error-type {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.error-time {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+
+.error-message {
+  font-size: 11px;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.monitoring-title {
+  color: var(--text-bright);
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 200;
+}
+
+.monitoring-subtitle {
+  color: var(--text-bright);
+  margin-top: 20px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.monitoring-error-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.monitoring-error-tab {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.monitoring-error-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.monitoring-error-tab.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(255, 102, 0, 0.12);
+}
+
+/* ============================================================
+   ТАБЛИЦЫ — ссылки в таблицах оранжевые
+   ============================================================ */
+.cor-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+
+.cor-data-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-dim);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cor-data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.cor-data-table tr:hover td {
+  background: rgba(255, 102, 0, 0.04);
+}
+
+/* Только ссылки внутри таблиц — оранжевые */
+.cor-data-table a,
+#result_list a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cor-data-table a:hover,
+#result_list a:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+/* ============================================================
+   DJANGO-СОВМЕСТИМОСТЬ (result_list, changelist-filter, etc.)
+   ============================================================ */
+#result_list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+
+#result_list thead th {
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-dim);
+}
+
+#result_list thead th a {
+  color: var(--text-dim);
+}
+
+#result_list thead th a:hover {
+  color: var(--accent);
+}
+
+#result_list tbody td,
+#result_list tbody th {
+  color: var(--text);
+}
+
+#result_list tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* Фильтры */
+#changelist-filter {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  color: var(--text);
+}
+
+#changelist-filter h2 {
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+
+#changelist-filter h3 {
+  color: var(--text-dim);
+}
+
+#changelist-filter a {
+  color: var(--text);
+}
+
+#changelist-filter a:hover {
+  color: var(--accent);
+}
+
+#changelist-filter .selected a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Формы */
+.module {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+.module h2,
+.module caption {
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-dim);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-row {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-row label {
+  color: var(--text-dim);
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-bright);
+  font-size: 12px;
+  font-family: var(--font);
+  outline: none;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* Пагинатор */
+.paginator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.paginator a {
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.paginator a:hover {
+  background: rgba(255, 102, 0, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.paginator .this-page {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+/* Сообщения */
+.messagelist {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.messagelist li {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.messagelist .success,
+li.success {
+  background: rgba(0, 204, 102, 0.1);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.messagelist .warning,
+li.warning {
+  background: rgba(255, 170, 0, 0.1);
+  border: 1px solid var(--warning);
+  color: var(--warning);
+}
+
+.messagelist .error,
+li.error {
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}

@@ -1,0 +1,30 @@
+/* ============================================================
+   ИНПУТЫ
+   ============================================================ */
+.cor-input,
+input.cor-input,
+select.cor-input,
+textarea.cor-input {
+  width: 100%;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-bright);
+  font-size: 12px;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color var(--transition);
+  box-sizing: border-box;
+}
+
+.cor-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.cor-input:disabled {
+  opacity: 0.4;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: not-allowed;
+}

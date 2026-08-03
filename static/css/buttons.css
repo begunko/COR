@@ -1,0 +1,100 @@
+/* ============================================================
+   КНОПКИ — ПРОСТАЯ СИСТЕМА
+   ============================================================ */
+
+/* БАЗА: любая кнопка — светлый текст */
+.btn,
+.cor-btn,
+button,
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+/* НАВЕДЕНИЕ — оранжевый текст, оранжевая рамка, лёгкий оранжевый фон */
+.btn:hover,
+.cor-btn:hover,
+button:hover,
+.tool-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(255, 102, 0, 0.08);
+}
+
+/* НАЖАТИЕ — лёгкое сжатие */
+.btn:active,
+.cor-btn:active,
+button:active,
+.tool-btn:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================
+   РАЗМЕРЫ И МОДИФИКАЦИИ
+   ============================================================ */
+
+/* Маленькая кнопка (тулбар) */
+.btn-sm,
+.cor-btn--toolbar {
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+/* Квадратная кнопка-иконка */
+.btn-icon,
+.cor-btn--icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+/* Кнопка на всю ширину */
+.btn-full,
+.cor-btn--full {
+  width: 100%;
+  padding: 14px;
+}
+
+/* Опасная кнопка (красная) */
+.btn-danger,
+.cor-btn--danger {
+  color: var(--danger);
+  border-color: rgba(255, 68, 68, 0.2);
+}
+.btn-danger:hover,
+.cor-btn--danger:hover {
+  background: rgba(200, 40, 40, 0.6);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+/* Бейджи (не кнопки, но рядом) */
+.badge,
+.cor-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: default;
+}
+.badge:hover,
+.cor-badge:hover {
+  border-color: var(--accent);
+  background: rgba(255, 102, 0, 0.08);
+  color: var(--accent);
+}

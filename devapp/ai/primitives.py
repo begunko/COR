@@ -2,7 +2,7 @@
 import ollama
 import json
 
-MODEL_PRIMITIVES = "qwen2.5-coder:1.5b"
+MODEL_PRIMITIVES = "qwen2.5-coder:14b"
 
 
 def generate_cube(color="#ff6600", size=1):

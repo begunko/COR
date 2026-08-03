@@ -1,0 +1,646 @@
+{
+  "timestamp": "2026-05-31T07:07:49.173392",
+  "model": "qwen2.5-coder:14b",
+  "total_files": 32,
+  "ok": 9,
+  "warnings": 13,
+  "errors": 10,
+  "unknown": 0,
+  "quick_violations": {
+    "chunk": 9,
+    "asset": 12,
+    "tool": 30,
+    "entity_type": 0
+  },
+  "details": [
+    {
+      "file": "static/js/portal.js",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/js/editor.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 10,
+          "type": "упоминание типа сущности",
+          "found": "MODE = Config.entityType;",
+          "fix": "Удалить прямое использование Config.entityType и использовать абстрактные данные."
+        },
+        {
+          "line": 11,
+          "type": "упоминание типа сущности",
+          "found": "ENTITY_ID = Config.entityId;",
+          "fix": "Удалить прямое использование Config.entityId и использовать абстрактные данные."
+        },
+        {
+          "line": 42,
+          "type": "проверка типа сущности",
+          "found": "if (MODE === 'chunk') { ... }",
+          "fix": "Избегать проверок на конкретные типы сущностей внутри бизнес-логики."
+        },
+        {
+          "line": 60,
+          "type": "проверка типа сущности",
+          "found": "if (MODE === 'asset') { ... }",
+          "fix": "Избегать проверок на конкретные типы сущностей внутри бизнес-логики."
+        },
+        {
+          "line": 78,
+          "type": "проверка типа сущности",
+          "found": "if (MODE === 'tool') { ... }",
+          "fix": "Избегать проверок на конкретные типы сущностей внутри бизнес-логики."
+        },
+        {
+          "line": 96,
+          "type": "проверка типа сущности",
+          "found": "if (MODE === 'chunk') { ... }",
+          "fix": "Избегать проверок на конкретные типы сущностей внутри бизнес-логики."
+        },
+        {
+          "line": 120,
+          "type": "проверка типа сущности",
+          "found": "if (MODE !== 'chunk') { ... }",
+          "fix": "Избегать проверок на конкретные типы сущностей внутри бизнес-логики."
+        },
+        {
+          "line": 142,
+          "type": "проверка типа сущности",
+          "found": "if (MODE === 'chunk') { ... }",
+          "fix": "Избегать проверок на конкретные типы сущностей внутри бизнес-логики."
+        }
+      ],
+      "summary": "Файл содержит несколько нарушений правил, связанных с упоминанием и проверкой типов сущностей. Необходимо удалить прямое использование конфигурационных свойств и избегать проверок на конкретные типы внутри бизнес-логики."
+    },
+    {
+      "file": "static/js/api/entityApi.js",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/js/core/BabylonBridge.js",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/js/core/BabylonScene.js",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/js/core/Config.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 42,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 50,
+          "type": "упоминание типа сущности",
+          "found": "asset",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 58,
+          "type": "упоминание типа сущности",
+          "found": "tool",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 67,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntitySaveUrl()"
+        },
+        {
+          "line": 75,
+          "type": "упоминание типа сущности",
+          "found": "asset",
+          "fix": "использовать Config.getEntitySaveUrl()"
+        },
+        {
+          "line": 83,
+          "type": "упоминание типа сущности",
+          "found": "tool",
+          "fix": "использовать Config.getEntitySaveUrl()"
+        }
+      ],
+      "summary": "Файл содержит упоминания типов сущностей (chunk, asset, tool) в константах endpoints внутри функций getEntityLoadUrl и getEntitySaveUrl. Это нарушает правило, что упоминания типов должны быть только в Config.js."
+    },
+    {
+      "file": "static/js/core/ObjectManager.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 10,
+          "type": "упоминание типа сущности",
+          "found": "Group",
+          "fix": "использовать абстрактное имя для группы"
+        },
+        {
+          "line": 25,
+          "type": "упоминание типа сущности",
+          "found": "Empty",
+          "fix": "использовать абстрактное имя для пустого объекта"
+        }
+      ],
+      "summary": "Файл содержит упоминания конкретных типов сущностей (Group и Empty), что нарушает правило об абстракции типов."
+    },
+    {
+      "file": "static/js/core/RealtimeSync.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 102,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 134,
+          "type": "упоминание типа сущности",
+          "found": "asset",
+          "fix": "использовать Config.getEntitySaveUrl()"
+        }
+      ],
+      "summary": "Файл содержит упоминания типов 'chunk' и 'asset', что нарушает правила разработки."
+    },
+    {
+      "file": "static/js/core/WebSocketClient.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 10,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.wsUrl"
+        }
+      ],
+      "summary": "Файл содержит упоминание 'chunk', что нарушает правило о том, чтобы код не знал о конкретных типах сущностей."
+    },
+    {
+      "file": "static/js/core/SyncManager.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 30,
+          "type": "упоминание типа сущности",
+          "found": "object_create",
+          "fix": "использовать абстрактное имя, например 'create'"
+        },
+        {
+          "line": 41,
+          "type": "упоминание типа сущности",
+          "found": "object_updated",
+          "fix": "использовать абстрактное имя, например 'update'"
+        },
+        {
+          "line": 52,
+          "type": "упоминание типа сущности",
+          "found": "object_delete",
+          "fix": "использовать абстрактное имя, например 'delete'"
+        },
+        {
+          "line": 63,
+          "type": "упоминание типа сущности",
+          "found": "welcome",
+          "fix": "использовать абстрактное имя, например 'init'"
+        },
+        {
+          "line": 74,
+          "type": "упоминание типа сущности",
+          "found": "object_created",
+          "fix": "использовать абстрактное имя, например 'created'"
+        },
+        {
+          "line": 85,
+          "type": "упоминание типа сущности",
+          "found": "object_updated",
+          "fix": "использовать абстрактное имя, например 'updated'"
+        },
+        {
+          "line": 96,
+          "type": "упоминание типа сущности",
+          "found": "object_deleted",
+          "fix": "использовать абстрактное имя, например 'deleted'"
+        },
+        {
+          "line": 107,
+          "type": "упоминание типа сущности",
+          "found": "user_left",
+          "fix": "использовать абстрактное имя, например 'left'"
+        }
+      ],
+      "summary": "Файл содержит упоминания типов сущностей, что нарушает правила разработки."
+    },
+    {
+      "file": "static/js/core/NetworkManager.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 10,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 24,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntitySaveUrl()"
+        }
+      ],
+      "summary": "Файл содержит упоминания 'chunk', что нарушает правила разработки."
+    },
+    {
+      "file": "static/js/ai/AIGenerator.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 104,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 107,
+          "type": "упоминание типа сущности",
+          "found": "asset",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 110,
+          "type": "упоминание типа сущности",
+          "found": "tool",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        }
+      ],
+      "summary": "Файл содержит упоминания типов 'chunk', 'asset' и 'tool', что нарушает правила разработки."
+    },
+    {
+      "file": "static/js/commands/DeleteCommand.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 10,
+          "type": "упоминание типа сущности",
+          "found": "mesh",
+          "fix": "использовать абстрактное понятие 'объект' вместо 'mesh'"
+        },
+        {
+          "line": 23,
+          "type": "упоминание типа сущности",
+          "found": "mesh",
+          "fix": "использовать абстрактное понятие 'объект' вместо 'mesh'"
+        }
+      ],
+      "summary": "Файл содержит упоминания конкретных типов объектов, что нарушает правило о том, чтобы код не знал о сущностях."
+    },
+    {
+      "file": "static/js/commands/CreateCommand.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 4,
+          "type": "упоминание типа сущности",
+          "found": "geometry",
+          "fix": "использовать абстрактное понятие 'данных' вместо конкретного типа"
+        },
+        {
+          "line": 5,
+          "type": "упоминание типа сущности",
+          "found": "method",
+          "fix": "использовать абстрактное понятие 'данных' вместо конкретного типа"
+        },
+        {
+          "line": 6,
+          "type": "упоминание типа сущности",
+          "found": "params",
+          "fix": "использовать абстрактное понятие 'данных' вместо конкретного типа"
+        }
+      ],
+      "summary": "Файл содержит упоминания конкретных типов данных, что нарушает правило о том, чтобы код не знал о сущностях. Необходимо заменить эти упоминания на абстрактные данные."
+    },
+    {
+      "file": "static/js/objects/BabylonMeshFactory.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 42,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        }
+      ],
+      "summary": "Файл содержит упоминание 'chunk', что нарушает правило №1. Необходимо заменить это упоминание на использование функции из Config.js."
+    },
+    {
+      "file": "static/js/utils/geometryUtils.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 42,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 50,
+          "type": "упоминание типа сущности",
+          "found": "asset",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        }
+      ],
+      "summary": "Файл содержит упоминания типов 'chunk' и 'asset', что нарушает правила разработки."
+    },
+    {
+      "file": "static/js/utils/assetFixer.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 1,
+          "type": "название файла",
+          "found": "assetFixer.js",
+          "fix": "Переименовать файл в соответствии с правилами, например, dataFixer.js"
+        },
+        {
+          "line": 4,
+          "type": "комментарий",
+          "found": "ассеты",
+          "fix": "Удалить или изменить комментарий, чтобы он не содержал упоминания 'ассетов'"
+        },
+        {
+          "line": 10,
+          "type": "запрос к API",
+          "found": "/api/v1/assets/",
+          "fix": "Использовать URL из Config.js"
+        },
+        {
+          "line": 23,
+          "type": "проверка типа сущности",
+          "found": "BoxGeometry",
+          "fix": "Перенести логику проверки и преобразования в editor.js"
+        },
+        {
+          "line": 30,
+          "type": "проверка типа сущности",
+          "found": "CylinderGeometry",
+          "fix": "Перенести логику проверки и преобразования в editor.js"
+        },
+        {
+          "line": 37,
+          "type": "проверка типа сущности",
+          "found": "SphereGeometry",
+          "fix": "Перенести логику проверки и преобразования в editor.js"
+        }
+      ],
+      "summary": "Файл содержит нарушения правил, связанные с упоминанием типов сущностей и неправильным запросом к API. Также необходимо перенести логику преобразования геометрии в editor.js."
+    },
+    {
+      "file": "static/js/utils/positionRestorer.js",
+      "status": "error",
+      "violations": [
+        {
+          "line": 4,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl(chunkId)"
+        },
+        {
+          "line": 16,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntitySaveUrl(chunkId)"
+        }
+      ],
+      "summary": "Файл содержит упоминания типа 'chunk', что нарушает правила разработки. Необходимо использовать функции из Config.js для получения URL."
+    },
+    {
+      "file": "static/js/editor/InspectorPanel.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 25,
+          "type": "упоминание типа сущности",
+          "found": "mesh",
+          "fix": "использовать абстрактное понятие 'объект' вместо 'mesh'"
+        },
+        {
+          "line": 40,
+          "type": "упоминание типа сущности",
+          "found": "mesh",
+          "fix": "использовать абстрактное понятие 'объект' вместо 'mesh'"
+        }
+      ],
+      "summary": "Файл содержит упоминания типа сущности 'mesh', что нарушает правило о том, чтобы код не знал о конкретных типах сущностей."
+    },
+    {
+      "file": "static/js/editor/Keyboard.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 1,
+          "type": "некорректное описание параметра",
+          "found": "BabylonSceneManager",
+          "fix": "использовать абстрактное название, например 'SceneManagement'"
+        },
+        {
+          "line": 2,
+          "type": "некорректное описание параметра",
+          "found": "ObjectManager",
+          "fix": "использовать абстрактное название, например 'EntityManager'"
+        }
+      ],
+      "summary": "Файл содержит некорректные описания параметров, которые могут быть связаны с конкретными типами сущностей. Необходимо заменить эти названия на более абстрактные."
+    },
+    {
+      "file": "static/js/editor/CommandManager.js",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/js/editor/SaveManager.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 42,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        },
+        {
+          "line": 50,
+          "type": "упоминание типа сущности",
+          "found": "asset",
+          "fix": "использовать Config.getEntitySaveUrl()"
+        }
+      ],
+      "summary": "Файл содержит упоминания типов 'chunk' и 'asset', что нарушает правила. Необходимо использовать функции из Config.js для получения URL."
+    },
+    {
+      "file": "static/js/editor/BabylonToolbar.js",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 10,
+          "type": "упоминание типа сущности",
+          "found": "toolkits",
+          "fix": "Использовать абстрактные данные и избегать упоминания 'toolkits'"
+        },
+        {
+          "line": 34,
+          "type": "упоминание типа сущности",
+          "found": "tools",
+          "fix": "Использовать абстрактные данные и избегать упоминания 'tools'"
+        }
+      ],
+      "summary": "Файл содержит упоминания типов 'toolkits' и 'tools', что нарушает правила. Необходимо использовать абстрактные данные."
+    },
+    {
+      "file": "static/css/forms.css",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл static/css/forms.css соответствует правилам разработки."
+    },
+    {
+      "file": "static/css/base.css",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/css/components.css",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 160,
+          "type": "упоминание типа сущности",
+          "found": "tool-row",
+          "fix": "использовать абстрактный класс или интерфейс для представления элементов управления"
+        },
+        {
+          "line": 203,
+          "type": "упоминание типа сущности",
+          "found": "child-item",
+          "fix": "использовать абстрактный класс или интерфейс для представления дочерних элементов"
+        }
+      ],
+      "summary": "Найдены упоминания типов 'tool-row' и 'child-item', которые нарушают правило о том, что код не должен знать о конкретных сущностях. Рекомендуется использовать абстрактные классы или интерфейсы для представления этих элементов."
+    },
+    {
+      "file": "static/css/portal.css",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/css/styles.css",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 1,
+          "type": "отсутствие комментария в начале файла",
+          "found": "",
+          "fix": "Добавить комментарий с описанием назначения CSS-файла"
+        },
+        {
+          "line": 20,
+          "type": "неправильное использование переменных",
+          "found": "rgba(30, 30, 60, 0.9)",
+          "fix": "Использовать переменные для цветов (например, --background-color)"
+        },
+        {
+          "line": 21,
+          "type": "неправильное использование переменных",
+          "found": "rgba(255, 255, 255, 0.1)",
+          "fix": "Использовать переменные для цветов (например, --border-color)"
+        },
+        {
+          "line": 34,
+          "type": "неправильное использование переменных",
+          "found": "rgba(60, 60, 120, 0.9)",
+          "fix": "Использовать переменные для цветов (например, --hover-background-color)"
+        },
+        {
+          "line": 35,
+          "type": "неправильное использование переменных",
+          "found": "rgba(255, 255, 255, 0.3)",
+          "fix": "Использовать переменные для цветов (например, --hover-border-color)"
+        },
+        {
+          "line": 48,
+          "type": "неправильное использование переменных",
+          "found": "rgba(255, 102, 0, 0.8)",
+          "fix": "Использовать переменные для цветов (например, --active-background-color)"
+        },
+        {
+          "line": 49,
+          "type": "неправильное использование переменных",
+          "found": "var(--accent)",
+          "fix": "Использовать переменные для цветов (например, --active-border-color)"
+        }
+      ],
+      "summary": "Найдено несколько нарушений правил стиля и использования переменных. Рекомендуется добавить комментарий в начале файла и использовать CSS-переменные для цветов."
+    },
+    {
+      "file": "static/css/layout.css",
+      "status": "ok",
+      "violations": [],
+      "summary": "Файл соответствует правилам разработки."
+    },
+    {
+      "file": "static/css/monitoring.css",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 160,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать абстрактные классы или интерфейсы для представления данных"
+        }
+      ],
+      "summary": "Файл содержит упоминание 'chunk', что нарушает правило о том, чтобы код не знал о сущностях. Рекомендуется заменить это на абстрактные данные."
+    },
+    {
+      "file": "static/css/buttons.css",
+      "status": "warning",
+      "violations": [
+        {
+          "line": 210,
+          "type": "упоминание типа сущности",
+          "found": "tool-btn",
+          "fix": "использовать классы из Config.js для стилизации кнопок"
+        }
+      ],
+      "summary": "Файл содержит упоминание 'tool-btn', которое нарушает правило о том, что код не должен знать о сущностях. Рекомендуется использовать классы из Config.js для стилизации кнопок."
+    },
+    {
+      "file": "static/css/editor.css",
+      "status": "error",
+      "violations": [
+        {
+          "line": 1,
+          "type": "название файла",
+          "found": "editor.css",
+          "fix": "переименовать файл в соответствии с правилами именования, например, editor-view.css"
+        },
+        {
+          "line": 42,
+          "type": "упоминание типа сущности",
+          "found": "chunk",
+          "fix": "использовать Config.getEntityLoadUrl()"
+        }
+      ],
+      "summary": "Найдены нарушения правил: неподходящее название файла и упоминание типа сущности 'chunk'."
+    }
+  ]
+}

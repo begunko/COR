@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "monitoring",
     "devapp",
     "editor",
+    "ai",
 ]
 
 MIDDLEWARE = [

@@ -109,7 +109,7 @@ export class AIGenerator {
       const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt, entity_type: entityType }),
+        body: JSON.stringify({ prompt, entityType: entityType }),
       });
       const data = await response.json();
 

@@ -1,0 +1,113 @@
+/* ============================================================
+   CSS РЕСЕТ
+============================================================ 
+*/
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   ПЕРЕМЕННЫЕ
+   ============================================================ */
+:root {
+  --bg-deep: #0a0a14;
+  --bg-panel: #12122a;
+  --border: #1e1e3a;
+  --text: #c0c0d0;
+  --text-dim: #606080;
+  --text-bright: #e8e8f0;
+  --accent: #ff6600;
+  --accent-glow: rgba(255, 102, 0, 0.3);
+  --accent-strong: rgba(255, 102, 0, 0.7);
+  --danger: #ff4444;
+  --success: #00cc66;
+  --warning: #ffaa00;
+  --blue: #4488ff;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font: "Segoe UI", "SF Pro Display", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "Fira Code", monospace;
+  --transition: 0.2s ease;
+}
+
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+html {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+body.editor-body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+}
+
+/* Ссылки — только внутри контента */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   СКРОЛЛБАРЫ
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================================
+   BACKDROP-FILTER (группировка)
+   ============================================================ */
+
+.cor-toolbar--top,
+.cor-toolbar--admin,
+.portal-card,
+.toolkit-dropdown,
+#gizmo-tools,
+.cor-panel--entity,
+.cor-panel--inspector,
+.context-menu,
+.toolbar-button,
+#game-chat,
+#profiler,
+.editor-info,
+#info {
+  backdrop-filter: blur(8px);
+}
