@@ -1,15 +1,3 @@
-#!/usr/bin/env python3
-"""
-Универсальный сборщик кода Django-проекта COR.
-Создаёт папку COR_code/ и в ней:
-  - COR_all_code.txt — весь бэкенд-код (без фронтенда)
-  - COR_all_code_full.txt — весь код включая фронтенд
-  - COR_frontend_code.txt — только static + templates
-  - COR_имяприложения_code.txt — для каждого приложения и конфигурации отдельно
-
-Можно запускать из любой папки — скрипт сам найдёт корень проекта.
-"""
-
 import os
 import sys
 from pathlib import Path
